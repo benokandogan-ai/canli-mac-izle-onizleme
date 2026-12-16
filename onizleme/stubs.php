@@ -22,6 +22,7 @@ function wp_strip_all_tags($s){ return trim(strip_tags($s)); } function wp_json_
 function sanitize_title($s){ $s=mb_strtolower($s); $s=strtr($s,['ı'=>'i','ğ'=>'g','ü'=>'u','ş'=>'s','ö'=>'o','ç'=>'c','i̇'=>'i']); return trim(preg_replace('/[^a-z0-9]+/','-',$s),'-'); }
 function is_wp_error($r){ return $r===null; }
 function sanitize_text_field($s){ return trim(strip_tags((string)$s)); } function wp_unslash($s){ return $s; }
+function is_admin() { return false; }
 function current_user_can($c){ return false; } function get_page_by_path($p,$o=null,$t=null){ return null; }
 function do_blocks($c){ return $c; } function wp_kses_post($s){ return $s; } function nocache_headers(){}
 function add_query_arg($k,$v,$u){ return $u.(strpos($u,'?')===false?'?':'&').$k.'='.$v; }

@@ -283,9 +283,14 @@ function ssp_cmi_view_data( $day = null ) {
 		return $cache[ $day ];
 	}
 	$all   = ssp_cmi_get_schedule();
-	$today = array_values( array_filter( $all, function ( $i ) use ( $day ) {
-		return $i['date'] === $day;
-	} ) );
+	$today = array();
+	foreach ( $all as $i ) {
+		if ( $i['date'] === $day ) {
+			// Kanal adlarını görüntülerken eşle: panelde eklenen takma ad, önbellek beklemeden geçerli olur.
+			$i['ch']  = array_values( array_unique( array_map( 'ssp_cmi_channel_alias', $i['ch'] ) ) );
+			$today[] = $i;
+		}
+	}
 	$matches = array_values( array_filter( $today, function ( $i ) {
 		return ! ssp_cmi_is_program( $i );
 	} ) );

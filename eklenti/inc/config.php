@@ -7,38 +7,25 @@ defined( 'ABSPATH' ) || exit;
 
 const SSP_CMI_CDN = 'https://static.ssportplus.com/wp-content/uploads/';
 
-/** Kanal rehberinde gösterilen spor kanalları (sıra = ekrandaki sıra). */
-function ssp_cmi_sport_channels() {
-	return apply_filters( 'ssp_cmi_sport_channels', array(
-		'TRT Spor'        => array( 'href' => '/canli-tv/trt-spor-canli-izle/', 'logo' => SSP_CMI_CDN . '2026/11/TRT-Spor-281x281.png' ),
-		'TRT Spor Yıldız' => array( 'href' => '/canli-tv/', 'logo' => SSP_CMI_CDN . '2026/11/TRT-Spor-Y%E2%94%80%E2%96%92ld%E2%94%80%E2%96%92z-281x281.png' ),
-		'S Sport'         => array( 'href' => '/canli-tv/s-sport-tv-canli-izle/', 'logo' => SSP_CMI_CDN . '2024/03/S-Sport-Logo-1-281x281.avif' ),
-		'S Sport 2'       => array( 'href' => '/canli-tv/s-sport-2-canli-izle/', 'logo' => SSP_CMI_CDN . '2024/03/S-Sport-2-logo-1-281x281.avif' ),
-		'Eurosport'       => array( 'href' => '/canli-tv/eurosport-canli-izle/', 'logo' => SSP_CMI_CDN . '2024/03/Eurosport-281x281.png' ),
-		'Eurosport 2'     => array( 'href' => '/canli-tv/eurosport-2-canli-izle-2/', 'logo' => SSP_CMI_CDN . '2024/03/Eurosport-2-281x281.png' ),
-		'Fenerbahçe TV'   => array( 'href' => '/canli-tv/fenerbahce-tv-canli-izle/', 'logo' => SSP_CMI_CDN . '2024/03/Fenerbahc%E2%95%A0oe-TV-281x281.png' ),
-		'S Sport Plus'    => array( 'href' => SSP_CMI_SIGNUP_URL, 'logo' => '' ),
-	) );
+/**
+ * Kanal listesi. Panelden (Ayarlar → Canlı Maç İzle) düzenlenir; panelde hiç kayıt
+ * yoksa aşağıdaki varsayılanlar kullanılır.
+ * Satır: name, logo (URL), href (link), card (kanal kartlarında göster), aliases (akıştaki diğer yazımlar, virgülle).
+ */
+function ssp_cmi_default_channels() {
+	return array(
+		array( 'name' => 'TRT Spor', 'href' => '/canli-tv/trt-spor-canli-izle/', 'logo' => SSP_CMI_CDN . '2026/11/TRT-Spor-281x281.png', 'card' => 1, 'aliases' => '' ),
+		array( 'name' => 'TRT Spor Yıldız', 'href' => '/canli-tv/', 'logo' => SSP_CMI_CDN . '2026/11/TRT-Spor-Y%E2%94%80%E2%96%92ld%E2%94%80%E2%96%92z-281x281.png', 'card' => 1, 'aliases' => 'TRT Spor Yildiz' ),
+		array( 'name' => 'S Sport', 'href' => '/canli-tv/s-sport-tv-canli-izle/', 'logo' => SSP_CMI_CDN . '2024/03/S-Sport-Logo-1-281x281.avif', 'card' => 1, 'aliases' => '' ),
+		array( 'name' => 'S Sport 2', 'href' => '/canli-tv/s-sport-2-canli-izle/', 'logo' => SSP_CMI_CDN . '2024/03/S-Sport-2-logo-1-281x281.avif', 'card' => 1, 'aliases' => '' ),
+		array( 'name' => 'Eurosport', 'href' => '/canli-tv/eurosport-canli-izle/', 'logo' => SSP_CMI_CDN . '2024/03/Eurosport-281x281.png', 'card' => 1, 'aliases' => 'Eurosport1' ),
+		array( 'name' => 'Eurosport 2', 'href' => '/canli-tv/eurosport-2-canli-izle-2/', 'logo' => SSP_CMI_CDN . '2024/03/Eurosport-2-281x281.png', 'card' => 1, 'aliases' => 'Eurosport2' ),
+		array( 'name' => 'Fenerbahçe TV', 'href' => '/canli-tv/fenerbahce-tv-canli-izle/', 'logo' => SSP_CMI_CDN . '2024/03/Fenerbahc%E2%95%A0oe-TV-281x281.png', 'card' => 1, 'aliases' => 'FB TV' ),
+		array( 'name' => 'S Sport Plus', 'href' => SSP_CMI_SIGNUP_URL, 'logo' => '', 'card' => 1, 'aliases' => '' ),
+	);
 }
 
-/** Yayın akışında farklı yazılan kanal adlarını tek ada indirir. */
-function ssp_cmi_channel_alias( $name ) {
-	$map = apply_filters( 'ssp_cmi_channel_aliases', array(
-		'TRT Spor Yildiz' => 'TRT Spor Yıldız',
-		'FB TV'           => 'Fenerbahçe TV',
-		'Eurosport1'      => 'Eurosport',
-		'Eurosport2'      => 'Eurosport 2',
-	) );
-	$name = trim( $name );
-	return isset( $map[ $name ] ) ? $map[ $name ] : $name;
-}
-
-/** Filtre çiplerinde gösterilecek kanal sırası; listede olmayan kanallar sona eklenir. */
-function ssp_cmi_filter_order() {
-	return array( 'S Sport', 'S Sport 2', 'TRT Spor', 'TRT Spor Yıldız', 'Eurosport', 'Eurosport 2', 'Fenerbahçe TV', 'S Sport Plus' );
-}
-
-function ssp_cmi_more_sport() {
+function ssp_cmi_default_more_sport() {
 	return array(
 		'Sports TV'   => '/canli-tv/sports-tv-canli-izle/',
 		'W Sport'     => '/canli-tv/w-sport-canli-izle/',
@@ -46,6 +33,53 @@ function ssp_cmi_more_sport() {
 		'Red Bull TV' => '/canli-tv/redbull-tv-canli-izle/',
 		'Radyo Spor'  => '/canli-tv/radyo-spor-canli-dinle/',
 	);
+}
+
+/** Panel ayarları (yoksa varsayılanlar). */
+function ssp_cmi_settings() {
+	static $s = null;
+	if ( null === $s ) {
+		$o = get_option( 'ssp_cmi_ayarlar', array() );
+		$s = array(
+			'channels' => ! empty( $o['channels'] ) ? $o['channels'] : ssp_cmi_default_channels(),
+			'more'     => isset( $o['more'] ) && is_array( $o['more'] ) ? $o['more'] : ssp_cmi_default_more_sport(),
+		);
+	}
+	return $s;
+}
+
+/** Tüm tanımlı kanallar: ad => [href, logo, card] (sıra = ekrandaki sıra). */
+function ssp_cmi_sport_channels() {
+	$out = array();
+	foreach ( ssp_cmi_settings()['channels'] as $c ) {
+		$out[ $c['name'] ] = array( 'href' => $c['href'], 'logo' => $c['logo'], 'card' => ! empty( $c['card'] ) );
+	}
+	return apply_filters( 'ssp_cmi_sport_channels', $out );
+}
+
+/** Yayın akışında farklı yazılan kanal adlarını tek ada indirir. */
+function ssp_cmi_channel_alias( $name ) {
+	static $map = null;
+	if ( null === $map ) {
+		$map = array();
+		foreach ( ssp_cmi_settings()['channels'] as $c ) {
+			foreach ( array_filter( array_map( 'trim', explode( ',', (string) $c['aliases'] ) ) ) as $al ) {
+				$map[ $al ] = $c['name'];
+			}
+		}
+		$map = apply_filters( 'ssp_cmi_channel_aliases', $map );
+	}
+	$name = trim( $name );
+	return isset( $map[ $name ] ) ? $map[ $name ] : $name;
+}
+
+/** Filtre çiplerinde kanal sırası = paneldeki sıra; listede olmayan kanallar sona eklenir. */
+function ssp_cmi_filter_order() {
+	return array_keys( ssp_cmi_sport_channels() );
+}
+
+function ssp_cmi_more_sport() {
+	return ssp_cmi_settings()['more'];
 }
 
 /** Sık sorulan sorular — hem sayfada hem FAQPage şemasında bu liste kullanılır. HTML'e izin verilir (link). */

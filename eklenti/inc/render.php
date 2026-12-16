@@ -112,6 +112,9 @@ function ssp_cmi_render_schedule( array $d ) {
 function ssp_cmi_render_guide( array $d ) {
 	$rows = array();
 	foreach ( ssp_cmi_sport_channels() as $name => $meta ) {
+		if ( isset( $meta['card'] ) && ! $meta['card'] ) {
+			continue;
+		}
 		$games = array_values( array_filter( $d['matches'], function ( $i ) use ( $name ) {
 			return in_array( $name, $i['ch'], true );
 		} ) );

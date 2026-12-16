@@ -65,10 +65,22 @@ Editör olarak sayfayı açtığınızda üstteki yönetici çubuğunda **Simül
 - Seçilebilecek günler, yayın akışında verisi olan günlerdir (genelde bugün ve sonraki 6 gün). Geçmiş günlerin verisi kaynakta olmadığı için gösterilemez.
 - Kapatmak için `wp-config.php`: `define( 'SSP_CMI_SIMULATION', false );`
 
+## Kanal ayarları (v1.4): Ayarlar → Canlı Maç İzle
+Kanallar için kod gerekmez. Panelde **Ayarlar → Canlı Maç İzle** ekranından (eklenti listesindeki "Ayarlar" linkinden de açılır):
+- **Kanal ekle / sil / sırala:** Sıra, yayın akışı filtrelerinde ve kanal kartlarında kullanılır.
+- **Logo:** "Seç" düğmesi Ortam Kütüphanesi'ni açar. Kare bir görsel önerilir (en az 120×120). Logo boşsa kanal adı yazıyla gösterilir.
+- **Link:** Kanal kartındaki "canlı izle" bağlantısıdır. `/canli-tv/…/` gibi göreli ya da tam adres olabilir.
+- **Kartta göster:** İşaret kaldırılırsa kanal yalnızca akışta ve filtrelerde kalır, kanal kartı çıkmaz.
+- **Akıştaki diğer yazımlar:** /yayin-akisi/ bir kanalı farklı yazıyorsa (ör. "FB TV") buraya virgülle ekleyin; o yayınlar bu kanalın logosuyla görünür.
+- **Yeni kanal uyarısı:** Yayın akışında görülüp listede olmayan kanallar ekranın üstünde listelenir. "Ekle" düğmesiyle tek tıkla eklenir.
+- **Diğer spor kanalları:** Kartların altındaki link satırıdır. Her satıra `Ad | /link/` yazılır.
+- **Varsayılana dön:** Tüm kanal ayarlarını eklentinin ilk haline getirir.
+
+Kaydettikten sonra ziyaretçilerin görmesi için Medianova ve CloudFront'ta `/canli-mac-izle/*` önbelleğini temizleyin.
+
 ## Elle değiştirmek isterseniz (nadiren gerekir)
-Tüm bu değişiklikler `inc/config.php` dosyasında yapılır:
-- **SSS soruları:** `ssp_cmi_faq()`. Burada yapılan değişiklik sayfadaki SSS'ye ve Google'daki FAQ şemasına aynı anda yansır.
-- **Kanal rehberindeki spor kanalları:** `ssp_cmi_sport_channels()`. TRT Spor Yıldız için ayrı bir canlı izle sayfası açılırsa, buradaki `/canli-tv/` linkini o sayfanın adresiyle değiştirin.
+- **SSS soruları:** `inc/config.php` içindeki `ssp_cmi_faq()`. Buradaki değişiklik sayfadaki SSS'ye ve Google'daki FAQ şemasına aynı anda yansır.
+- **Varsayılan kanal listesi:** `ssp_cmi_default_channels()`. Panelde kayıt yapılmadıkça bu liste kullanılır.
 
 ## Geliştirici notları
 - Eklenti, yayın akışını `/yayin-akisi/` HTML'inden okur. Temanın bu veriyi doğrudan veren bir fonksiyonu varsa, `ssp_cmi_schedule_items` filtresiyle o fonksiyona bağlanabilir. Bu daha hızlı ve sağlamdır. Dönmesi gereken biçim:

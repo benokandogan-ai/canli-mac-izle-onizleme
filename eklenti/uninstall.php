@@ -8,5 +8,6 @@ foreach ( array( 'ssp_cmi_schedule', 'ssp_cmi_videos' ) as $k ) {
 	delete_transient( $k . '_lock' );
 }
 delete_option( 'ssp_cmi_activated' );
+delete_option( 'ssp_cmi_ayarlar' );
 wp_clear_scheduled_hook( 'ssp_cmi_warm' );
 wp_clear_scheduled_hook( 'ssp_cmi_refresh_one' );
