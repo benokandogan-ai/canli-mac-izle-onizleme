@@ -1,0 +1,285 @@
+<!-- S Sport Plus · Canlı TV İzle · 1. blok (üst: giriş + kanal bölümleri + tüm stil) · 2026-12-16 -->
+<style>@font-face{font-family:"Cera Pro";src:url(/wp-content/plugins/ssp-canli-mac-izle/assets/fonts/cera-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cera Pro";src:url(/wp-content/plugins/ssp-canli-mac-izle/assets/fonts/cera-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cera Pro";src:url(/wp-content/plugins/ssp-canli-mac-izle/assets/fonts/cera-700.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Temanın sayfa yolu ve başlık şeridi bu sayfada gizlenir: başlık (H1) bloğun içinde, Canlı Maç İzle'deki gibi */
+.page-id-38418 .thb-breadcrumbs,.page-id-38418 .thb-page-header{display:none}
+.page-id-38418 [role=main]{overflow-x:clip}
+.page-id-38418 .thb-main-content{padding-top:0;margin-top:0}
+.stv{--red:#CF0A2C;--red-h:#B0092A;--blue:#0033A0;--blue-h:#002A85;--blue-50:#EEF2FA;--g50:#F5F6F7;--line:#DADDDF;--ink:#16181B;--ink2:#3F4449;--muted:#5C6268;
+  --f:"Cera Pro","Century Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fs-h1:clamp(1.875rem,1.4rem + 1.9vw,2.75rem);--fs-h2:clamp(1.25rem,1.1rem + .6vw,1.5rem);
+  --wrap:1200px;--gutter:clamp(16px,3.5vw,32px);--r:4px;
+  position:relative;width:100vw;left:50%;margin:0 0 0 -50vw;background:#fff;color:var(--ink);font:400 16px/1.55 var(--f);-webkit-font-smoothing:antialiased;text-align:left}
+.stv *,.stv *::before,.stv *::after{box-sizing:border-box}
+.stv h1,.stv h2,.stv h3,.stv p,.stv ul,.stv figure{margin:0;padding:0;text-transform:none}
+.stv h1,.stv h2,.stv h3{font-family:var(--f);font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--blue);text-wrap:balance}
+.stv h2{font-size:var(--fs-h2)}
+.stv h3{font-size:1rem;color:var(--ink)}
+.stv ul{list-style:none}
+.stv a{color:inherit}
+.stv button,.stv input{font:inherit;text-transform:none;letter-spacing:normal;margin:0}
+.stv :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stv .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stv [id]{scroll-margin-top:110px}
+.stv .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.stv .blok{padding:40px 0;border-top:1px solid var(--line)}
+.stv .gri{background:var(--g50)}
+.stv .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;margin-bottom:24px}
+.stv .sec-head h2{display:flex;align-items:center;gap:10px}
+.stv .sec-head h2::before{content:"";flex:none;width:12px;height:12px;background:var(--blue)}
+.stv .sec-head p{color:var(--muted);font-size:.875rem;max-width:60ch}
+.stv .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;font:700 .9375rem/1 var(--f);text-decoration:none;border-radius:var(--r);background:var(--red);color:#fff;transition:background-color 140ms}
+.stv .btn:hover{background:var(--red-h);color:#fff}
+.stv .textlink,.stv .metin a,.stv .faq .a a{color:var(--blue);font-weight:500;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.stv a:hover{text-decoration-thickness:2px}
+/* logo (resmi kanal görselinden kırpılır) */
+.stv-lg{display:block;flex:none;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-repeat:no-repeat;border-radius:var(--r)}
+/* giriş — LaLiga içerik sayfasıyla aynı dil */
+.stv .hero{position:relative;padding:72px 0 48px;background:radial-gradient(circle at 0 0,#fff0f1 0,rgba(255,240,241,0) 42%)}
+.stv .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center}
+.stv .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid rgba(17,18,23,.1);border-radius:999px;background:rgba(255,255,255,.78);color:#e30613;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;line-height:1}
+.stv .eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:#e30613;box-shadow:0 0 0 5px rgba(227,6,19,.11)}
+.stv .hero h1{margin-top:18px;max-width:720px;font-family:itc-avant-garde-gothic-pro,"Cera Pro",system-ui,sans-serif;font-size:clamp(42px,6vw,80px);line-height:1.02;letter-spacing:-.068em;font-weight:950;color:#1e2246}
+.stv .hero h1 span{color:#e30613}
+.stv .lead{max-width:620px;margin-top:22px;color:#68707d;font-size:18px;line-height:1.72}
+.stv .lead strong{color:#1e2246;font-weight:500}
+.stv .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.stv .pbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;font:700 14px/1 var(--f);text-decoration:none;transition:transform .25s ease,background-color .25s ease,box-shadow .25s ease}
+.stv .pbtn:hover{transform:translateY(-2px)}
+.stv .pbtn-red{background:#e30613;color:#fff;box-shadow:0 16px 32px rgba(227,6,19,.2)}
+.stv .pbtn-red:hover{background:#a9000a;color:#fff}
+.stv .pbtn-ghost{background:#fff;color:#111217;border:1px solid rgba(17,18,23,.1)}
+.stv .minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:38px;max-width:680px}
+.stv .mini{min-height:112px;padding:18px;border-radius:24px;background:rgba(255,255,255,.78);border:1px solid rgba(17,18,23,.1);box-shadow:0 14px 38px rgba(10,12,18,.08)}
+.stv .mini b{display:block;color:#e30613;font-size:23px;line-height:1;margin-bottom:8px;letter-spacing:-.03em;font-weight:700}
+.stv .mini span{display:block;color:#68707d;font-size:13px;line-height:1.45;font-weight:500}
+/* sağdaki kart */
+.stv .next{width:100%;max-width:480px;justify-self:end;background:#fff;border-radius:30px;border:1px solid rgba(17,18,23,.1);box-shadow:0 24px 70px rgba(10,12,18,.12);overflow:hidden}
+.stv .next-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1e2246;color:#fff;padding:20px 24px}
+.stv .next-head h2{font-size:1.0625rem;color:#fff}
+.stv .next-head p{font-size:12px;font-weight:700;background:#e30613;color:#fff;border-radius:999px;padding:6px 10px;line-height:1}
+.stv .cats li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:14px 24px;border-top:1px solid rgba(17,18,23,.08)}
+.stv .cats li:first-child{border-top:0}
+.stv .cats b{font-weight:700;font-size:.9375rem;color:#1e2246}
+.stv .cats .lgs{grid-column:1;display:flex;flex-wrap:wrap;gap:6px}
+.stv .cats .lgs .stv-lg{border-radius:8px;box-shadow:0 0 0 1px rgba(17,18,23,.1)}
+.stv .cats .go{grid-row:1/3;grid-column:2;color:#a9000a;font-size:.875rem;font-weight:700;text-decoration:underline;text-decoration-color:rgba(227,6,19,.3);text-underline-offset:3px;padding:8px 0 8px 8px}
+.stv .next-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid rgba(17,18,23,.08);background:#f6f7f9;padding:14px 24px;font-size:.8125rem;color:#68707d}
+.stv .next-foot a{color:#a9000a;font-weight:700}
+/* kategori bölümleri ve kanal kutuları */
+.stv .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.stv .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;min-height:118px;padding:16px 10px 14px;background:#fff;border:1px solid rgba(17,18,23,.1);border-radius:16px;text-decoration:none;color:#1e2246;text-align:center;transition:border-color 140ms,box-shadow 140ms,transform 140ms}
+.stv a.tile:hover{border-color:var(--blue);box-shadow:0 10px 26px rgba(10,12,18,.08);transform:translateY(-2px)}
+.stv .tile .nm{font-weight:700;font-size:.875rem;line-height:1.25}
+.stv .sec-head p a{color:var(--blue);font-weight:500;text-decoration:underline;text-underline-offset:.2em}
+/* metin sütunları */
+.stv .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
+.stv .cols h3{margin-bottom:8px}
+.stv .cols p{font-size:.9375rem;color:var(--ink2)}
+/* SSS */
+.stv .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}
+.stv .faq details{border-bottom:1px solid var(--line)}
+.stv .faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:12px;align-items:center;padding:12px 0;font-weight:500;font-size:.9375rem;line-height:1.35;min-height:48px;color:var(--ink)}
+.stv .faq summary::-webkit-details-marker{display:none}
+.stv .faq summary::after{content:"";width:8px;height:8px;justify-self:center;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg) translate(-2px,-2px);transition:transform 200ms}
+.stv .faq details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.stv .faq summary:hover{color:var(--blue)}
+.stv .faq .a{padding:0 24px 16px 0;font-size:.875rem;color:var(--ink2)}
+@media (max-width:980px){.stv .hero-grid{grid-template-columns:1fr}.stv .next{justify-self:start}}
+@media (max-width:880px){.stv .cols,.stv .faq{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .stv .hero{padding-top:40px}
+  .stv .minis{grid-template-columns:1fr;gap:10px}
+  .stv .mini{min-height:0;padding:14px 18px;display:flex;align-items:baseline;gap:12px}.stv .mini b{margin:0;font-size:19px;flex:none}
+  .stv .next{border-radius:24px}.stv .next-head,.stv .cats li,.stv .next-foot{padding-inline:18px}
+  .stv .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stv .blok{padding:32px 0}
+}
+@media (prefers-reduced-motion:reduce){.stv *{transition:none !important}}</style>
+<div class="stv" id="stv">
+<section class="hero" aria-labelledby="stv-h1">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Canlı TV</p>
+      <h1 id="stv-h1">S&nbsp;Sport&nbsp;Plus&rsquo;la <br><span>Canlı TV İzle</span></h1>
+      <p class="lead"><strong>TRT&nbsp;1, Show&nbsp;TV, Kanal&nbsp;D, Star&nbsp;TV, NOW ve TV8</strong>; <strong>TRT&nbsp;Spor, S&nbsp;Sport ve Eurosport</strong>; <strong>Habertürk, CNN&nbsp;Türk, NTV ve Sözcü&nbsp;TV</strong>. Ulusal, spor, haber ve belgesel kanallarının hepsi tek üyelikle telefonda, bilgisayarda ve Smart&nbsp;TV'de canlı.</p>
+      <div class="hero-actions">
+        <a class="pbtn pbtn-red" href="https://app.ssportplus.com/account/signup">Üye ol, hemen izle</a>
+        <a class="pbtn pbtn-ghost" href="#ulusal">Tüm kanalları gör</a>
+      </div>
+      <div class="minis">
+        <p class="mini"><b>76 Kanal</b><span>Ulusal, spor, haber, belgesel, çocuk ve müzik.</span></p>
+        <p class="mini"><b>Her Ekranda</b><span>Telefon, tablet, bilgisayar ve Smart TV.</span></p>
+        <p class="mini"><b>Taahhüt Yok</b><span>Kurulum ve dekoder gerekmez.</span></p>
+      </div>
+    </div>
+    <aside class="next" aria-labelledby="stv-neler">
+      <div class="next-head"><h2 id="stv-neler">Neler izleyebilirsiniz?</h2><p>76 kanal</p></div>
+      <ul class="cats">
+        <li><b>Ulusal</b><span class="lgs"><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-336.3px -51.5px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-662.4px -51.5px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-553.4px -51.5px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-607.7px -51.5px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-499.1px -51.5px" aria-hidden="true"></span><span class="sr">TRT 1, Show TV, Kanal D, Star TV, NOW</span></span><a class="go" href="#ulusal" aria-label="Ulusal kanallarının tamamını gör (14)">Tümü</a></li>
+        <li><b>Spor</b><span class="lgs"><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-64.9px -11.0px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-119.1px -11.0px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-173.4px -11.0px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-227.7px -11.0px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-282.0px -11.0px" aria-hidden="true"></span><span class="sr">S Sport, S Sport 2, TRT Spor, TRT Spor Yıldız, HT Spor</span></span><a class="go" href="#spor" aria-label="Spor kanallarının tamamını gör (13)">Tümü</a></li>
+        <li><b>Haber</b><span class="lgs"><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-390.5px -91.5px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-553.4px -91.5px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-607.7px -91.5px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-499.1px -91.5px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-771.9px -91.5px" aria-hidden="true"></span><span class="sr">TRT Haber, Habertürk, CNN Türk, NTV, Sözcü TV</span></span><a class="go" href="#haber" aria-label="Haber kanallarının tamamını gör (18)">Tümü</a></li>
+        <li><b>Belgesel</b><span class="lgs"><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-119.1px -51.5px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-173.4px -51.5px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-227.7px -51.5px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-64.9px -51.5px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-282.0px -51.5px" aria-hidden="true"></span><span class="sr">TRT Belgesel, National Geographic, Nat Geo Wild, DMAX, CGTN Documentary</span></span><a class="go" href="#belgesel" aria-label="Belgesel kanallarının tamamını gör (8)">Tümü</a></li>
+        <li><b>Çocuk</b><span class="lgs"><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-716.7px -171.1px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-771.9px -171.1px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-336.3px -210.2px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-282.4px -210.2px" aria-hidden="true"></span><span class="stv-lg" style="width:46px;height:30px;background-size:883.2px auto;background-position:-390.5px -210.2px" aria-hidden="true"></span><span class="sr">TRT Çocuk, TRT Diyanet Çocuk, Cartoon Network, Disney Junior, Stoon</span></span><a class="go" href="#cocuk" aria-label="Çocuk kanallarının tamamını gör (5)">Tümü</a></li>
+      </ul>
+      <div class="next-foot"><span>Bugün hangi maç hangi kanalda?</span><a href="https://www.ssportplus.com/canli-mac-izle/">Canlı Maç İzle</a></div>
+    </aside>
+  </div>
+</section>
+<section class="blok" id="ulusal" aria-labelledby="stv-ulusal-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="stv-ulusal-h">Ulusal kanallar</h2>
+      <p><a href="https://www.ssportplus.com/canli-tv/trt-1-canli-izle/">TRT 1</a>, Show TV, <a href="https://www.ssportplus.com/canli-tv/kanal-d-canli-izle/">Kanal D</a>, <a href="https://www.ssportplus.com/canli-tv/star-tv-canli-izle/">Star TV</a>, <a href="https://www.ssportplus.com/canli-tv/now-canli-izle/">NOW</a> ve <a href="https://www.ssportplus.com/canli-tv/tv-8-canli-izle/">TV8</a>'de diziler, yarışmalar ve haber bültenleri televizyonla aynı anda.</p>
+    </div>
+    <ul class="tiles">
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/trt-1-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-731.0px -112.0px" aria-hidden="true"></span><span class="nm">TRT 1</span></a></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1440.0px -112.0px" aria-hidden="true"></span><span class="nm">Show TV</span></div></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/kanal-d-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1203.0px -112.0px" aria-hidden="true"></span><span class="nm">Kanal D</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/star-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1321.0px -112.0px" aria-hidden="true"></span><span class="nm">Star TV</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/now-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1085.0px -112.0px" aria-hidden="true"></span><span class="nm">NOW</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/tv-8-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-849.0px -112.0px" aria-hidden="true"></span><span class="nm">TV8</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/kanal-7-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-495.0px -199.0px" aria-hidden="true"></span><span class="nm">Kanal 7</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/beyaz-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-259.0px -199.0px" aria-hidden="true"></span><span class="nm">Beyaz TV</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/teve2-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-731.0px -199.0px" aria-hidden="true"></span><span class="nm">teve2</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/kanal-360-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-377.0px -199.0px" aria-hidden="true"></span><span class="nm">360</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/tv4-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-613.0px -199.0px" aria-hidden="true"></span><span class="nm">TV4</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/tv-8-5-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-967.0px -112.0px" aria-hidden="true"></span><span class="nm">TV8,5</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/kibris-genc-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1203.0px -287.0px" aria-hidden="true"></span><span class="nm">Kıbrıs Genç TV</span></a></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-141.0px -287.0px" aria-hidden="true"></span><span class="nm">Koza TV</span></div></li>
+    </ul>
+  </div>
+</section>
+<section class="blok gri" id="spor" aria-labelledby="stv-spor-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="stv-spor-h">Spor kanalları</h2>
+      <p><a href="https://www.ssportplus.com/canli-tv/s-sport-tv-canli-izle/">S Sport</a>, <a href="https://www.ssportplus.com/canli-tv/trt-spor-canli-izle/">TRT Spor</a>, HT Spor ve <a href="https://www.ssportplus.com/canli-tv/eurosport-canli-izle/">Eurosport</a> tek uygulamada. Günün maçları ve kanalları <a href="https://www.ssportplus.com/canli-mac-izle/">Canlı Maç İzle</a> sayfasında.</p>
+    </div>
+    <ul class="tiles">
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/s-sport-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-141.0px -24.0px" aria-hidden="true"></span><span class="nm">S Sport</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/s-sport-2-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-259.0px -24.0px" aria-hidden="true"></span><span class="nm">S Sport 2</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/trt-spor-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-377.0px -24.0px" aria-hidden="true"></span><span class="nm">TRT Spor</span></a></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-495.0px -24.0px" aria-hidden="true"></span><span class="nm">TRT Spor Yıldız</span></div></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-613.0px -24.0px" aria-hidden="true"></span><span class="nm">HT Spor</span></div></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/eurosport-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-731.0px -24.0px" aria-hidden="true"></span><span class="nm">Eurosport</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/eurosport-2-canli-izle-2/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-849.0px -24.0px" aria-hidden="true"></span><span class="nm">Eurosport 2</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/sports-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1321.0px -24.0px" aria-hidden="true"></span><span class="nm">Sports TV</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/w-sport-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1085.0px -24.0px" aria-hidden="true"></span><span class="nm">W Sport</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/fenerbahce-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1203.0px -24.0px" aria-hidden="true"></span><span class="nm">Fenerbahçe TV</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/redbull-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-967.0px -24.0px" aria-hidden="true"></span><span class="nm">Red Bull TV</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/tay-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-613.0px -372.0px" aria-hidden="true"></span><span class="nm">Tay TV</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/radyo-spor-canli-dinle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1085.0px -457.0px" aria-hidden="true"></span><span class="nm">Radyo Spor</span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="blok" id="haber" aria-labelledby="stv-haber-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="stv-haber-h">Haber kanalları</h2>
+      <p><a href="https://www.ssportplus.com/canli-tv/trt-haber-canli-izle/">TRT Haber</a>, Habertürk, <a href="https://www.ssportplus.com/canli-tv/cnn-turk-canli-izle/">CNN Türk</a>, <a href="https://www.ssportplus.com/canli-tv/ntv-haber-canli-izle/">NTV</a> ve <a href="https://www.ssportplus.com/canli-tv/sozcu-tv-canli-izle/">Sözcü TV</a>'de son dakika gelişmeleri.</p>
+    </div>
+    <ul class="tiles">
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/trt-haber-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-849.0px -199.0px" aria-hidden="true"></span><span class="nm">TRT Haber</span></a></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1203.0px -199.0px" aria-hidden="true"></span><span class="nm">Habertürk</span></div></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/cnn-turk-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1321.0px -199.0px" aria-hidden="true"></span><span class="nm">CNN Türk</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/ntv-haber-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1085.0px -199.0px" aria-hidden="true"></span><span class="nm">NTV</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/sozcu-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1678.0px -199.0px" aria-hidden="true"></span><span class="nm">Sözcü TV</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/haber-global-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1558.0px -199.0px" aria-hidden="true"></span><span class="nm">Haber Global</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/tv100-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1440.0px -199.0px" aria-hidden="true"></span><span class="nm">tv100</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/tgrt-haber-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-495.0px -287.0px" aria-hidden="true"></span><span class="nm">TGRT Haber</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/kanal-24-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-613.0px -287.0px" aria-hidden="true"></span><span class="nm">24</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/ulke-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-731.0px -287.0px" aria-hidden="true"></span><span class="nm">Ülke TV</span></a></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-259.0px -287.0px" aria-hidden="true"></span><span class="nm">Tele1</span></div></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-967.0px -199.0px" aria-hidden="true"></span><span class="nm">Ekol TV</span></div></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-141.0px -199.0px" aria-hidden="true"></span><span class="nm">Sıfır TV</span></div></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-377.0px -287.0px" aria-hidden="true"></span><span class="nm">İlke TV</span></div></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-849.0px -287.0px" aria-hidden="true"></span><span class="nm">Bloomberg HT</span></div></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/cnbc-e/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-967.0px -287.0px" aria-hidden="true"></span><span class="nm">CNBC-e</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/ekoturk-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1085.0px -287.0px" aria-hidden="true"></span><span class="nm">Ekotürk</span></a></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-967.0px -457.0px" aria-hidden="true"></span><span class="nm">Radyo Trafik</span></div></li>
+    </ul>
+  </div>
+</section>
+<section class="blok gri" id="dunya" aria-labelledby="stv-dunya-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="stv-dunya-h">Dünya haber kanalları</h2>
+      <p><a href="https://www.ssportplus.com/canli-tv/trt-world-canli-izle/">TRT World</a>, <a href="https://www.ssportplus.com/canli-tv/cnn-canli-izle/">CNN International</a>, Al Jazeera ve France 24'te dünya gündemi.</p>
+    </div>
+    <ul class="tiles">
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/trt-world-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1321.0px -287.0px" aria-hidden="true"></span><span class="nm">TRT World</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/cnn-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1440.0px -287.0px" aria-hidden="true"></span><span class="nm">CNN International</span></a></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1558.0px -287.0px" aria-hidden="true"></span><span class="nm">Al Jazeera</span></div></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-495.0px -372.0px" aria-hidden="true"></span><span class="nm">Al Jazeera Arabic</span></div></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1678.0px -287.0px" aria-hidden="true"></span><span class="nm">France 24</span></div></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-141.0px -372.0px" aria-hidden="true"></span><span class="nm">NHK World Japan</span></div></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-259.0px -372.0px" aria-hidden="true"></span><span class="nm">CGTN</span></div></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-377.0px -372.0px" aria-hidden="true"></span><span class="nm">RT</span></div></li>
+    </ul>
+  </div>
+</section>
+<section class="blok" id="belgesel" aria-labelledby="stv-belgesel-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="stv-belgesel-h">Belgesel kanalları</h2>
+      <p><a href="https://www.ssportplus.com/canli-tv/nat-geo-canli-izle/">National Geographic</a>, <a href="https://www.ssportplus.com/canli-tv/nat-geo-wild-canli-izle/">Nat Geo Wild</a>, <a href="https://www.ssportplus.com/canli-tv/dmax-canli-izle/">DMAX</a> ve <a href="https://www.ssportplus.com/canli-tv/trt-belgesel-canli-izle/">TRT Belgesel</a>'de doğa, bilim ve keşif.</p>
+    </div>
+    <ul class="tiles">
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/trt-belgesel-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-259.0px -112.0px" aria-hidden="true"></span><span class="nm">TRT Belgesel</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/nat-geo-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-377.0px -112.0px" aria-hidden="true"></span><span class="nm">National Geographic</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/nat-geo-wild-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-495.0px -112.0px" aria-hidden="true"></span><span class="nm">Nat Geo Wild</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/dmax-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-141.0px -112.0px" aria-hidden="true"></span><span class="nm">DMAX</span></a></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-613.0px -112.0px" aria-hidden="true"></span><span class="nm">CGTN Documentary</span></div></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/trt-2-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1558.0px -112.0px" aria-hidden="true"></span><span class="nm">TRT 2</span></a></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-731.0px -372.0px" aria-hidden="true"></span><span class="nm">Pati TV</span></div></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-849.0px -372.0px" aria-hidden="true"></span><span class="nm">Agro TV</span></div></li>
+    </ul>
+  </div>
+</section>
+<section class="blok gri" id="eglence" aria-labelledby="stv-eglence-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="stv-eglence-h">Eğlence kanalları</h2>
+      <p><a href="https://www.ssportplus.com/canli-tv/fx-canli-izle/">FX</a>, <a href="https://www.ssportplus.com/canli-tv/tlc-canli-izle/">TLC</a>, Show Max ve Bi Kanal'da dizi ve eğlence programları.</p>
+    </div>
+    <ul class="tiles">
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/fx-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1440.0px -24.0px" aria-hidden="true"></span><span class="nm">FX</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/tlc-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1558.0px -24.0px" aria-hidden="true"></span><span class="nm">TLC</span></a></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1678.0px -24.0px" aria-hidden="true"></span><span class="nm">Show Max</span></div></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1678.0px -112.0px" aria-hidden="true"></span><span class="nm">Bi Kanal</span></div></li>
+    </ul>
+  </div>
+</section>
+<section class="blok" id="cocuk" aria-labelledby="stv-cocuk-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="stv-cocuk-h">Çocuk kanalları</h2>
+      <p>TRT Çocuk, <a href="https://www.ssportplus.com/canli-tv/cartoon-network-canli-izle/">Cartoon Network</a> ve <a href="https://www.ssportplus.com/canli-tv/disney-junior-canli-izle/">Disney Junior</a>'da çocuklar için yayınlar.</p>
+    </div>
+    <ul class="tiles">
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1558.0px -372.0px" aria-hidden="true"></span><span class="nm">TRT Çocuk</span></div></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/trt-cocuk-diyanet-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1678.0px -372.0px" aria-hidden="true"></span><span class="nm">TRT Diyanet Çocuk</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/cartoon-network-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-731.0px -457.0px" aria-hidden="true"></span><span class="nm">Cartoon Network</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/disney-junior-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-614.0px -457.0px" aria-hidden="true"></span><span class="nm">Disney Junior</span></a></li>
+      <li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-849.0px -457.0px" aria-hidden="true"></span><span class="nm">Stoon</span></div></li>
+    </ul>
+  </div>
+</section>
+<section class="blok gri" id="muzik" aria-labelledby="stv-muzik-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="stv-muzik-h">Müzik kanalları</h2>
+      <p><a href="https://www.ssportplus.com/canli-tv/trt-muzik-canli-izle/">TRT Müzik</a>, <a href="https://www.ssportplus.com/canli-tv/power-turk-tv-canli-izle/">PowerTürk TV</a>, <a href="https://www.ssportplus.com/canli-tv/number1-tv-canli-izle/">Number1 TV</a> ve <a href="https://www.ssportplus.com/canli-tv/dream-turk-canli-izle/">Dream Türk</a>'te müzik yayınları.</p>
+    </div>
+    <ul class="tiles">
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/trt-muzik-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-967.0px -372.0px" aria-hidden="true"></span><span class="nm">TRT Müzik</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/power-turk-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1085.0px -372.0px" aria-hidden="true"></span><span class="nm">PowerTürk TV</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/number1-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1203.0px -372.0px" aria-hidden="true"></span><span class="nm">Number1 TV</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/number1-turk-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1321.0px -372.0px" aria-hidden="true"></span><span class="nm">Number1 Türk TV</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/dream-turk-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1440.0px -372.0px" aria-hidden="true"></span><span class="nm">Dream Türk</span></a></li>
+      <li><a class="tile" href="https://www.ssportplus.com/canli-tv/somine-tv-canli-dinle/"><span class="stv-lg" style="width:100px;height:66px;background-size:1920.0px auto;background-position:-1202.0px -457.0px" aria-hidden="true"></span><span class="nm">Şömine TV</span></a></li>
+    </ul>
+  </div>
+</section>
+</div>
