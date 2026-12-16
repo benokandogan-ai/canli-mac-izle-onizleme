@@ -1,0 +1,11 @@
+<?php
+/** Eklenti silindiğinde kendi kayıtlarını temizler (sayfa içeriğine dokunmaz). */
+defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
+foreach ( array( 'ssp_cmi_schedule', 'ssp_cmi_videos' ) as $k ) {
+	delete_option( $k . '_last' );
+	delete_option( $k . '_time' );
+	delete_transient( $k );
+	delete_transient( $k . '_lock' );
+}
+wp_clear_scheduled_hook( 'ssp_cmi_warm' );
+wp_clear_scheduled_hook( 'ssp_cmi_refresh_one' );

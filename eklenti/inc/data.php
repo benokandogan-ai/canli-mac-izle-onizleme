@@ -74,28 +74,55 @@ function ssp_cmi_get_schedule( $force = false ) {
 	if ( is_array( $pre ) ) {
 		return $pre;
 	}
-	$key = 'ssp_cmi_schedule';
+	return ssp_cmi_cached( 'ssp_cmi_schedule', 'ssp_cmi_fetch_schedule', SSP_CMI_SCHEDULE_TTL, $force );
+}
+
+/**
+ * Önbellek (bayat-iken-sun): ziyaretçi hiçbir zaman dış isteği beklemez.
+ *  - Taze veri varsa onu döndürür.
+ *  - Süresi dolmuşsa eldeki son veriyi HEMEN döndürür ve yenilemeyi arka plana
+ *    (WP-Cron) bırakır. Kilit sayesinde aynı anda yalnızca tek bir yenileme çalışır.
+ *  - Hiç veri yoksa (ilk kurulum) tek seferlik, kilitli olarak hemen çeker.
+ */
+function ssp_cmi_cached( $key, $fetcher, $ttl, $force = false ) {
+	$last = get_option( $key . '_last', array() );
 	if ( ! $force ) {
-		$cached = get_transient( $key );
-		if ( is_array( $cached ) ) {
-			return $cached;
+		$fresh = get_transient( $key );
+		if ( is_array( $fresh ) ) {
+			return $fresh;
+		}
+		if ( $last ) {
+			if ( ! get_transient( $key . '_lock' ) ) {
+				set_transient( $key . '_lock', 1, 2 * MINUTE_IN_SECONDS );
+				if ( ! wp_next_scheduled( 'ssp_cmi_refresh_one', array( $key ) ) ) {
+					wp_schedule_single_event( time(), 'ssp_cmi_refresh_one', array( $key ) );
+				}
+			}
+			return $last;
+		}
+		if ( get_transient( $key . '_lock' ) ) {
+			return array(); // başka bir istek zaten çekiyor
 		}
 	}
-	$items = ssp_cmi_fetch_schedule();
+	set_transient( $key . '_lock', 1, MINUTE_IN_SECONDS );
+	$items = call_user_func( $fetcher );
 	if ( $items ) {
-		set_transient( $key, $items, SSP_CMI_SCHEDULE_TTL );
+		set_transient( $key, $items, $ttl );
 		update_option( $key . '_last', $items, false );
-		return $items;
+		update_option( $key . '_time', time(), false );
+	} else {
+		// Kaynak çöktü: 5 dk boyunca tekrar denenmez, son iyi veri kullanılır.
+		set_transient( $key, $last, 5 * MINUTE_IN_SECONDS );
+		$items = $last;
 	}
-	// Kaynağa ulaşılamadı: son iyi veriyi kısa süreliğine önbelleğe al, sürekli yeniden denemesin.
-	$last = get_option( $key . '_last', array() );
-	set_transient( $key, $last, 5 * MINUTE_IN_SECONDS );
-	return $last;
+	delete_transient( $key . '_lock' );
+	return $items;
 }
 
 function ssp_cmi_fetch_schedule() {
 	$res = wp_remote_get( SSP_CMI_SCHEDULE_URL, array(
-		'timeout'    => 12,
+		'timeout'             => 12,
+		'limit_response_size' => 4 * 1024 * 1024,
 		'user-agent' => 'SSP-CanliMacIzle/' . SSP_CMI_VERSION . '; ' . home_url(),
 	) );
 	if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
@@ -106,7 +133,7 @@ function ssp_cmi_fetch_schedule() {
 
 /** /yayin-akisi/ HTML'ini ayrıştırır. Tarih, satırdaki "Takvime ekle" ICS verisinden okunur. */
 function ssp_cmi_parse_schedule( $html ) {
-	if ( ! $html || false === strpos( $html, 'streaming-time' ) ) {
+	if ( ! class_exists( 'DOMDocument' ) || ! $html || false === strpos( $html, 'streaming-time' ) ) {
 		return array();
 	}
 	$dom = new DOMDocument();
@@ -184,27 +211,12 @@ function ssp_cmi_is_program( $i ) {
 
 /** [ ['id'=>..,'title'=>..,'published'=>ISO,'desc'=>..], ... ] en yeniden eskiye */
 function ssp_cmi_get_videos( $force = false ) {
-	$key = 'ssp_cmi_videos';
-	if ( ! $force ) {
-		$cached = get_transient( $key );
-		if ( is_array( $cached ) ) {
-			return $cached;
-		}
-	}
-	$items = ssp_cmi_fetch_videos();
-	if ( $items ) {
-		set_transient( $key, $items, SSP_CMI_VIDEOS_TTL );
-		update_option( $key . '_last', $items, false );
-		return $items;
-	}
-	$last = get_option( $key . '_last', array() );
-	set_transient( $key, $last, 5 * MINUTE_IN_SECONDS );
-	return $last;
+	return ssp_cmi_cached( 'ssp_cmi_videos', 'ssp_cmi_fetch_videos', SSP_CMI_VIDEOS_TTL, $force );
 }
 
 function ssp_cmi_fetch_videos() {
 	$url = 'https://www.youtube.com/feeds/videos.xml?channel_id=' . rawurlencode( SSP_CMI_YT_CHANNEL );
-	$res = wp_remote_get( $url, array( 'timeout' => 10 ) );
+	$res = wp_remote_get( $url, array( 'timeout' => 10, 'limit_response_size' => 1024 * 1024 ) );
 	if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
 		return array();
 	}
@@ -212,6 +224,9 @@ function ssp_cmi_fetch_videos() {
 }
 
 function ssp_cmi_parse_videos( $xml ) {
+	if ( ! function_exists( 'simplexml_load_string' ) || ! $xml ) {
+		return array();
+	}
 	libxml_use_internal_errors( true );
 	$feed = simplexml_load_string( $xml );
 	libxml_clear_errors();

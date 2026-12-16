@@ -114,6 +114,15 @@ function ssp_cmi_ara_alan() {
 	echo '</div>';
 }
 
+/* Arka plan yenilemesi (ssp_cmi_cached tetikler). */
+add_action( 'ssp_cmi_refresh_one', function ( $key ) {
+	if ( 'ssp_cmi_schedule' === $key ) {
+		ssp_cmi_get_schedule( true );
+	} elseif ( 'ssp_cmi_videos' === $key ) {
+		ssp_cmi_get_videos( true );
+	}
+} );
+
 /* Önbelleği saat başı arka planda tazele; ziyaretçi hiçbir zaman soğuk istek beklemez. */
 add_action( 'ssp_cmi_warm', function () {
 	ssp_cmi_get_schedule( true );
@@ -126,6 +135,7 @@ register_activation_hook( __FILE__, function () {
 } );
 register_deactivation_hook( __FILE__, function () {
 	wp_clear_scheduled_hook( 'ssp_cmi_warm' );
+	wp_clear_scheduled_hook( 'ssp_cmi_refresh_one' );
 } );
 
 /* Yönetici araç çubuğunda "önbelleği temizle" kısayolu (yalnızca bu sayfada). */

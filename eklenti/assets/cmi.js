@@ -222,9 +222,10 @@
       + '<button type="submit">Göster</button>'
       + (tomorrow ? '<button type="button" class="quick" data-q="' + tomorrow + 'T20:00">Yarın 20:00</button>' : '')
       + '</form>'
-      + (SIM ? '<a href="' + location.pathname + '">Gerçek zamana dön</a>' : '')
+      + (SIM ? '<a class="sim-real">Gerçek zamana dön</a>' : '')
       + '</div>';
     root.insertBefore(bar, root.firstChild);
+    var back = bar.querySelector('.sim-real'); if (back) back.href = location.pathname; // DOM özelliği: HTML'e ham metin yazılmaz
     function go(v) { var p = new URLSearchParams(location.search); p.set('simule', v); location.search = p.toString(); }
     bar.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); go(this.gun.value + 'T' + (this.saat.value || '12:00')); });
     var q = bar.querySelector('.quick'); if (q) q.addEventListener('click', function () { go(q.dataset.q); });

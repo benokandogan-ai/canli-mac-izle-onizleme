@@ -25,6 +25,9 @@ function sanitize_text_field($s){ return trim(strip_tags((string)$s)); } functio
 function current_user_can($c){ return false; } function get_page_by_path($p,$o=null,$t=null){ return null; }
 function do_blocks($c){ return $c; } function wp_kses_post($s){ return $s; } function nocache_headers(){}
 function add_query_arg($k,$v,$u){ return $u.(strpos($u,'?')===false?'?':'&').$k.'='.$v; }
+function delete_transient($k){ unset($GLOBALS['__t'][$k]); }
+function wp_next_scheduled($h,$a=[]){ return $GLOBALS['__cron'][$h.json_encode($a)]??false; }
+function wp_schedule_single_event($t,$h,$a=[]){ $GLOBALS['__cron'][$h.json_encode($a)]=$t; fwrite(STDERR,"cron planlandı: $h ".json_encode($a)."\n"); }
 function do_action($h){ foreach($GLOBALS['__f'][$h]??[] as $cb){ $cb(); } }
 function wp_remote_get($url,$args=[]){
   $ch=curl_init($url);
