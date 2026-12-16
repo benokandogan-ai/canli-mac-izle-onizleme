@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>S Sport Plus&rsquo;la Fenerbahçe TV Canlı İzle – önizleme</title><link rel="stylesheet" href="https://use.typekit.net/vzq1kds.css"><style>body{margin:0;font-family:system-ui,sans-serif;background:#fff}.onz{background:#ffd34d;padding:8px 16px;font:600 13px/1.4 system-ui;text-align:center}.onz a{color:inherit}.hdr{background:#0b1638;color:#fff;padding:22px 24px;font-size:14px}.foot{background:#0b1638;color:#fff;padding:40px 24px;font-size:14px}</style><style>/* =====================================================================
+   S Sport Plus – Canlı TV İzle eklentisi · v1.0
+   Giriş: LaLiga içerik sayfasıyla aynı dil (ITC Avant Garde başlık, #e30613).
+   Bölümler: kurumsal kimlik (Cera Pro, #0033A0). Tüm kurallar .stv altında.
+   ===================================================================== */
+@font-face{font-family:"Cera Pro";src:url(../fonts/cera-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cera Pro";src:url(../fonts/cera-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cera Pro";src:url(../fonts/cera-700.woff2) format("woff2");font-weight:700;font-display:swap}
+.stv{--red:#CF0A2C;--red-h:#B0092A;--blue:#0033A0;--blue-h:#002A85;--blue-50:#EEF2FA;--g50:#F5F6F7;--line:#DADDDF;--ink:#16181B;--ink2:#3F4449;--muted:#5C6268;
+  --f:"Cera Pro","Century Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fs-h1:clamp(1.875rem,1.4rem + 1.9vw,2.75rem);--fs-h2:clamp(1.25rem,1.1rem + .6vw,1.5rem);
+  --wrap:1200px;--gutter:clamp(16px,3.5vw,32px);--r:4px;
+  position:relative;background:#fff;color:var(--ink);font:400 16px/1.55 var(--f);-webkit-font-smoothing:antialiased;text-align:left}
+.stv *,.stv *::before,.stv *::after{box-sizing:border-box}
+.stv h1,.stv h2,.stv h3,.stv p,.stv ul,.stv figure{margin:0;padding:0;text-transform:none}
+.stv h1,.stv h2,.stv h3{font-family:var(--f);font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--blue);text-wrap:balance}
+.stv h2{font-size:var(--fs-h2)}
+.stv h3{font-size:1rem;color:var(--ink)}
+.stv ul{list-style:none}
+.stv a{color:inherit}
+.stv button,.stv input{font:inherit;text-transform:none;letter-spacing:normal;margin:0}
+.stv :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stv .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stv [id]{scroll-margin-top:110px}
+.stv .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.stv .blok{padding:40px 0;border-top:1px solid var(--line)}
+.stv .gri{background:var(--g50)}
+.stv .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;margin-bottom:24px}
+.stv .sec-head h2{display:flex;align-items:center;gap:10px}
+.stv .sec-head h2::before{content:"";flex:none;width:12px;height:12px;background:var(--blue)}
+.stv .sec-head p{color:var(--muted);font-size:.875rem;max-width:60ch}
+.stv .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;font:700 .9375rem/1 var(--f);text-decoration:none;border-radius:var(--r);background:var(--red);color:#fff;transition:background-color 140ms}
+.stv .btn:hover{background:var(--red-h);color:#fff}
+.stv .textlink,.stv .metin a,.stv .faq .a a{color:var(--blue);font-weight:500;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.stv a:hover{text-decoration-thickness:2px}
+/* logo (resmi kanal görselinden kırpılır) */
+.stv-lg{display:block;flex:none;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-repeat:no-repeat;border-radius:var(--r)}
+.stv-lg--img{overflow:hidden;background:#fff}.stv-lg--img img{display:block;width:100%;height:100%;object-fit:contain}
+.stv-lg--bos{background:#f6f7f9}
+/* giriş — LaLiga içerik sayfasıyla aynı dil */
+.stv .hero{position:relative;padding:72px 0 48px;background:radial-gradient(circle at 0 0,#fff0f1 0,rgba(255,240,241,0) 42%)}
+.stv .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center}
+.stv .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid rgba(17,18,23,.1);border-radius:999px;background:rgba(255,255,255,.78);color:#e30613;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;line-height:1}
+.stv .eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:#e30613;box-shadow:0 0 0 5px rgba(227,6,19,.11)}
+.stv .hero h1{margin-top:18px;max-width:720px;font-family:itc-avant-garde-gothic-pro,"Cera Pro",system-ui,sans-serif;font-size:clamp(42px,6vw,80px);line-height:1.02;letter-spacing:-.068em;font-weight:950;color:#1e2246}
+.stv .hero h1 span{color:#e30613}
+.stv .lead{max-width:620px;margin-top:22px;color:#68707d;font-size:18px;line-height:1.72}
+.stv .lead strong{color:#1e2246;font-weight:500}
+.stv .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.stv .pbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;font:700 14px/1 var(--f);text-decoration:none;transition:transform .25s ease,background-color .25s ease,box-shadow .25s ease}
+.stv .pbtn:hover{transform:translateY(-2px)}
+.stv .pbtn-red{background:#e30613;color:#fff;box-shadow:0 16px 32px rgba(227,6,19,.2)}
+.stv .pbtn-red:hover{background:#a9000a;color:#fff}
+.stv .pbtn-ghost{background:#fff;color:#111217;border:1px solid rgba(17,18,23,.1)}
+.stv .minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:38px;max-width:680px}
+.stv .mini{min-height:112px;padding:18px;border-radius:24px;background:rgba(255,255,255,.78);border:1px solid rgba(17,18,23,.1);box-shadow:0 14px 38px rgba(10,12,18,.08)}
+.stv .mini b{display:block;color:#e30613;font-size:23px;line-height:1;margin-bottom:8px;letter-spacing:-.03em;font-weight:700}
+.stv .mini span{display:block;color:#68707d;font-size:13px;line-height:1.45;font-weight:500}
+/* sağdaki kart */
+.stv .next{width:100%;max-width:480px;justify-self:end;background:#fff;border-radius:30px;border:1px solid rgba(17,18,23,.1);box-shadow:0 24px 70px rgba(10,12,18,.12);overflow:hidden}
+.stv .next-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1e2246;color:#fff;padding:20px 24px}
+.stv .next-head h2{font-size:1.0625rem;color:#fff}
+.stv .next-head p{font-size:12px;font-weight:700;background:#e30613;color:#fff;border-radius:999px;padding:6px 10px;line-height:1}
+.stv .cats li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:14px 24px;border-top:1px solid rgba(17,18,23,.08)}
+.stv .cats li:first-child{border-top:0}
+.stv .cats b{font-weight:700;font-size:.9375rem;color:#1e2246}
+.stv .cats .lgs{grid-column:1;display:flex;flex-wrap:wrap;gap:6px}
+.stv .cats .lgs .stv-lg{border-radius:8px;box-shadow:0 0 0 1px rgba(17,18,23,.1)}
+.stv .cats .go{grid-row:1/3;grid-column:2;color:#a9000a;font-size:.875rem;font-weight:700;text-decoration:underline;text-decoration-color:rgba(227,6,19,.3);text-underline-offset:3px;padding:8px 0 8px 8px}
+.stv .next-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid rgba(17,18,23,.08);background:#f6f7f9;padding:14px 24px;font-size:.8125rem;color:#68707d}
+.stv .next-foot a{color:#a9000a;font-weight:700}
+/* kategori bölümleri ve kanal kutuları */
+.stv .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.stv .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;min-height:118px;padding:16px 10px 14px;background:#fff;border:1px solid rgba(17,18,23,.1);border-radius:16px;text-decoration:none;color:#1e2246;text-align:center;transition:border-color 140ms,box-shadow 140ms,transform 140ms}
+.stv a.tile:hover{border-color:var(--blue);box-shadow:0 10px 26px rgba(10,12,18,.08);transform:translateY(-2px)}
+.stv .tile .nm{font-weight:700;font-size:.875rem;line-height:1.25}
+.stv .sec-head p a{color:var(--blue);font-weight:500;text-decoration:underline;text-underline-offset:.2em}
+/* metin sütunları */
+.stv .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
+.stv .cols h3{margin-bottom:8px}
+.stv .cols p{font-size:.9375rem;color:var(--ink2)}
+/* SSS */
+.stv .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}
+.stv .faq details{border-bottom:1px solid var(--line)}
+.stv .faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:12px;align-items:center;padding:12px 0;font-weight:500;font-size:.9375rem;line-height:1.35;min-height:48px;color:var(--ink)}
+.stv .faq summary::-webkit-details-marker{display:none}
+.stv .faq summary::after{content:"";width:8px;height:8px;justify-self:center;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg) translate(-2px,-2px);transition:transform 200ms}
+.stv .faq details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.stv .faq summary:hover{color:var(--blue)}
+.stv .faq .a{padding:0 24px 16px 0;font-size:.875rem;color:var(--ink2)}
+@media (max-width:980px){.stv .hero-grid{grid-template-columns:1fr}.stv .next{justify-self:start}}
+@media (max-width:880px){.stv .cols,.stv .faq{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .stv .hero{padding-top:40px}
+  .stv .minis{grid-template-columns:1fr;gap:10px}
+  .stv .mini{min-height:0;padding:14px 18px;display:flex;align-items:baseline;gap:12px}.stv .mini b{margin:0;font-size:19px;flex:none}
+  .stv .next{border-radius:24px}.stv .next-head,.stv .cats li,.stv .next-foot{padding-inline:18px}
+  .stv .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stv .blok{padding:32px 0}
+}
+@media (prefers-reduced-motion:reduce){.stv *{transition:none !important}}
+
+/* ---------- ara alan (blok düzenleyici / ortak blok) ---------- */
+.stv-ara{padding:40px 0;border-top:1px solid #DADDDF}
+.stv-ara-ic{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,3.5vw,32px)}
+.stv-ara-ic>*:first-child{margin-top:0}
+/* ---------- kanal sayfası ---------- */
+.stv .hero-ch{display:flex;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid rgba(17,18,23,.08)}
+.stv .hero-ch .stv-lg{box-shadow:0 0 0 1px rgba(17,18,23,.1);border-radius:12px;background-color:#fff}
+.stv .hero-ch b{display:block;font-size:1.125rem;color:#1e2246}
+.stv .hero-ch span.k{font-size:.8125rem;color:#68707d}
+.stv .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0}
+.stv .facts dt,.stv .facts dd{margin:0;padding:12px 0;border-top:1px solid rgba(17,18,23,.08);font-size:.875rem}
+.stv .facts dt{padding-left:24px;padding-right:16px;color:#68707d}
+.stv .facts dd{padding-right:24px;color:#1e2246;font-weight:500}
+.stv .facts dt:first-of-type,.stv .facts dt:first-of-type+dd{border-top:0}
+.stv .facts a{color:#a9000a;font-weight:700}
+/* makale: sayfanın blok düzenleyicideki içeriği */
+.stv-makale{padding:40px 0 48px;border-top:1px solid #DADDDF;background:#fff;color:#16181B;font:400 17px/1.7 "Cera Pro","Century Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.stv-makale .stv-yazi{box-sizing:border-box;max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,3.5vw,32px)}
+.stv-makale .stv-yazi>*{max-width:780px}
+.stv-makale h2{margin:44px 0 12px;font:700 clamp(1.375rem,1.2rem + .7vw,1.75rem)/1.25 "Cera Pro",system-ui,sans-serif;color:#0033A0;letter-spacing:-.01em;text-transform:none}
+.stv-makale h2:first-child{margin-top:0}
+.stv-makale h3{margin:28px 0 8px;font:700 1.125rem/1.35 "Cera Pro",system-ui,sans-serif;color:#1e2246;text-transform:none;letter-spacing:0}
+.stv-makale p{margin:0 0 16px;color:#3F4449}
+.stv-makale ul,.stv-makale ol{margin:0 0 20px;padding-left:1.25em;color:#3F4449}
+.stv-makale li{margin:6px 0;padding-left:4px}
+.stv-makale li::marker{color:#e30613;font-weight:700}
+.stv-makale a{color:#0033A0;font-weight:500;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.stv-makale a:hover{text-decoration-thickness:2px}
+.stv-makale strong{color:#16181B;font-weight:700}
+.stv-makale .wp-block-buttons{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.stv-makale .wp-block-button__link{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:#e30613;color:#fff;font:700 14px/1 "Cera Pro",system-ui,sans-serif;text-decoration:none;box-shadow:0 16px 32px rgba(227,6,19,.2)}
+.stv-makale .wp-block-button__link:hover{background:#a9000a;color:#fff}
+.stv-makale .is-style-outline .wp-block-button__link{background:#fff;color:#111217;border:1px solid rgba(17,18,23,.1);box-shadow:none}
+/* Yoast SSS bloğu */
+.stv-makale .schema-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;max-width:none !important;margin-top:8px}
+.stv-makale .schema-faq-section{padding:16px 0;border-bottom:1px solid #DADDDF}
+.stv-makale .schema-faq-question{display:block;margin-bottom:6px;font-size:1rem;line-height:1.4;color:#1e2246}
+.stv-makale .schema-faq-answer{margin:0;font-size:.9375rem;color:#3F4449}
+@media (max-width:880px){.stv-makale .schema-faq{grid-template-columns:1fr}}
+@media (max-width:640px){.stv-makale{font-size:16px;padding-top:32px}.stv .facts dt{padding-left:18px}.stv .facts dd{padding-right:18px}.stv .hero-ch{padding:16px 18px}}
+@media (prefers-reduced-motion:reduce){.stv-makale *{transition:none !important}}
+/* Kanal makalesi: kısa kartlar, adımlar, kanal çipleri */
+.stv-makale .stv-yazi>.stv-kartlar,.stv-makale .stv-yazi>.stv-adimlar{max-width:none}
+.stv-makale .stv-kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,40%),1fr));gap:12px;margin:8px 0 8px}
+.stv-makale .stv-kartlar>*{margin:0}
+.stv-makale .stv-kartlar>.wp-block-group__inner-container{display:contents}
+.stv-makale .stv-kart>.wp-block-group__inner-container>*:last-child{margin-bottom:0}
+.stv-makale .stv-kartlar .stv-kart{margin:0}
+.stv-makale .stv-kart{padding:18px 20px;border:1px solid #DADDDF;border-radius:20px;background:#fff}
+.stv-makale .stv-kart h3{margin:0 0 4px;font-size:1.0625rem}
+.stv-makale .stv-kart p{margin:0;font-size:.9375rem;line-height:1.5}
+.stv-makale ol.stv-adimlar{counter-reset:adim;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,40%),1fr));gap:12px;margin:8px 0 16px;padding:0;list-style:none}
+.stv-makale ol.stv-adimlar li{counter-increment:adim;margin:0;padding:16px 20px;border-radius:20px;background:#F4F5F6;color:#1e2246;font-weight:500;font-size:.9375rem;line-height:1.5}
+.stv-makale ol.stv-adimlar li::before{content:counter(adim);display:grid;place-items:center;width:28px;height:28px;margin-bottom:10px;border-radius:50%;background:#e30613;color:#fff;font-weight:700;font-size:14px}
+.stv-makale ul.stv-cipler{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px;padding:0;list-style:none}
+.stv-makale ul.stv-cipler li{margin:0;padding:0}
+.stv-makale ul.stv-cipler a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #DADDDF;border-radius:999px;color:#1e2246;font-weight:500;font-size:.9375rem;text-decoration:none}
+.stv-makale ul.stv-cipler a:hover{border-color:#e30613;color:#e30613}
+@media (max-width:600px){.stv-makale .stv-kart{padding:14px 16px}.stv-makale ol.stv-adimlar li{padding:14px 16px}}
+/* Kanal makalesi v1.1: lacivert vurgu kutusu, 3'lü kartlar, düz çipler */
+.stv-makale .stv-yazi>.stv-vurgu{max-width:none}
+.stv-makale .stv-vurgu{margin:8px 0 8px;padding:clamp(24px,4vw,44px);border-radius:28px;background:#1e2246;color:#fff;position:relative;overflow:hidden}
+.stv-makale .stv-vurgu::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:#e30613}
+.stv-makale .stv-vurgu>.wp-block-group__inner-container>*,.stv-makale .stv-vurgu>*{max-width:none}
+.stv-makale .stv-vurgu h2{margin-top:0;color:#fff}
+.stv-makale .stv-vurgu p{color:rgba(255,255,255,.82)}
+.stv-makale .stv-vurgu a:not(.wp-block-button__link){color:#fff}
+.stv-makale .stv-vurgu .stv-kart{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+.stv-makale .stv-vurgu .stv-kart h3{color:#fff}
+.stv-makale .stv-vurgu .stv-kart p{color:rgba(255,255,255,.75)}
+.stv-makale .stv-vurgu .is-style-outline .wp-block-button__link{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;box-shadow:none}
+.stv-makale .stv-vurgu .is-style-outline .wp-block-button__link:hover{border-color:#fff;background:transparent}
+.stv-makale .stv-vurgu .wp-block-buttons{margin-bottom:0}
+.stv-makale .stv-kartlar--3{grid-template-columns:repeat(auto-fit,minmax(min(300px,40%),1fr))}
+.stv-makale .stv-kart h3::before{content:"";display:block;width:24px;height:3px;margin-bottom:12px;border-radius:2px;background:#e30613}
+.stv-makale ul.stv-cipler--duz li{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-weight:500;font-size:.9375rem}
+.stv-makale:not(.stv-seo-alan) .stv-yazi>p:first-child{font-size:1.125rem;color:#1e2246}
+/* SSS akordeonu (ctv.js) */
+.stv-makale .schema-faq.stv-acc{align-items:start}
+.stv-makale .stv-acc .schema-faq-section{padding:0}
+.stv-makale .stv-acc .schema-faq-question{margin:0}
+.stv-makale .stv-acc .schema-faq-question button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:56px;padding:14px 0;border:0;background:none;color:#1e2246;font:700 1rem/1.4 "Cera Pro",system-ui,sans-serif;text-align:left;cursor:pointer}
+.stv-makale .stv-acc .schema-faq-question button::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#F4F5F6;color:#e30613;font-size:18px;font-weight:700;line-height:1}
+.stv-makale .stv-acc .acik .schema-faq-question button::after{content:"−"}
+.stv-makale .stv-acc .schema-faq-question button:focus-visible,.stv-makale .stv-devam:focus-visible{outline:2px solid #e30613;outline-offset:2px}
+.stv-makale .stv-acc .schema-faq-answer{display:none;padding:0 0 16px}
+.stv-makale .stv-acc .acik .schema-faq-answer{display:block}
+/* En alttaki SEO metni: Devamını oku */
+.stv-seo-alan{border-top:0}
+.stv-makale .stv-seo-kutu{position:relative}
+.stv-makale .stv-seo-kutu.kapali{max-height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.stv-makale .stv-devam{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;padding:0 22px;border:1px solid #DADDDF;border-radius:999px;background:#fff;color:#1e2246;font:700 14px/1 "Cera Pro",system-ui,sans-serif;cursor:pointer}
+.stv-makale .stv-devam:hover{border-color:#e30613;color:#e30613}
+.stv-makale .stv-devam[hidden]{display:none}
+/* Uzun kanal adlarında H1 ikinci satırı tek satıra sığsın diye küçülür (--u = karakter sayısı) */
+.stv-kanal .stv .hero h1 span{font-size:max(30px,min(1em,calc(1em * 16.5 / var(--u,16))))}
+</style></head><body class="page ssp-ctv"><div class="onz">ÖNİZLEME (ssportplus.com değildir) · Üst menü ve alt bilgi sitenin temasından gelir · <a href="../">Tüm kanallar</a></div><div class="hdr">Sitenin üst menüsü</div><main id="icerik" class="stv-sayfa stv-kanal">
+<div class="stv" id="stv">
+<section class="hero" aria-labelledby="stv-h1">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">FENERBAHÇE TV İZLE</p>
+      <h1 id="stv-h1">S&nbsp;Sport&nbsp;Plus&rsquo;la <br><span style="--u:24">Fenerbahçe TV Canlı İzle</span></h1>
+      <p class="lead">Sarı-lacivertlilerin resmî kanalı Fenerbahçe TV S Sport Plus’ta canlı!</p>
+      <div class="hero-actions">
+        <a class="pbtn pbtn-red" href="https://app.ssportplus.com/account/signup">Üye ol, hemen izle</a>
+        <a class="pbtn pbtn-ghost" href="../">Tüm kanallar</a>
+      </div>
+      <div class="minis">
+        <p class="mini"><b>Canlı Yayın</b><span>Televizyonla aynı anda.</span></p>
+        <p class="mini"><b>Her Ekranda</b><span>Telefon, tablet, bilgisayar ve Smart TV.</span></p>
+        <p class="mini"><b>Taahhüt Yok</b><span>Kurulum ve dekoder gerekmez.</span></p>
+      </div>
+    </div>
+    <aside class="next" aria-labelledby="stv-kart">
+      <div class="next-head"><h2 id="stv-kart">Kanal bilgisi</h2><p>Canlı</p></div>
+      <div class="hero-ch"><span class="stv-lg" style="width:120px;height:79px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:2304.0px auto;background-position:-1443.6px -28.8px" aria-hidden="true"></span><div><b>Fenerbahçe TV</b><span class="k">Spor</span></div></div>
+      <dl class="facts">
+        <dt>Kategori</dt><dd><a href="../#spor">Spor kanalları</a></dd>
+        <dt>Nerede?</dt><dd>S Sport Plus › Canlı TV</dd>
+        <dt>Cihazlar</dt><dd>Web, iOS, Android, Smart TV</dd>
+        <dt>Kurulum</dt><dd>Gerekmez, internet yeterli</dd>
+      </dl>
+      <div class="next-foot"><span>Bugün hangi maç hangi kanalda?</span><a href="https://www.ssportplus.com/canli-mac-izle/">Canlı Maç İzle</a></div>
+    </aside>
+  </div>
+</section>
+</div>
+
+<article class="stv-makale" id="hakkinda">
+  <div class="stv-yazi">
+
+<div class="wp-block-group stv-vurgu"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h2 class="wp-block-heading">Fenerbahçe’nin nabzı Fenerbahçe TV’de!</h2>
+
+
+
+<p class="wp-block-paragraph">Fenerbahçe TV, Fenerbahçe’nin resmî kulüp kanalı; kulüp haberleri, röportajlar, antrenmanlar ve özel yapımlarla taraftarın nabzını tutar. S Sport Plus ile Fenerbahçe TV’yi televizyonla aynı anda, dilediğiniz ekranda izleyin.</p>
+
+
+
+<div class="wp-block-group stv-kartlar"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Kulüp haberleri</h3>
+
+
+
+<p class="wp-block-paragraph">Fenerbahçe’den son gelişmeler.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Röportajlar</h3>
+
+
+
+<p class="wp-block-paragraph">Futbolcu ve teknik ekiple söyleşiler.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Antrenmanlar</h3>
+
+
+
+<p class="wp-block-paragraph">Hazırlık ve kamp görüntüleri.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Arşiv</h3>
+
+
+
+<p class="wp-block-paragraph">Unutulmaz maçlar ve anlar.</p>
+
+
+</div></div>
+
+
+</div></div>
+
+
+
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://app.ssportplus.com/account/signup">Üye ol, hemen izle</a></div>
+
+
+
+<div class="wp-block-button is-style-outline is-style-outline--1"><a class="wp-block-button__link wp-element-button" href="https://www.ssportplus.com/canli-mac-izle/">Bugün hangi maç hangi kanalda?</a></div>
+
+
+</div>
+
+
+</div></div>
+
+
+
+<h2 class="wp-block-heading">S Sport Plus ile Fenerbahçe TV izlemenin avantajları</h2>
+
+
+
+<div class="wp-block-group stv-kartlar stv-kartlar--3"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Canlı yayın</h3>
+
+
+
+<p class="wp-block-paragraph">Fenerbahçe TV yayını televizyonla aynı anda.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Canlı maçlar</h3>
+
+
+
+<p class="wp-block-paragraph">Fenerbahçe TV’nin karşılaşmaları televizyonla aynı anda.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Her ekranda</h3>
+
+
+
+<p class="wp-block-paragraph">Telefon, tablet, bilgisayar ve Smart TV’de aynı üyelikle.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Anten, uydu yok</h3>
+
+
+
+<p class="wp-block-paragraph">İnternet bağlantısı yeterli; kurulum ve dekoder gerekmez.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Zengin spor içeriği</h3>
+
+
+
+<p class="wp-block-paragraph">LaLiga, Serie A, Bundesliga, EuroLeague, NBA, MotoGP, UFC ve çok daha fazlası.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Popüler kanallar</h3>
+
+
+
+<p class="wp-block-paragraph">Spor, haber, eğlence, belgesel ve çocuk kanalları tek platformda.</p>
+
+
+</div></div>
+
+
+</div></div>
+
+
+
+<h2 class="wp-block-heading">Fenerbahçe TV canlı nasıl izlenir?</h2>
+
+
+
+<ol class="wp-block-list stv-adimlar">
+<li>S Sport Plus hesabınızla giriş yapın.</li>
+
+
+<li>Canlı TV bölümüne gidin.</li>
+
+
+<li>Kanallar arasından Fenerbahçe TV’yi seçin.</li>
+
+
+<li>Canlı yayını izlemeye başlayın.</li>
+
+</ol>
+
+
+
+<p class="wp-block-paragraph">Henüz üye değil misiniz? <a href="https://app.ssportplus.com/account/signup">Paketleri inceleyin</a>, size uygun olanı seçin.</p>
+
+
+
+<h2 class="wp-block-heading">Fenerbahçe TV canlı izle hakkında sıkça sorulan sorular</h2>
+
+
+
+<div class="schema-faq wp-block-yoast-faq-block"><div class="schema-faq-section" id="faq-question-1797024600000"><strong class="schema-faq-question">Fenerbahçe TV S Sport Plus’ta var mı?</strong> <p class="schema-faq-answer">Evet. Fenerbahçe TV, S Sport Plus’ın Canlı TV bölümünde yer alır; yayını televizyonla aynı anda izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797024601000"><strong class="schema-faq-question">Fenerbahçe TV canlı yayını nereden izlenir?</strong> <p class="schema-faq-answer">S Sport Plus web sitesi ve uygulamasından. Hesabınıza giriş yapıp Canlı TV bölümünden Fenerbahçe TV’yi seçmeniz yeterli.</p> </div> <div class="schema-faq-section" id="faq-question-1797024602000"><strong class="schema-faq-question">Fenerbahçe maçları Fenerbahçe TV’de canlı yayınlanır mı?</strong> <p class="schema-faq-answer">Maçların canlı yayınları yayın haklarına göre farklı kanallardadır. Fenerbahçe’nin günün maçını hangi kanalda olduğunu Canlı Maç İzle sayfasında görebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797024603000"><strong class="schema-faq-question">Fenerbahçe TV telefondan nasıl izlenir?</strong> <p class="schema-faq-answer">iOS veya Android cihazınıza S Sport Plus uygulamasını indirin, giriş yapın ve Canlı TV’den Fenerbahçe TV’yi seçin.</p> </div> <div class="schema-faq-section" id="faq-question-1797024604000"><strong class="schema-faq-question">Fenerbahçe TV Smart TV’den izlenir mi?</strong> <p class="schema-faq-answer">Evet. S Sport Plus uygulamasını destekleyen Smart TV’lerde Fenerbahçe TV’yi büyük ekranda izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797024605000"><strong class="schema-faq-question">Fenerbahçe TV için uydu ya da dekoder gerekir mi?</strong> <p class="schema-faq-answer">Hayır. İnternet bağlantısı yeterli; kurulum ve dekoder gerekmez.</p> </div> </div>
+
+
+
+
+  </div>
+</article>
+
+<div style="max-width:1200px;margin:32px auto;padding:40px 24px;border:2px dashed #A3A8AC;border-radius:16px;text-align:center;font:500 15px/1.5 system-ui;color:#5C6268">ARA ALAN · Ortak fiyat deseni (canli-tv-ara-alan) burada görünür</div>
+<div class="stv">
+<section class="blok gri" aria-labelledby="stv-diger-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="stv-diger-h">Diğer spor kanalları</h2>
+      <p><a href="../">Tüm canlı TV kanalları</a></p>
+    </div>
+    <ul class="tiles"><li><a class="tile" href="../s-sport-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-141.0px -24.0px" aria-hidden="true"></span><span class="nm">S Sport</span></a></li><li><a class="tile" href="../s-sport-2-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-259.0px -24.0px" aria-hidden="true"></span><span class="nm">S Sport 2</span></a></li><li><a class="tile" href="../trt-spor-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-377.0px -24.0px" aria-hidden="true"></span><span class="nm">TRT Spor</span></a></li><li><a class="tile" href="../trt-spor-yildiz-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-495.0px -24.0px" aria-hidden="true"></span><span class="nm">TRT Spor Yıldız</span></a></li><li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-613.0px -24.0px" aria-hidden="true"></span><span class="nm">HT Spor</span></div></li><li><a class="tile" href="../eurosport-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-731.0px -24.0px" aria-hidden="true"></span><span class="nm">Eurosport</span></a></li><li><a class="tile" href="../eurosport-2-canli-izle-2/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-849.0px -24.0px" aria-hidden="true"></span><span class="nm">Eurosport 2</span></a></li><li><a class="tile" href="../sports-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-1321.0px -24.0px" aria-hidden="true"></span><span class="nm">Sports TV</span></a></li><li><a class="tile" href="../w-sport-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-1085.0px -24.0px" aria-hidden="true"></span><span class="nm">W Sport</span></a></li><li><a class="tile" href="../redbull-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-967.0px -24.0px" aria-hidden="true"></span><span class="nm">Red Bull TV</span></a></li><li><a class="tile" href="../tay-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-613.0px -372.0px" aria-hidden="true"></span><span class="nm">Tay TV</span></a></li><li><a class="tile" href="../radyo-spor-canli-dinle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-1085.0px -457.0px" aria-hidden="true"></span><span class="nm">Radyo Spor</span></a></li></ul>  </div>
+</section>
+</div>
+
+<section class="stv-makale stv-seo-alan" id="detay" aria-label="Fenerbahçe TV hakkında">
+  <div class="stv-yazi">
+    <div class="stv-seo-kutu" id="stv-seo-kutu">
+
+<div class="wp-block-group stv-seo"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h2 class="wp-block-heading">Fenerbahçe TV canlı izle</h2>
+
+
+
+<p class="wp-block-paragraph">Fenerbahçe TV, Fenerbahçe’nin resmî kulüp kanalı; kulüp haberleri, röportajlar, antrenmanlar ve özel yapımlarla taraftarın nabzını tutar. S Sport Plus ile Fenerbahçe TV canlı yayınını bilgisayarınızdan, telefonunuzdan, tabletinizden veya Smart TV’nizden izleyebilirsiniz.</p>
+
+
+
+<h3 class="wp-block-heading">Her ekranda Fenerbahçe TV</h3>
+
+
+
+<p class="wp-block-paragraph">iOS ve Android uygulamalarıyla telefon ve tablette, web sitesiyle bilgisayarda, uygulamayı destekleyen Smart TV’lerde büyük ekranda Fenerbahçe TV keyfi. Anten, uydu ya da dekoder gerekmez; internet bağlantısı yeterli.</p>
+
+
+
+<h3 class="wp-block-heading">Tek üyelikle 70’ten fazla kanal</h3>
+
+
+
+<p class="wp-block-paragraph">S Sport Plus üyeliğinizle Fenerbahçe TV’nin yanı sıra ulusal, spor, haber, belgesel, çocuk ve müzik kanallarını da izleyebilirsiniz. Tüm kanallar için <a href="../">Canlı TV İzle</a> sayfasına göz atın. Günün maçlarını <a href="https://www.ssportplus.com/canli-mac-izle/">Canlı Maç İzle</a> sayfasında görebilirsiniz.</p>
+
+
+</div></div>
+    </div>
+    <button type="button" class="stv-devam" aria-controls="stv-seo-kutu" aria-expanded="true" hidden>Devamını oku</button>
+  </div>
+</section>
+</main><div class="foot">Sitenin alt bilgisi</div><script>/* S Sport Plus – Canlı TV: kanal sayfası. "Devamını oku" ve SSS akordeonu. JS yoksa her şey açık görünür. */
+(function () {
+	'use strict';
+	var kutu = document.getElementById('stv-seo-kutu');
+	var btn = document.querySelector('.stv-devam');
+	if (kutu && btn && kutu.scrollHeight > 420) {
+		var ac = function (acik) {
+			kutu.classList.toggle('kapali', !acik);
+			btn.setAttribute('aria-expanded', acik ? 'true' : 'false');
+			btn.textContent = acik ? 'Daha az göster' : 'Devamını oku';
+		};
+		btn.hidden = false;
+		ac(false);
+		btn.addEventListener('click', function () {
+			var acik = btn.getAttribute('aria-expanded') !== 'true';
+			ac(acik);
+			if (!acik) { kutu.scrollIntoView({ block: 'start' }); }
+		});
+	}
+	var n = 0;
+	document.querySelectorAll('.stv-makale .schema-faq').forEach(function (faq) {
+		faq.classList.add('stv-acc');
+		faq.querySelectorAll('.schema-faq-section').forEach(function (sec) {
+			var q = sec.querySelector('.schema-faq-question');
+			var a = sec.querySelector('.schema-faq-answer');
+			if (!q || !a) { return; }
+			var id = 'stv-faq-a' + (++n);
+			a.id = a.id || id;
+			var b = document.createElement('button');
+			b.type = 'button';
+			b.setAttribute('aria-expanded', 'false');
+			b.setAttribute('aria-controls', a.id);
+			while (q.firstChild) { b.appendChild(q.firstChild); }
+			q.appendChild(b);
+			b.addEventListener('click', function () {
+				var acik = b.getAttribute('aria-expanded') !== 'true';
+				b.setAttribute('aria-expanded', acik ? 'true' : 'false');
+				sec.classList.toggle('acik', acik);
+			});
+		});
+	});
+})();
+</script></body></html>
