@@ -1,0 +1,111 @@
+<?php
+/**
+ * Plugin Name: S Sport Plus – Canlı Maç İzle sayfası
+ * Description: /canli-mac-izle/ sayfasını yeni tasarımla gösterir. Yayın akışını /yayin-akisi/ sayfasından, maç özetlerini YouTube kanalından otomatik çeker; elle güncelleme gerekmez.
+ * Version: 1.0.0
+ * Requires PHP: 7.4
+ * Text Domain: ssp-cmi
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'SSP_CMI_VERSION', '1.0.0' );
+define( 'SSP_CMI_DIR', plugin_dir_path( __FILE__ ) );
+define( 'SSP_CMI_URL', plugin_dir_url( __FILE__ ) );
+
+/* Ayarlar — gerekirse wp-config.php içinde aynı sabitlerle değiştirilebilir. */
+defined( 'SSP_CMI_PAGE_SLUG' )      || define( 'SSP_CMI_PAGE_SLUG', 'canli-mac-izle' );
+defined( 'SSP_CMI_SCHEDULE_URL' )   || define( 'SSP_CMI_SCHEDULE_URL', home_url( '/yayin-akisi/' ) );
+defined( 'SSP_CMI_YT_CHANNEL' )     || define( 'SSP_CMI_YT_CHANNEL', 'UCCUP-lWggERaEFd0qFPI7JA' );
+defined( 'SSP_CMI_SCHEDULE_TTL' )   || define( 'SSP_CMI_SCHEDULE_TTL', 15 * MINUTE_IN_SECONDS );
+defined( 'SSP_CMI_VIDEOS_TTL' )     || define( 'SSP_CMI_VIDEOS_TTL', 30 * MINUTE_IN_SECONDS );
+defined( 'SSP_CMI_SIGNUP_URL' )     || define( 'SSP_CMI_SIGNUP_URL', 'https://app.ssportplus.com/account/signup' );
+
+require_once SSP_CMI_DIR . 'inc/config.php';
+require_once SSP_CMI_DIR . 'inc/data.php';
+require_once SSP_CMI_DIR . 'inc/render.php';
+require_once SSP_CMI_DIR . 'inc/schema.php';
+
+/** Bu istek /canli-mac-izle/ sayfası mı? */
+function ssp_cmi_is_page() {
+	return is_page( SSP_CMI_PAGE_SLUG );
+}
+
+/* Sayfa şablonu: temanın header/footer'ı korunur, yalnızca içerik bölümü değişir. */
+add_filter( 'template_include', function ( $template ) {
+	if ( ssp_cmi_is_page() ) {
+		return SSP_CMI_DIR . 'templates/page-canli-mac-izle.php';
+	}
+	return $template;
+}, 99 );
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! ssp_cmi_is_page() ) {
+		return;
+	}
+	wp_enqueue_style( 'ssp-cmi', SSP_CMI_URL . 'assets/cmi.css', array(), SSP_CMI_VERSION );
+	wp_enqueue_script( 'ssp-cmi', SSP_CMI_URL . 'assets/cmi.js', array(), SSP_CMI_VERSION, true );
+	wp_localize_script( 'ssp-cmi', 'SSP_CMI', array(
+		'rest'    => esc_url_raw( rest_url( 'ssp-cmi/v1/bugun' ) ),
+		'channel' => SSP_CMI_YT_CHANNEL,
+	) );
+}, 20 );
+
+/*
+ * REST: sayfa bir önbellek eklentisi/CDN tarafından günlerce saklansa bile
+ * tarayıcı bunu fark eder (data-day ≠ bugün) ve güncel bölümleri buradan çeker.
+ */
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'ssp-cmi/v1', '/bugun', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true',
+		'callback'            => function () {
+			$d        = ssp_cmi_view_data();
+			$response = new WP_REST_Response( array(
+				'day'      => $d['day'],
+				'n_match'  => $d['n_match'],
+				'next'     => ssp_cmi_render_next( $d ),
+				'filters'  => ssp_cmi_render_filters( $d ),
+				'schedule' => ssp_cmi_render_schedule( $d ),
+				'guide'    => ssp_cmi_render_guide( $d ),
+				'videos'   => ssp_cmi_render_videos( $d ),
+			) );
+			$response->header( 'Cache-Control', 'public, max-age=300' );
+			return $response;
+		},
+	) );
+} );
+
+/* Önbelleği saat başı arka planda tazele; ziyaretçi hiçbir zaman soğuk istek beklemez. */
+add_action( 'ssp_cmi_warm', function () {
+	ssp_cmi_get_schedule( true );
+	ssp_cmi_get_videos( true );
+} );
+register_activation_hook( __FILE__, function () {
+	if ( ! wp_next_scheduled( 'ssp_cmi_warm' ) ) {
+		wp_schedule_event( time() + 60, 'hourly', 'ssp_cmi_warm' );
+	}
+} );
+register_deactivation_hook( __FILE__, function () {
+	wp_clear_scheduled_hook( 'ssp_cmi_warm' );
+} );
+
+/* Yönetici araç çubuğunda "önbelleği temizle" kısayolu (yalnızca bu sayfada). */
+add_action( 'admin_bar_menu', function ( $bar ) {
+	if ( ! ssp_cmi_is_page() || ! current_user_can( 'edit_pages' ) ) {
+		return;
+	}
+	$bar->add_node( array(
+		'id'    => 'ssp-cmi-refresh',
+		'title' => 'Akışı ve özetleri yenile',
+		'href'  => wp_nonce_url( add_query_arg( 'ssp_cmi_refresh', '1' ), 'ssp_cmi_refresh' ),
+	) );
+}, 100 );
+add_action( 'template_redirect', function () {
+	if ( isset( $_GET['ssp_cmi_refresh'] ) && current_user_can( 'edit_pages' ) && check_admin_referer( 'ssp_cmi_refresh' ) ) {
+		ssp_cmi_get_schedule( true );
+		ssp_cmi_get_videos( true );
+		wp_safe_redirect( remove_query_arg( array( 'ssp_cmi_refresh', '_wpnonce' ) ) );
+		exit;
+	}
+} );

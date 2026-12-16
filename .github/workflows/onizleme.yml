@@ -1,0 +1,40 @@
+name: Canlı Maç İzle önizlemesi
+
+# Eklentinin PHP kodunu çalıştırıp güncel veriyle sayfayı üretir ve GitHub Pages'e yayınlar.
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # 30 dakikada bir (GitHub yoğunlukta birkaç dakika geciktirebilir)
+  workflow_dispatch:          # Actions sekmesinden "Run workflow" ile elle de çalıştırılabilir
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP sürümü
+        run: php -v && php -m | grep -Ei '^(dom|simplexml|curl|mbstring)$'
+      - name: Sayfayı eklenti koduyla üret
+        run: php onizleme/build.php _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
