@@ -9,22 +9,49 @@ function ssp_cmi_slug( $name ) {
 	return sanitize_title( $name );
 }
 
+/** Kanalın küçük logosu (inc/config.php'deki listeden); yoksa boş. */
+function ssp_cmi_channel_logo( $name ) {
+	static $map = null;
+	if ( null === $map ) {
+		$map = array();
+		foreach ( ssp_cmi_sport_channels() as $n => $meta ) {
+			$map[ $n ] = $meta['logo'] ? $meta['logo'] : ( 'S Sport Plus' === $n ? SSP_CMI_URL . 'assets/img/ssportplus-logo.webp' : '' );
+		}
+	}
+	return isset( $map[ $name ] ) ? $map[ $name ] : '';
+}
+
 function ssp_cmi_slot( array $i, array $d ) {
-	$names  = $i['ch'];
-	$kind   = ssp_cmi_is_program( $i ) ? 'program' : 'mac';
-	$slugs  = implode( ' ', array_map( 'ssp_cmi_slug', $names ) );
-	$tv     = array_values( array_diff( $names, array( 'S Sport Plus' ) ) );
-	$ch_txt = $tv ? implode( ' · ', $tv ) : 'S Sport Plus';
-	$app    = ( array( 'S Sport Plus' ) === $names ) ? '<span class="slot-app">yalnızca uygulamada</span>' : '';
-	$dt     = $d['day_iso'] . 'T' . $i['start'] . ':00+03:00';
-	$cat    = '' !== $i['cat'] ? '<span class="slot-cat">' . esc_html( $i['cat'] ) . '</span>' : '';
+	$names = $i['ch'];
+	$kind  = ssp_cmi_is_program( $i ) ? 'program' : 'mac';
+	$slugs = implode( ' ', array_map( 'ssp_cmi_slug', $names ) );
+	$app   = ( array( 'S Sport Plus' ) === $names ) ? '<span class="slot-app">yalnızca uygulamada</span>' : '';
+	$dt    = $d['day_iso'] . 'T' . $i['start'] . ':00+03:00';
+	$cat   = '' !== $i['cat'] ? '<span class="slot-cat">' . esc_html( $i['cat'] ) . '</span>' : '';
+
+	// TV kanalı varsa S Sport Plus logosunu gösterme (hepsi zaten uygulamada); en fazla 2 logo.
+	$show = array_values( array_diff( $names, array( 'S Sport Plus' ) ) );
+	$show = $show ? $show : array( 'S Sport Plus' );
+	$logos = '';
+	$plain = array();
+	foreach ( $show as $n ) {
+		$src = ssp_cmi_channel_logo( $n );
+		if ( $src && substr_count( $logos, '<img' ) < 2 ) {
+			$logos .= sprintf( '<img src="%s" alt="%s" title="%s" width="36" height="36" loading="lazy" decoding="async"%s>', esc_url( $src ), esc_attr( $n ), esc_attr( $n ), 'S Sport Plus' === $n ? ' class="own"' : '' );
+		} else {
+			$plain[] = $n;
+		}
+	}
+	$ch = $plain ? '<span class="slot-ch">' . esc_html( implode( ' · ', $plain ) ) . '</span>' : '';
+	$sub = $ch . $cat . $app;
 
 	return sprintf(
 		'<li class="slot" data-kind="%1$s" data-ch="%2$s" data-start="%3$s"><time datetime="%4$s">%3$s</time>'
-		. '<div class="slot-what"><span class="slot-title">%5$s</span><span class="slot-sub"><span class="slot-ch">%6$s</span>%7$s%8$s</span></div>'
+		. '<span class="slot-logo%8$s">%5$s</span>'
+		. '<div class="slot-what"><span class="slot-title">%6$s</span><span class="slot-sub">%7$s</span></div>'
 		. '<span class="slot-state"></span></li>',
 		esc_attr( $kind ), esc_attr( $slugs ), esc_html( $i['start'] ), esc_attr( $dt ),
-		esc_html( $i['name'] ), esc_html( $ch_txt ), $cat, $app
+		$logos, esc_html( $i['name'] ), $sub, substr_count( $logos, '<img' ) > 1 ? ' two' : ''
 	);
 }
 
@@ -94,7 +121,7 @@ function ssp_cmi_render_guide( array $d ) {
 		if ( $games ) {
 			$li = '';
 			foreach ( array_slice( $games, 0, 3 ) as $g ) {
-				$li .= sprintf( '<li><time>%s</time> %s <span>%s</span></li>', esc_html( $g['start'] ), esc_html( $g['name'] ), esc_html( $g['cat'] ) );
+				$li .= sprintf( '<li><time>%s</time><span>%s</span></li>', esc_html( $g['start'] ), esc_html( $g['name'] ) );
 			}
 			$body = '<ul class="ch-lineup">' . $li . '</ul>';
 			if ( count( $games ) > 3 ) {
