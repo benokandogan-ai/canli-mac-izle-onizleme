@@ -1,0 +1,247 @@
+<!-- S Sport Plus · Canlı TV İzle bloğu · 2026-12-16 · tek parça: stil + içerik + betik + SSS şeması -->
+<style>@font-face{font-family:"Cera Pro";src:url(/wp-content/plugins/ssp-canli-mac-izle/assets/fonts/cera-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cera Pro";src:url(/wp-content/plugins/ssp-canli-mac-izle/assets/fonts/cera-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cera Pro";src:url(/wp-content/plugins/ssp-canli-mac-izle/assets/fonts/cera-700.woff2) format("woff2");font-weight:700;font-display:swap}
+.stv{--red:#CF0A2C;--red-h:#B0092A;--blue:#0033A0;--blue-h:#002A85;--blue-50:#EEF2FA;--blue-100:#DCE4F4;--g50:#F5F6F7;--line:#DADDDF;--ink:#16181B;--ink2:#3F4449;--muted:#5C6268;--r:4px;
+  --f:"Cera Pro","Century Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);font:400 16px/1.55 var(--f);-webkit-font-smoothing:antialiased;margin:0 0 40px}
+.stv *,.stv *::before,.stv *::after{box-sizing:border-box}
+.stv h2,.stv h3,.stv p,.stv ul,.stv ol,.stv figure{margin:0;padding:0;text-transform:none;letter-spacing:normal}
+.stv h2,.stv h3{font-family:var(--f);font-weight:700;color:var(--blue);line-height:1.2}
+.stv ul{list-style:none}
+.stv a{color:inherit}
+.stv img{display:block;max-width:100%;height:auto;border:0}
+.stv button,.stv input{font:inherit;text-transform:none;letter-spacing:normal;margin:0;box-shadow:none}
+.stv :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stv .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stv [id]{scroll-margin-top:110px}
+/* bölüm */
+.stv-blok{padding:36px 0;border-top:1px solid var(--line)}
+.stv-blok:first-child{border-top:0;padding-top:8px}
+.stv-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;margin-bottom:20px}
+.stv-head h2{display:flex;align-items:center;gap:10px;font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem)}
+.stv-head h2::before{content:"";flex:none;width:12px;height:12px;background:var(--blue)}
+.stv-head p{color:var(--muted);font-size:.875rem;max-width:58ch}
+/* giriş */
+.stv-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:28px clamp(24px,5vw,56px);align-items:start}
+.stv-hero-t{position:relative;padding-left:22px}
+.stv-hero-t::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:5px;background:linear-gradient(180deg,var(--red),var(--blue))}
+.stv-hero h2{font-size:clamp(1.5rem,1.2rem + 1.3vw,2.125rem);line-height:1.15;letter-spacing:-.02em}
+.stv-hero h2 em{font-style:normal;color:var(--red)}
+.stv-lead{margin-top:14px !important;font-size:1.0625rem;line-height:1.55;color:var(--ink2);max-width:48ch}
+.stv-lead strong{color:var(--ink);font-weight:500}
+.stv-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:22px}
+.stv-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;background:var(--red);color:#fff !important;font:700 .9375rem/1 var(--f);text-decoration:none !important;border-radius:var(--r);transition:background-color 140ms}
+.stv-btn:hover{background:var(--red-h)}
+.stv-link{color:var(--blue) !important;font-weight:500;text-decoration:underline;text-underline-offset:.2em}
+.stv-terms{margin-top:12px !important;font-size:.8125rem;color:var(--muted)}
+/* kategori kartı */
+.stv-box{background:#fff;border-radius:var(--r);box-shadow:0 0 0 1px var(--line),0 6px 24px rgba(0,51,160,.07);overflow:hidden}
+.stv-box-h{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--blue);color:#fff;padding:12px 16px}
+.stv-box-h h3{color:#fff;font-size:1rem}
+.stv-badge{background:var(--red);color:#fff;font:700 .75rem/1 var(--f);padding:5px 8px 4px;border-radius:2px;white-space:nowrap}
+.stv-box li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
+.stv-box li:first-child{border-top:0}
+.stv-box b{font-weight:700;font-size:.9375rem}
+.stv-box small{grid-column:1;font-size:.8125rem;color:var(--muted);line-height:1.4}
+.stv-box a.stv-go{grid-row:1/3;grid-column:2;color:var(--blue);font-size:.875rem;font-weight:500;text-decoration:underline;text-underline-offset:.2em;padding:8px 0 8px 8px}
+.stv .stv-box-f{border-top:1px solid var(--line);background:var(--g50);padding:11px 16px;font-size:.8125rem;color:var(--muted)}
+.stv-box-f a{color:var(--blue);font-weight:500}
+/* araçlar */
+.stv-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin-bottom:16px}
+.stv:not(.is-js) .stv-tools,.stv:not(.is-js) .stv-count{display:none}
+.stv-chips{display:flex;flex-wrap:wrap;gap:8px}
+.stv-chip{appearance:none;border:0;background:#fff;color:var(--ink2);font:500 .875rem/1 var(--f);min-height:36px;padding:0 14px;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line) !important;cursor:pointer;transition:background-color 140ms,color 140ms}
+.stv-chip span{color:var(--muted);font-size:.75rem;margin-left:5px}
+.stv-chip:hover{color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue) !important}
+.stv-chip[aria-pressed="true"]{background:var(--blue);color:#fff;box-shadow:none !important}
+.stv-chip[aria-pressed="true"] span{color:#fff;opacity:.8}
+.stv-search{position:relative;flex:0 1 300px}
+.stv-search input{width:100%;height:40px;margin:0;padding:0 12px 0 36px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink);font-size:.9375rem}
+.stv-search input:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue)}
+.stv-search svg{position:absolute;left:11px;top:12px;width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2}
+.stv-count{font-size:.8125rem;color:var(--muted);margin:-4px 0 12px !important}
+/* kanal ızgarası */
+.stv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.stv-card{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-items:center;min-height:84px;padding:12px 14px;background:#fff;border-radius:var(--r);box-shadow:0 0 0 1px var(--line);text-decoration:none !important;color:var(--ink) !important;transition:box-shadow 140ms}
+.stv-card:hover{box-shadow:0 0 0 1px var(--blue),0 4px 14px rgba(0,51,160,.08)}
+.stv-card:hover .stv-cta{text-decoration:underline}
+.stv-logo{grid-row:1/4;width:56px;height:56px;border-radius:var(--r);background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;overflow:hidden}
+.stv-logo img{width:50px;height:50px;object-fit:contain}
+.stv-name{font-weight:700;font-size:.9375rem;line-height:1.25}
+.stv-meta{font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.stv-meta::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.stv-cta{font-size:.8125rem;font-weight:500;color:var(--blue)}
+.stv-card[hidden]{display:none}
+.stv .stv-empty{display:none;padding:24px 0;color:var(--muted)}
+.stv .stv-empty.show{display:block}
+/* rehber */
+.stv-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.stv-guide h3{font-size:1rem;color:var(--ink);margin-bottom:6px}
+.stv-guide p{font-size:.9375rem;color:var(--ink2)}
+.stv-guide a{color:var(--blue);font-weight:500}
+/* SSS */
+.stv-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}
+.stv-faq details{border-bottom:1px solid var(--line)}
+.stv-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-weight:500;color:var(--ink)}
+.stv-faq summary::-webkit-details-marker{display:none}
+.stv-faq summary::after{content:"+";color:var(--blue);font-weight:700;font-size:1.2rem;line-height:1}
+.stv-faq details[open] summary::after{content:"\2212"}
+.stv-faq .a{padding:0 0 16px;color:var(--ink2);font-size:.9375rem}
+.stv-faq .a a{color:var(--blue);font-weight:500}
+@media (max-width:900px){.stv-hero{grid-template-columns:1fr}.stv-guide{grid-template-columns:1fr}.stv-faq{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .stv-hero-t{padding-left:16px}
+  .stv-chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:4px 2px;scrollbar-width:none}
+  .stv-chips::-webkit-scrollbar{display:none}
+  .stv-chip{flex:none}
+  .stv-search{flex:1 1 100%}
+  .stv-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .stv-card{grid-template-columns:1fr;padding:12px;min-height:0;gap:6px}
+  .stv-logo{grid-row:auto;width:48px;height:48px}.stv-logo img{width:42px;height:42px}
+}
+@media (prefers-reduced-motion:reduce){.stv *{transition:none !important}}</style>
+<div class="stv" id="stv">
+<section class="stv-blok" aria-labelledby="stv-giris">
+  <div class="stv-hero">
+    <div class="stv-hero-t">
+      <h2 id="stv-giris">Ulusal, spor, haber, belgesel ve çocuk kanalları <em>tek üyelikte</em></h2>
+      <p class="stv-lead"><strong>TRT&nbsp;1, Kanal&nbsp;D, Star&nbsp;TV, NOW</strong> gibi ulusal kanallar; <strong>S&nbsp;Sport, TRT&nbsp;Spor, Eurosport</strong> gibi spor kanalları ve haber, belgesel, çocuk, müzik kanalları S&nbsp;Sport&nbsp;Plus'ta. Telefonda, bilgisayarda ve Smart&nbsp;TV'de canlı izleyin.</p>
+      <div class="stv-acts">
+        <a class="stv-btn" href="https://app.ssportplus.com/account/signup">Hemen üye ol</a>
+        <a class="stv-link" href="#stv-kanallar">Tüm 55 kanalı incele</a>
+      </div>
+      <p class="stv-terms">Kurulum ve dekoder gerekmez · Taahhüt yok · Web, mobil ve Smart TV</p>
+    </div>
+    <aside class="stv-box" aria-labelledby="stv-neler">
+      <div class="stv-box-h"><h3 id="stv-neler">Neler izleyebilirsiniz?</h3><span class="stv-badge">55 kanal</span></div>
+      <ul>
+        <li><b>Ulusal kanallar</b><small>TRT 1, Kanal D, Star TV, NOW, TV8</small><a class="stv-go" href="#stv-kanallar" data-cat="ulusal" aria-label="Ulusal kanallarını gör">Gör</a></li>
+        <li><b>Spor kanallar</b><small>S Sport, S Sport 2, TRT Spor, Eurosport, Eurosport 2</small><a class="stv-go" href="#stv-kanallar" data-cat="spor" aria-label="Spor kanallarını gör">Gör</a></li>
+        <li><b>Haber kanallar</b><small>TRT Haber, CNN Türk, NTV, Haber Global, Sözcü TV</small><a class="stv-go" href="#stv-kanallar" data-cat="haber" aria-label="Haber kanallarını gör">Gör</a></li>
+        <li><b>Belgesel kanallar</b><small>TRT Belgesel, National Geographic, Nat Geo Wild, Nat Geo Now, DMAX</small><a class="stv-go" href="#stv-kanallar" data-cat="belgesel" aria-label="Belgesel kanallarını gör">Gör</a></li>
+        <li><b>Çocuk kanallar</b><small>Cartoon Network, Disney Junior, Baby TV, TRT Diyanet Çocuk</small><a class="stv-go" href="#stv-kanallar" data-cat="cocuk" aria-label="Çocuk kanallarını gör">Gör</a></li>
+      </ul>
+      <p class="stv-box-f">Bugün hangi maç hangi kanalda? <a href="https://www.ssportplus.com/canli-mac-izle/">Canlı Maç İzle</a> sayfasına bakın.</p>
+    </aside>
+  </div>
+</section>
+<section class="stv-blok" id="stv-kanallar" aria-labelledby="stv-kanallar-h">
+  <div class="stv-head">
+    <h2 id="stv-kanallar-h">Canlı TV kanalları</h2>
+    <p>Kategoriye göre süzün ya da kanal adını arayın. Kanala dokununca canlı izleme sayfası açılır.</p>
+  </div>
+  <div class="stv-tools">
+    <div class="stv-chips" role="group" aria-label="Kategoriye göre süz">
+      <button type="button" class="stv-chip" aria-pressed="true" data-cat="all">Tümü<span>55</span></button>
+      <button type="button" class="stv-chip" aria-pressed="false" data-cat="ulusal">Ulusal<span>12</span></button>
+      <button type="button" class="stv-chip" aria-pressed="false" data-cat="spor">Spor<span>11</span></button>
+      <button type="button" class="stv-chip" aria-pressed="false" data-cat="haber">Haber<span>13</span></button>
+      <button type="button" class="stv-chip" aria-pressed="false" data-cat="belgesel">Belgesel<span>6</span></button>
+      <button type="button" class="stv-chip" aria-pressed="false" data-cat="eglence">Eğlence<span>2</span></button>
+      <button type="button" class="stv-chip" aria-pressed="false" data-cat="cocuk">Çocuk<span>4</span></button>
+      <button type="button" class="stv-chip" aria-pressed="false" data-cat="muzik">Müzik<span>7</span></button>
+    </div>
+    <div class="stv-search">
+      <label class="sr" for="stv-ara">Kanal ara</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="stv-ara" placeholder="Kanal ara: TRT 1, S Sport…" autocomplete="off">
+    </div>
+  </div>
+  <p class="stv-count" id="stv-count" aria-live="polite">55 kanal</p>
+  <ul class="stv-grid" id="stv-grid">
+    <li class="stv-item" data-cat="ulusal"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/trt-1-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2026/11/TRT-1-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">TRT 1</span><span class="stv-meta">Ulusal</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="ulusal"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/kanal-d-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/Kanal-D-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Kanal D</span><span class="stv-meta">Ulusal</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="ulusal"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/star-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/Star-TV-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Star TV</span><span class="stv-meta">Ulusal</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="ulusal"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/now-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/NOW-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">NOW</span><span class="stv-meta">Ulusal</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="ulusal"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/tv-8-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/TV-8-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">TV8</span><span class="stv-meta">Ulusal</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="ulusal"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/kanal-7-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/kanal7-1-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Kanal 7</span><span class="stv-meta">Ulusal</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="ulusal"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/teve2-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/teve2-1-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">teve2</span><span class="stv-meta">Ulusal</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="ulusal"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/beyaz-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/Beyaz-TV-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Beyaz TV</span><span class="stv-meta">Ulusal</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="ulusal"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/kanal-360-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/360-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">360</span><span class="stv-meta">Ulusal</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="ulusal"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/tv4-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/tv4-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">TV4</span><span class="stv-meta">Ulusal</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="ulusal"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/tv-8-5-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/TV-85-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">TV8,5</span><span class="stv-meta">Ulusal</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="ulusal"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/kibris-genc-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/genc-tv-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Kıbrıs Genç TV</span><span class="stv-meta">Ulusal</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="spor"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/s-sport-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/S-Sport-Logo-1-281x281.avif" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">S Sport</span><span class="stv-meta">Spor</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="spor"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/s-sport-2-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/S-Sport-2-logo-1-281x281.avif" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">S Sport 2</span><span class="stv-meta">Spor</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="spor"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/trt-spor-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2026/11/TRT-Spor-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">TRT Spor</span><span class="stv-meta">Spor</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="spor"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/eurosport-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/Eurosport-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Eurosport</span><span class="stv-meta">Spor</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="spor"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/eurosport-2-canli-izle-2/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/Eurosport-2-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Eurosport 2</span><span class="stv-meta">Spor</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="spor"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/sports-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/sportstv-logo-1-281x281.avif" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Sports TV</span><span class="stv-meta">Spor</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="spor"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/w-sport-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/05/wsport-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">W Sport</span><span class="stv-meta">Spor</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="spor"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/fenerbahce-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/Fenerbahc%E2%95%A0oe-TV-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Fenerbahçe TV</span><span class="stv-meta">Spor</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="spor"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/redbull-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/redbull-tv-800x800-1-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Red Bull TV</span><span class="stv-meta">Spor</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="spor"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/tay-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/Tay-TV-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Tay TV</span><span class="stv-meta">Spor</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="spor"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/radyo-spor-canli-dinle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/radyospor-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Radyo Spor</span><span class="stv-meta">Spor</span><span class="stv-cta">Canlı dinle →</span></a></li>
+    <li class="stv-item" data-cat="haber"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/trt-haber-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2026/11/TRT-Haber-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">TRT Haber</span><span class="stv-meta">Haber</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="haber"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/cnn-turk-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/cnnturk-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">CNN Türk</span><span class="stv-meta">Haber</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="haber"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/ntv-haber-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/ntv-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">NTV</span><span class="stv-meta">Haber</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="haber"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/haber-global-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/haberglobal-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Haber Global</span><span class="stv-meta">Haber</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="haber"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/sozcu-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/sozcu-1-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Sözcü TV</span><span class="stv-meta">Haber</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="haber"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/tv100-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/tv100-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">tv100</span><span class="stv-meta">Haber</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="haber"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/tgrt-haber-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/tgrt-haber-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">TGRT Haber</span><span class="stv-meta">Haber</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="haber"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/ulke-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/ulke-1-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Ülke TV</span><span class="stv-meta">Haber</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="haber"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/kanal-24-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/24-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">24</span><span class="stv-meta">Haber</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="haber"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/cnbc-e/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/kanallar-logolar_800x800-281x281.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">CNBC-e</span><span class="stv-meta">Haber</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="haber"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/ekoturk-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/ekoturk-logo-1-281x281.avif" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Ekotürk</span><span class="stv-meta">Haber</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="haber"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/cnn-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/CNN-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">CNN International</span><span class="stv-meta">Haber</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="haber"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/trt-world-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2026/11/TRT-World-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">TRT World</span><span class="stv-meta">Haber</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="belgesel"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/trt-belgesel-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2026/11/TRT-Belgesel-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">TRT Belgesel</span><span class="stv-meta">Belgesel</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="belgesel"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/nat-geo-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/national-geographic-kanal-logo-1-281x281.avif" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">National Geographic</span><span class="stv-meta">Belgesel</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="belgesel"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/nat-geo-wild-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/Nat-Geo-Wild-Logo-1-281x281.avif" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Nat Geo Wild</span><span class="stv-meta">Belgesel</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="belgesel"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/natgeo-now-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/nat-geo-now-281x281.avif" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Nat Geo Now</span><span class="stv-meta">Belgesel</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="belgesel"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/dmax-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/DMAX-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">DMAX</span><span class="stv-meta">Belgesel</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="belgesel"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/trt-2-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2026/11/TRT-2-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">TRT 2</span><span class="stv-meta">Belgesel</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="eglence"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/fx-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/Fx-logo-1-281x281.avif" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">FX</span><span class="stv-meta">Eğlence</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="eglence"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/tlc-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/TLC-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">TLC</span><span class="stv-meta">Eğlence</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="cocuk"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/cartoon-network-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/cartoonnetwork-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Cartoon Network</span><span class="stv-meta">Çocuk</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="cocuk"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/disney-junior-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/disney-jr-logo-1-281x281.avif" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Disney Junior</span><span class="stv-meta">Çocuk</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="cocuk"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/baby-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/baby-tv-logo-1-281x281.avif" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Baby TV</span><span class="stv-meta">Çocuk</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="cocuk"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/trt-cocuk-diyanet-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2026/11/TRT-Diyanet-Cocuk.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">TRT Diyanet Çocuk</span><span class="stv-meta">Çocuk</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="muzik"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/trt-muzik-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2026/11/TRT-Muzik-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">TRT Müzik</span><span class="stv-meta">Müzik</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="muzik"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/power-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/power-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Power TV</span><span class="stv-meta">Müzik</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="muzik"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/power-turk-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/powerturk-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">PowerTürk TV</span><span class="stv-meta">Müzik</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="muzik"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/number1-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/nr1-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Number1 TV</span><span class="stv-meta">Müzik</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="muzik"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/number1-turk-tv-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/nr1turk-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Number1 Türk TV</span><span class="stv-meta">Müzik</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="muzik"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/dream-turk-canli-izle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/dreamturk-1-281x281.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Dream Türk</span><span class="stv-meta">Müzik</span><span class="stv-cta">Canlı izle →</span></a></li>
+    <li class="stv-item" data-cat="muzik"><a class="stv-card" href="https://www.ssportplus.com/canli-tv/somine-tv-canli-dinle/"><span class="stv-logo"><img src="https://static.ssportplus.com/wp-content/uploads/2024/03/Somine-TV.png" alt="" width="50" height="50" loading="lazy" decoding="async"></span><span class="stv-name">Şömine TV</span><span class="stv-meta">Müzik</span><span class="stv-cta">Canlı dinle →</span></a></li>
+  </ul>
+  <p class="stv-empty" id="stv-empty">Aramanızla eşleşen kanal bulunamadı.</p>
+</section>
+<section class="stv-blok" aria-labelledby="stv-rehber">
+  <div class="stv-head">
+    <h2 id="stv-rehber">Canlı TV izleme rehberi</h2>
+    <p>Televizyon keyfi evde de yolda da, istediğiniz ekranda.</p>
+  </div>
+  <div class="stv-guide">
+    <section><h3>Tüm ekranlarda tek üyelik</h3><p>Web tarayıcısı, iOS, Android, AppGallery, Apple TV, Android TV ve desteklenen Smart TV'lerde aynı üyelikle izleyin. Kurulum ya da dekoder gerekmez.</p></section>
+    <section><h3>Bağlantınıza göre kalite</h3><p>Görüntü kalitesi internet hızınıza göre otomatik ayarlanır; bağlantı yavaşladığında yayın kesilmez. Mobilde daha az veri için düşük veri kullanımı ayarını seçebilirsiniz.</p></section>
+    <section><h3>Maçlar da burada</h3><p>Ulusal ve spor kanallarındaki maçlarla birlikte LaLiga, Serie A, EuroLeague, NBA ve UFC yayınları da S Sport Plus'ta. Günün programı için <a href="https://www.ssportplus.com/canli-mac-izle/">Canlı Maç İzle</a> sayfasına bakın.</p></section>
+  </div>
+</section>
+<section class="stv-blok" aria-labelledby="stv-sss">
+  <div class="stv-head">
+    <h2 id="stv-sss">Canlı TV hakkında sık sorulan sorular</h2>
+  </div>
+  <div class="stv-faq">
+    <details><summary>S Sport Plus&#039;ta hangi TV kanallarını canlı izleyebilirim?</summary><div class="a"><p>S Sport, S Sport 2, TRT Spor ve Eurosport gibi spor kanallarının yanında TRT 1, Kanal D, Star TV, NOW, TV8 gibi ulusal kanalları; TRT Haber, CNN Türk, NTV gibi haber kanallarını; National Geographic, DMAX ve TRT Belgesel gibi belgesel kanallarını, çocuk ve müzik kanallarını izleyebilirsiniz. Güncel listenin tamamı bu sayfadadır.</p></div></details>
+    <details><summary>Canlı TV izlemek için uydu, kablo ya da dekoder gerekir mi?</summary><div class="a"><p>Hayır. Kurulum ve dekoder gerekmez. İnternet bağlantısı olan bir cihazda S Sport Plus hesabınızla giriş yapmanız yeterlidir.</p></div></details>
+    <details><summary>Canlı TV hangi cihazlarda izlenir?</summary><div class="a"><p>Bilgisayarda web tarayıcısından; telefon ve tablette iOS, Android ve AppGallery uygulamasından; Apple TV, Android TV ve desteklenen Smart TV'lerde S Sport Plus uygulamasından izleyebilirsiniz.</p></div></details>
+    <details><summary>Ulusal kanallar için ayrı ücret ödüyor muyum?</summary><div class="a"><p>Hayır. Canlı TV bölümündeki kanallar S Sport Plus üyeliğine dahildir.</p></div></details>
+    <details><summary>Taahhüt var mı?</summary><div class="a"><p>Taahhüt yoktur; üyeliğinizi istediğiniz zaman kolayca iptal edebilirsiniz.</p></div></details>
+    <details><summary>Bugün hangi maç hangi kanalda?</summary><div class="a"><p>Günün tüm maçlarını kanallarıyla birlikte <a href="https://www.ssportplus.com/canli-mac-izle/">Canlı Maç İzle</a> sayfasında görebilirsiniz. Liste her gün otomatik güncellenir.</p></div></details>
+    <details><summary>Yayında donma olursa ne yapmalıyım?</summary><div class="a"><p>Görüntü kalitesi internet hızınıza göre otomatik ayarlanır. Donma sürerse bir hız testi yapın ve uygulamanın güncel sürümünü kullandığınızdan emin olun. Sorun devam ederse <a href="https://wa.me/908505324777">0850 532 4 777</a> WhatsApp hattından destek alabilirsiniz.</p></div></details>
+  </div>
+</section>
+</div>
+<script>(function(){var r=document.getElementById('stv');if(!r)return;r.classList.add('is-js');
+var chips=[].slice.call(r.querySelectorAll('.stv-chip')),items=[].slice.call(r.querySelectorAll('.stv-item')),q=r.querySelector('#stv-ara'),cnt=r.querySelector('#stv-count'),emp=r.querySelector('#stv-empty'),cat='all';
+function norm(s){return s.toLocaleLowerCase('tr').replace(/[çğıöşü]/g,function(c){return {'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'}[c];}).replace(/[^a-z0-9]/g,'');}
+items.forEach(function(li){li._n=norm(li.querySelector('.stv-name').textContent);});
+function apply(){var t=norm(q.value),n=0;items.forEach(function(li){var ok=(cat==='all'||li.dataset.cat===cat)&&(!t||li._n.indexOf(t)>-1);li.hidden=!ok;if(ok)n++;});
+cnt.textContent=n+' kanal'+(t?' · “'+q.value.trim()+'” araması':'');emp.classList.toggle('show',n===0);}
+function setCat(c){cat=c;chips.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.cat===c);});apply();}
+chips.forEach(function(b){b.addEventListener('click',function(){setCat(b.dataset.cat);});});
+q.addEventListener('input',apply);
+[].forEach.call(r.querySelectorAll('.stv-go'),function(a){a.addEventListener('click',function(){q.value='';setCat(a.dataset.cat);});});})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"S Sport Plus'ta hangi TV kanallarını canlı izleyebilirim?","acceptedAnswer":{"@type":"Answer","text":"S Sport, S Sport 2, TRT Spor ve Eurosport gibi spor kanallarının yanında TRT 1, Kanal D, Star TV, NOW, TV8 gibi ulusal kanalları; TRT Haber, CNN Türk, NTV gibi haber kanallarını; National Geographic, DMAX ve TRT Belgesel gibi belgesel kanallarını, çocuk ve müzik kanallarını izleyebilirsiniz. Güncel listenin tamamı bu sayfadadır."}},{"@type":"Question","name":"Canlı TV izlemek için uydu, kablo ya da dekoder gerekir mi?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Kurulum ve dekoder gerekmez. İnternet bağlantısı olan bir cihazda S Sport Plus hesabınızla giriş yapmanız yeterlidir."}},{"@type":"Question","name":"Canlı TV hangi cihazlarda izlenir?","acceptedAnswer":{"@type":"Answer","text":"Bilgisayarda web tarayıcısından; telefon ve tablette iOS, Android ve AppGallery uygulamasından; Apple TV, Android TV ve desteklenen Smart TV'lerde S Sport Plus uygulamasından izleyebilirsiniz."}},{"@type":"Question","name":"Ulusal kanallar için ayrı ücret ödüyor muyum?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Canlı TV bölümündeki kanallar S Sport Plus üyeliğine dahildir."}},{"@type":"Question","name":"Taahhüt var mı?","acceptedAnswer":{"@type":"Answer","text":"Taahhüt yoktur; üyeliğinizi istediğiniz zaman kolayca iptal edebilirsiniz."}},{"@type":"Question","name":"Bugün hangi maç hangi kanalda?","acceptedAnswer":{"@type":"Answer","text":"Günün tüm maçlarını kanallarıyla birlikte Canlı Maç İzle sayfasında görebilirsiniz. Liste her gün otomatik güncellenir."}},{"@type":"Question","name":"Yayında donma olursa ne yapmalıyım?","acceptedAnswer":{"@type":"Answer","text":"Görüntü kalitesi internet hızınıza göre otomatik ayarlanır. Donma sürerse bir hız testi yapın ve uygulamanın güncel sürümünü kullandığınızdan emin olun. Sorun devam ederse 0850 532 4 777 WhatsApp hattından destek alabilirsiniz."}}]}</script>

@@ -26,6 +26,8 @@ jobs:
         run: php -v && php -m | grep -Ei '^(dom|simplexml|curl|mbstring)$'
       - name: Sayfayı eklenti koduyla üret
         run: php onizleme/build.php _site
+      - name: Canlı TV önizlemesini ekle (statik)
+        run: cp -r canli-tv _site/canli-tv
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
