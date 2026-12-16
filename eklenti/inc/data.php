@@ -91,6 +91,12 @@ function ssp_cmi_cached( $key, $fetcher, $ttl, $force = false ) {
 		if ( is_array( $fresh ) ) {
 			return $fresh;
 		}
+		// WP-Cron hiç çalışmazsa (ör. önbellekli sitelerde az ziyaret) veri sonsuza dek bayat kalmasın:
+		// 90 dakikadan eskiyse beklemeden, kilitli olarak bu istekte yenile.
+		$age = time() - (int) get_option( $key . '_time', 0 );
+		if ( $last && $age > 90 * MINUTE_IN_SECONDS && ! get_transient( $key . '_lock' ) ) {
+			$last = array(); // aşağıdaki senkron yola düş
+		}
 		if ( $last ) {
 			if ( ! get_transient( $key . '_lock' ) ) {
 				set_transient( $key . '_lock', 1, 2 * MINUTE_IN_SECONDS );
@@ -106,6 +112,9 @@ function ssp_cmi_cached( $key, $fetcher, $ttl, $force = false ) {
 	}
 	set_transient( $key . '_lock', 1, MINUTE_IN_SECONDS );
 	$items = call_user_func( $fetcher );
+	if ( ! $last ) {
+		$last = get_option( $key . '_last', array() );
+	}
 	if ( $items ) {
 		set_transient( $key, $items, $ttl );
 		update_option( $key . '_last', $items, false );

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: S Sport Plus – Canlı Maç İzle sayfası
  * Description: /canli-mac-izle/ sayfasını yeni tasarımla gösterir. Yayın akışını /yayin-akisi/ sayfasından, maç özetlerini YouTube kanalından otomatik çeker; elle güncelleme gerekmez.
- * Version: 1.2.2
+ * Version: 1.3.0
  * Requires at least: 5.7
  * Tested up to: 7.2
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SSP_CMI_VERSION', '1.2.2' );
+define( 'SSP_CMI_VERSION', '1.3.0' );
 define( 'SSP_CMI_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SSP_CMI_URL', plugin_dir_url( __FILE__ ) );
 
@@ -55,8 +55,9 @@ add_action( 'wp_enqueue_scripts', function () {
 		'dayUrl'  => add_query_arg( 'gun', '{gun}', $rest ),
 		'channel' => SSP_CMI_YT_CHANNEL,
 		'days'    => ssp_cmi_available_days(),
-		// Simülasyon çubuğu: editörler her zaman görür; diğerleri yalnızca ?simule= ile gelirse.
-		'simUI'   => SSP_CMI_SIMULATION && current_user_can( 'edit_pages' ),
+		// Simülasyon çubuğu yalnızca ?simule= ile açılır. Giriş durumuna bağlı HTML basılmaz,
+		// çünkü CDN (CloudFront) giriş çerezini önbellek anahtarına katmayabilir.
+		'simUI'   => false,
 	) );
 }, 20 );
 
@@ -184,6 +185,14 @@ register_deactivation_hook( __FILE__, function () {
 add_action( 'admin_bar_menu', function ( $bar ) {
 	if ( ! ssp_cmi_is_page() || ! current_user_can( 'edit_pages' ) ) {
 		return;
+	}
+	if ( SSP_CMI_SIMULATION ) {
+		$tomorrow = ( new DateTimeImmutable( 'tomorrow 20:00', ssp_cmi_tz() ) )->format( 'Y-m-d\TH:i' );
+		$bar->add_node( array(
+			'id'    => 'ssp-cmi-sim',
+			'title' => 'Simülasyon (yarın 20:00)',
+			'href'  => add_query_arg( 'simule', $tomorrow, get_permalink() ),
+		) );
 	}
 	$bar->add_node( array(
 		'id'    => 'ssp-cmi-refresh',

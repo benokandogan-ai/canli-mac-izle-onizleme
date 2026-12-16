@@ -22,7 +22,13 @@ Eklentiyi devre dışı bıraktığınızda sayfa eski hâline döner. Sayfa iç
 - Gün değiştiğinde yeni günün maçları kendiliğinden görünür.
 - **Önbellek eklentisi veya Cloudflare** sayfayı günlerce saklasa bile sorun olmaz. Ziyaretçinin tarayıcısı sayfanın eski güne ait olduğunu fark eder ve güncel listeyi `/wp-json/ssp-cmi/v1/bugun` adresinden çeker.
 - **Kaynak geçici olarak çökerse** sayfa boş kalmaz, son başarılı veri gösterilir. Hiç veri yoksa "Bu gün için yayın akışı henüz yok" mesajıyla yayın akışı sayfasına link verilir.
+- **WP-Cron çalışmasa bile** veri 90 dakikadan fazla bayat kalmaz; eklenti bu durumda yenilemeyi kendisi yapar.
 - **Hemen yenilemek isterseniz:** Yönetici olarak sayfayı açın ve üst çubuktaki **"Akışı ve özetleri yenile"** butonuna basın.
+
+## Medianova + CloudFront (ssportplus.com) için notlar
+- Sayfa HTML'i CDN'de ~1 saat tutulur. Bu sorun değil: "Yayında / Bitti" etiketleri ziyaretçinin tarayıcısında hesaplanır; gün değişince tarayıcı güncel listeyi `/wp-json/ssp-cmi/v1/bugun` adresinden çeker (`/wp-json/` CDN'i atlıyor).
+- **Kurulum ve her güncellemeden sonra** iki önbelleği de temizleyin: Medianova'da `/canli-mac-izle/*` purge, CloudFront'ta `/canli-mac-izle/*` invalidation. Aksi hâlde eski tasarım 1–2 saat daha görünebilir.
+- CSS/JS dosyaları sürüm numarasıyla (`?ver=`) yüklenir; eklenti güncellenince CDN'deki eski dosya kullanılmaz.
 
 ## Tasarım (v1.1)
 - Açık tema; renkler yalnızca kurumsal kimlik dokümanındaki üç renk: kırmızı `#CF0A2C`, mavi `#0033A0`, gri `#A3A8AC`.
@@ -54,7 +60,7 @@ Sayfa adresine `?simule=` ekleyin. Sayfa o tarih ve saat gelmiş gibi gösterili
 - `https://www.ssportplus.com/canli-mac-izle/?simule=2026-12-17T20:00` (yarın 20:00)
 - `?simule=2026-12-19` (saat verilmezse 12:00)
 
-Editör olarak giriş yaptığınızda sayfanın üstünde bir **Simülasyon çubuğu** görünür. Gün ve saati seçip **Göster**'e basmanız yeterli. **Yarın 20:00** kısayolu ve **Gerçek zamana dön** bağlantısı da bu çubuktadır. Ziyaretçiler bu çubuğu görmez.
+Editör olarak sayfayı açtığınızda üstteki yönetici çubuğunda **Simülasyon (yarın 20:00)** bağlantısı bulunur. Simülasyonlu sayfada üstte bir **Simülasyon çubuğu** çıkar: gün ve saati seçip **Göster**'e basmanız yeterli; **Gerçek zamana dön** bağlantısı da buradadır. Çubuk yalnızca adreste `?simule=` varken görünür; normal ziyaretçiler görmez. (Giriş durumuna göre HTML üretilmez, çünkü CloudFront giriş çerezini önbellek anahtarına katmıyor.)
 - Yalnızca görünüm değişir; veri ve önbellek etkilenmez. Simülasyonlu adres `noindex` döner ve önbelleğe alınmaz.
 - Seçilebilecek günler, yayın akışında verisi olan günlerdir (genelde bugün ve sonraki 6 gün). Geçmiş günlerin verisi kaynakta olmadığı için gösterilemez.
 - Kapatmak için `wp-config.php`: `define( 'SSP_CMI_SIMULATION', false );`
