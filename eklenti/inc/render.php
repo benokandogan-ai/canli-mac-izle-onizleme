@@ -25,8 +25,13 @@ function ssp_cmi_slot( array $i, array $d ) {
 	$names = $i['ch'];
 	$kind  = ssp_cmi_is_program( $i ) ? 'program' : 'mac';
 	$slugs = implode( ' ', array_map( 'ssp_cmi_slug', $names ) );
-	$dt    = $d['day_iso'] . 'T' . $i['start'] . ':00+03:00';
+	$dun   = ! empty( $i['dun'] );
+	$iso   = $dun ? substr( $i['date'], 0, 4 ) . '-' . substr( $i['date'], 4, 2 ) . '-' . substr( $i['date'], 6, 2 ) : $d['day_iso'];
+	$dt    = $iso . 'T' . $i['start'] . ':00+03:00';
 	$cat   = '' !== $i['cat'] ? '<span class="slot-cat">' . esc_html( $i['cat'] ) . '</span>' : '';
+	if ( $dun ) {
+		$cat = '<span class="slot-dun">Dün gece başladı</span>' . $cat;
+	}
 
 	// TV kanalı varsa S Sport Plus logosunu gösterme (hepsi zaten uygulamada); en fazla 2 logo.
 	$show = array_values( array_diff( $names, array( 'S Sport Plus' ) ) );
@@ -46,12 +51,13 @@ function ssp_cmi_slot( array $i, array $d ) {
 	$sub = $ch . $cat;
 
 	return sprintf(
-		'<li class="slot" data-kind="%1$s" data-ch="%2$s" data-start="%3$s"><time datetime="%4$s">%3$s</time>'
+		'<li class="slot" data-kind="%1$s" data-ch="%2$s" data-start="%3$s"%9$s><time datetime="%4$s">%3$s</time>'
 		. '<span class="slot-logo%8$s">%5$s</span>'
 		. '<div class="slot-what"><span class="slot-title">%6$s</span><span class="slot-sub">%7$s</span></div>'
 		. '<span class="slot-state"></span></li>',
 		esc_attr( $kind ), esc_attr( $slugs ), esc_html( $i['start'] ), esc_attr( $dt ),
-		$logos, esc_html( $i['name'] ), $sub, substr_count( $logos, '<img' ) > 1 ? ' two' : ''
+		$logos, esc_html( $i['name'] ), $sub, substr_count( $logos, '<img' ) > 1 ? ' two' : '',
+		$dun ? ' data-dun="1"' : ''
 	);
 }
 
@@ -69,7 +75,7 @@ function ssp_cmi_render_next( array $d ) {
 	$pick = array();
 	foreach ( $d['matches'] as $m ) {
 		list( $h, $mi ) = array_map( 'intval', explode( ':', $m['start'] ) );
-		if ( $h * 60 + $mi + 120 > $now ) {
+		if ( $h * 60 + $mi + 120 - ( empty( $m['dun'] ) ? 0 : 1440 ) > $now ) {
 			$pick[] = $m;
 		}
 		if ( count( $pick ) === 4 ) {

@@ -25,6 +25,11 @@ Eklentiyi devre dışı bıraktığınızda sayfa eski hâline döner. Sayfa iç
 - **WP-Cron çalışmasa bile** veri 90 dakikadan fazla bayat kalmaz; eklenti bu durumda yenilemeyi kendisi yapar.
 - **Hemen yenilemek isterseniz:** Yönetici olarak sayfayı açın ve üst çubuktaki **"Akışı ve özetleri yenile"** butonuna basın.
 
+
+## Gece yarısını geçen maçlar (v1.7)
+- Önceki günün **22:00 ve sonrasında** başlayan maçları, bitene kadar ertesi günün listesinin başında **"Dün gece başladı"** etiketiyle görünür; "Yayında" etiketi ve "Sıradaki maçlar" paneli de buna göre çalışır. Maç bitince (başlangıçtan 2 saat sonra; programlarda 30 dk) "Biten yayınlar"a geçer.
+- Yayın akışı sayfası gece yarısı önceki günü listeden çıkardığı için eklenti dünün yayınlarını kendi son verisinde saklar (yalnızca bir gün; veri birikmez).
+- Saat sınırını değiştirmek için `wp-config.php`'ye ekleyin: `define( 'SSP_CMI_GECE_BASI', '23:00' );`
 ## Medianova + CloudFront (ssportplus.com) için notlar
 - Sayfa HTML'i CDN'de ~1 saat tutulur. Bu sorun değil: "Yayında / Bitti" etiketleri ziyaretçinin tarayıcısında hesaplanır; gün değişince tarayıcı güncel listeyi `/wp-json/ssp-cmi/v1/bugun` adresinden çeker (`/wp-json/` CDN'i atlıyor).
 - **Kurulum ve her güncellemeden sonra** iki önbelleği de temizleyin: Medianova'da `/canli-mac-izle/*` purge, CloudFront'ta `/canli-mac-izle/*` invalidation. Aksi hâlde eski tasarım 1–2 saat daha görünebilir.

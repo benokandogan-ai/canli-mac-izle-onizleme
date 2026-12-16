@@ -137,7 +137,28 @@ function ssp_cmi_fetch_schedule() {
 	if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
 		return array();
 	}
-	return ssp_cmi_parse_schedule( wp_remote_retrieve_body( $res ) );
+	return ssp_cmi_keep_yesterday( ssp_cmi_parse_schedule( wp_remote_retrieve_body( $res ) ) );
+}
+
+/**
+ * Yayın akışı sayfası gece yarısı önceki günü listeden çıkarır. Gece yarısını geçen maçlar (ör. 23:30)
+ * kaybolmasın diye, yeni veride dünün yayınları yoksa eldeki son veriden dünün yayınları korunur.
+ * Yalnızca bir önceki gün tutulur; veri birikmez.
+ */
+function ssp_cmi_keep_yesterday( $items ) {
+	if ( ! $items ) {
+		return $items;
+	}
+	$y = ( new DateTimeImmutable( 'now', ssp_cmi_tz() ) )->modify( '-1 day' )->format( 'Ymd' );
+	foreach ( $items as $i ) {
+		if ( $i['date'] === $y ) {
+			return $items;
+		}
+	}
+	$keep = array_values( array_filter( (array) get_option( 'ssp_cmi_schedule_last', array() ), function ( $i ) use ( $y ) {
+		return is_array( $i ) && isset( $i['date'] ) && $i['date'] === $y;
+	} ) );
+	return $keep ? array_merge( $keep, $items ) : $items;
 }
 
 /** /yayin-akisi/ HTML'ini ayrıştırır. Tarih, satırdaki "Takvime ekle" ICS verisinden okunur. */
@@ -380,6 +401,30 @@ function ssp_cmi_view_data( $day = null ) {
 			$today[] = $i;
 		}
 	}
+	$n_own = count( array_filter( $today, function ( $i ) {
+		return ! ssp_cmi_is_program( $i );
+	} ) );
+
+	// Gece yarısını geçen yayınlar: önceki günün geç saatte (SSP_CMI_GECE_BASI ve sonrası) başlayıp henüz
+	// bitmemiş yayınları bugünün listesinin başında "Dün" etiketiyle gösterilir; bitince "Biten yayınlar"a geçer.
+	if ( 0 === strcmp( $day, ssp_cmi_now()->format( 'Ymd' ) ) ) {
+		$prev    = ssp_cmi_now()->modify( '-1 day' )->format( 'Ymd' );
+		$now_m   = (int) ssp_cmi_now()->format( 'G' ) * 60 + (int) ssp_cmi_now()->format( 'i' );
+		$carry   = array();
+		foreach ( $all as $i ) {
+			if ( $i['date'] !== $prev || $i['start'] < SSP_CMI_GECE_BASI ) {
+				continue;
+			}
+			list( $h, $mi ) = array_map( 'intval', explode( ':', $i['start'] ) );
+			$win = ssp_cmi_is_program( $i ) ? 30 : 120;
+			if ( $now_m + 1440 < $h * 60 + $mi + $win ) {
+				$i['ch']  = array_values( array_unique( array_map( 'ssp_cmi_channel_alias', $i['ch'] ) ) );
+				$i['dun'] = true;
+				$carry[]  = $i;
+			}
+		}
+		$today = array_merge( $carry, $today );
+	}
 	$matches = array_values( array_filter( $today, function ( $i ) {
 		return ! ssp_cmi_is_program( $i );
 	} ) );
@@ -408,7 +453,7 @@ function ssp_cmi_view_data( $day = null ) {
 		'day_label'  => ssp_cmi_day_label( $dt ),
 		'today'      => $today,
 		'matches'    => $matches,
-		'n_match'    => count( $matches ),
+		'n_match'    => $n_own, // dünden devam eden maçlar sayılmaz
 		'highlights' => $highlights,
 		'live_last'  => $live_last,
 		'now_min'    => $now_min,

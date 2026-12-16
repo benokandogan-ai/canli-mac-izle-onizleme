@@ -24,6 +24,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: PHP sürümü
         run: php -v && php -m | grep -Ei '^(dom|simplexml|curl|mbstring)$'
+      - name: Önceki yayın akışını geri yükle (gece yarısını geçen maçlar için)
+        uses: actions/cache@v4
+        with:
+          path: .veri
+          key: cmi-veri-${{ github.run_id }}
+          restore-keys: cmi-veri-
       - name: Sayfayı eklenti koduyla üret
         run: php onizleme/build.php _site
       - name: Canlı TV önizlemesini ekle (statik)

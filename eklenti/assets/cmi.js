@@ -56,7 +56,7 @@
     if (viewDay !== n.day) { listUI(); return; } // başka gün açıkken bugünün paneline dokunma
     var live = 0;
     slots.forEach(function (s) {
-      var st = toMin(s.dataset.start), win = s.dataset.kind === 'mac' ? 120 : 30;
+      var st = toMin(s.dataset.start) - (s.dataset.dun ? 1440 : 0), win = s.dataset.kind === 'mac' ? 120 : 30;
       var isLive = n.min >= st && n.min < st + win, isPast = n.min >= st + win;
       s.classList.toggle('is-live', isLive); s.classList.toggle('is-past', isPast);
       var box = s.querySelector('.slot-state'); box.textContent = '';

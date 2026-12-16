@@ -1,6 +1,9 @@
 <?php
 /** Kullanım: php build.php <cikti-klasoru>  → index.html + bugun.json üretir. */
 require __DIR__.'/stubs.php';
+// Önceki derlemeden kalan yayın akışı (Actions önbelleği): gece yarısını geçen maçlar için dünün verisi gerekir.
+$veri = __DIR__.'/../.veri/son.json';
+if (is_readable($veri)) { $GLOBALS['__o']['ssp_cmi_schedule_last'] = json_decode(file_get_contents($veri), true) ?: []; }
 require __DIR__.'/../eklenti/ssp-canli-mac-izle.php';
 $out = rtrim($argv[1] ?? __DIR__.'/../_site', '/');
 @mkdir($out, 0777, true);
@@ -32,3 +35,6 @@ foreach (['', '/fonts', '/img'] as $sub) {
   @mkdir("$out/eklenti/assets$sub", 0777, true);
   foreach (glob(__DIR__."/../eklenti/assets$sub/*.*") as $f) copy($f, "$out/eklenti/assets$sub/".basename($f));
 }
+@mkdir(dirname($veri), 0777, true);
+file_put_contents($veri, json_encode(get_option('ssp_cmi_schedule_last', []), JSON_UNESCAPED_UNICODE));
+fwrite(STDERR, "  .veri/son.json kaydedildi\n");

@@ -304,3 +304,4 @@
 @media (prefers-reduced-motion:reduce){
   .cmi *,.cmi *::before,.cmi *::after{animation:none!important;transition:none!important}
 }
+.cmi .slot-dun{color:#CF0A2C;font-weight:700}
