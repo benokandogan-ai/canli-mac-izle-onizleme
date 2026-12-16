@@ -140,6 +140,24 @@
 @media (max-width:880px){.stv-makale .schema-faq{grid-template-columns:1fr}}
 @media (max-width:640px){.stv-makale{font-size:16px;padding-top:32px}.stv .facts dt{padding-left:18px}.stv .facts dd{padding-right:18px}.stv .hero-ch{padding:16px 18px}}
 @media (prefers-reduced-motion:reduce){.stv-makale *{transition:none !important}}
+/* Kanal makalesi: kısa kartlar, adımlar, kanal çipleri */
+.stv-makale .stv-yazi>.stv-kartlar,.stv-makale .stv-yazi>.stv-adimlar{max-width:none}
+.stv-makale .stv-kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,40%),1fr));gap:12px;margin:8px 0 8px}
+.stv-makale .stv-kartlar>*{margin:0}
+.stv-makale .stv-kartlar>.wp-block-group__inner-container{display:contents}
+.stv-makale .stv-kart>.wp-block-group__inner-container>*:last-child{margin-bottom:0}
+.stv-makale .stv-kartlar .stv-kart{margin:0}
+.stv-makale .stv-kart{padding:18px 20px;border:1px solid #DADDDF;border-radius:20px;background:#fff}
+.stv-makale .stv-kart h3{margin:0 0 4px;font-size:1.0625rem}
+.stv-makale .stv-kart p{margin:0;font-size:.9375rem;line-height:1.5}
+.stv-makale ol.stv-adimlar{counter-reset:adim;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,40%),1fr));gap:12px;margin:8px 0 16px;padding:0;list-style:none}
+.stv-makale ol.stv-adimlar li{counter-increment:adim;margin:0;padding:16px 20px;border-radius:20px;background:#F4F5F6;color:#1e2246;font-weight:500;font-size:.9375rem;line-height:1.5}
+.stv-makale ol.stv-adimlar li::before{content:counter(adim);display:grid;place-items:center;width:28px;height:28px;margin-bottom:10px;border-radius:50%;background:#e30613;color:#fff;font-weight:700;font-size:14px}
+.stv-makale ul.stv-cipler{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px;padding:0;list-style:none}
+.stv-makale ul.stv-cipler li{margin:0;padding:0}
+.stv-makale ul.stv-cipler a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #DADDDF;border-radius:999px;color:#1e2246;font-weight:500;font-size:.9375rem;text-decoration:none}
+.stv-makale ul.stv-cipler a:hover{border-color:#e30613;color:#e30613}
+@media (max-width:600px){.stv-makale .stv-kart{padding:14px 16px}.stv-makale ol.stv-adimlar li{padding:14px 16px}}
 </style></head><body class="page ssp-ctv"><div class="onz">ÖNİZLEME (ssportplus.com değildir) · Üst menü ve alt bilgi sitenin temasından gelir</div><div class="hdr">Sitenin üst menüsü</div><main id="icerik" class="stv-sayfa stv-kanal">
 <div class="stv" id="stv">
 <section class="hero" aria-labelledby="stv-h1">
@@ -180,19 +198,7 @@
 
 
 
-<p class="wp-block-paragraph">TRT 1, TRT’nin ana kanalı. Diziler, yarışmalar, haber bültenleri, sinema filmleri ve maç yayınları aynı kanalda. <strong>S Sport Plus ile TRT 1’i televizyonla aynı anda, internet üzerinden canlı izlersiniz</strong>: telefonda, tablette, bilgisayarda ya da Smart TV’de.</p>
-
-
-
-<p class="wp-block-paragraph">Anten, uydu ya da dekoder gerekmez. S Sport Plus hesabınızla giriş yapıp Canlı TV bölümünden TRT 1’i açmanız yeterli. Evden uzaktayken de dizinizin yeni bölümünü, akşam haberlerini ya da maçı kaçırmazsınız.</p>
-
-
-
-<h2 class="wp-block-heading">TRT 1 hakkında</h2>
-
-
-
-<p class="wp-block-paragraph">TRT 1, Türkiye Radyo ve Televizyon Kurumu’nun (TRT) ilk televizyon kanalıdır. 31 Ocak 1968’de Ankara’da yayına başlayan TRT Televizyonu, 1986’da TRT 2’nin açılmasıyla TRT 1 adını aldı. Bugün diziler, yarışmalar, haber ve spor yayınlarıyla ailece izlenen bir genel yayın kanalıdır.</p>
+<p class="wp-block-paragraph">TRT 1, 1968’den beri yayında olan TRT’nin ana kanalı. <strong>S Sport Plus’ta televizyonla aynı anda, anten ve dekoder olmadan canlı izlersiniz.</strong></p>
 
 
 
@@ -200,47 +206,67 @@
 
 
 
-<p class="wp-block-paragraph">TRT 1’in yayın akışı gün boyu farklı türleri bir araya getirir. Hepsi S Sport Plus’ta canlı:</p>
-
-
-
+<div class="wp-block-group stv-kartlar"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
 <h3 class="wp-block-heading">Diziler</h3>
 
 
 
-<p class="wp-block-paragraph">Akşam kuşağındaki yeni bölümler yayınlandığı anda ekranınızda: tarihî yapımlar, aile ve dram dizileri, komediler.</p>
+<p class="wp-block-paragraph">Akşam kuşağının yeni bölümleri, yayınlandığı anda.</p>
+
+
+</div></div>
 
 
 
-<h3 class="wp-block-heading">Yarışmalar ve eğlence programları</h3>
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Maçlar</h3>
 
 
 
-<p class="wp-block-paragraph">Bilgi yarışmaları, eğlence ve müzik programları, bayram ve yılbaşı gibi özel günlerin yayınları.</p>
+<p class="wp-block-paragraph">TRT 1 ekranına gelen futbol maçları.</p>
+
+
+</div></div>
 
 
 
-<h3 class="wp-block-heading">Haber bültenleri</h3>
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Yarışmalar</h3>
 
 
 
-<p class="wp-block-paragraph">Ana haber bülteni ve gün içindeki haber kuşakları. Gündemi ayrıca <a href="https://www.ssportplus.com/canli-tv/trt-haber-canli-izle/">TRT Haber</a> kanalından kesintisiz takip edebilirsiniz.</p>
+<p class="wp-block-paragraph">Bilgi yarışmaları ve eğlence programları.</p>
+
+
+</div></div>
 
 
 
-<h3 class="wp-block-heading">Maçlar ve spor yayınları</h3>
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Haberler</h3>
 
 
 
-<p class="wp-block-paragraph">TRT 1 ekranına gelen futbol maçları ve spor organizasyonları. Ayrıntılar aşağıda.</p>
+<p class="wp-block-paragraph">Ana haber bülteni ve haber kuşakları.</p>
+
+
+</div></div>
 
 
 
-<h3 class="wp-block-heading">Sinema filmleri</h3>
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Filmler</h3>
 
 
 
-<p class="wp-block-paragraph">Yerli ve yabancı sinema filmleri, hafta sonu ve tatil dönemlerindeki özel film kuşakları.</p>
+<p class="wp-block-paragraph">Yerli ve yabancı sinema filmleri.</p>
+
+
+</div></div>
+
+
+</div></div>
 
 
 
@@ -248,11 +274,7 @@
 
 
 
-<p class="wp-block-paragraph">TRT 1; UEFA Şampiyonlar Ligi, UEFA Avrupa Ligi ve UEFA Konferans Ligi’nde temsilcilerimizin ekrana gelen maçlarını yayınlar. Bu maçları S Sport Plus’ta TRT 1 kanalından canlı izleyebilirsiniz.</p>
-
-
-
-<p class="wp-block-paragraph">Yayın hakları dönemden döneme değişebilir. Günün maçlarını ve hangi kanalda olduklarını her gün güncellenen <a href="https://www.ssportplus.com/canli-mac-izle/">Canlı Maç İzle</a> sayfasında görebilirsiniz.</p>
+<p class="wp-block-paragraph">UEFA kupalarında temsilcilerimizin TRT 1’e gelen maçlarını S Sport Plus’ta canlı izleyin. Günün maçları <a href="https://www.ssportplus.com/canli-mac-izle/">Canlı Maç İzle</a> sayfasında.</p>
 
 
 
@@ -272,92 +294,64 @@
 
 
 
-<ol class="wp-block-list">
-<li>S Sport Plus’a üye olun ya da hesabınızla giriş yapın.</li>
+<ol class="wp-block-list stv-adimlar">
+<li>S Sport Plus’a üye olun.</li>
 
 
-<li>Bilgisayarda <a href="https://www.ssportplus.com/">ssportplus.com</a>’u açın ya da uygulamayı App Store, Google Play veya AppGallery’den indirin.</li>
+<li>Uygulamayı indirin ya da <a href="https://www.ssportplus.com/">ssportplus.com</a>’a girin.</li>
 
 
-<li>Canlı TV bölümüne girin.</li>
+<li>Canlı TV’yi açın.</li>
 
 
-<li>Kanal listesinden TRT 1’i seçin; yayın televizyonla aynı anda başlar.</li>
+<li>TRT 1’i seçin.</li>
 
 </ol>
 
 
 
-<h2 class="wp-block-heading">TRT 1’i telefondan, bilgisayardan ve Smart TV’den izleyin</h2>
+<p class="wp-block-paragraph">Telefonda, tablette, bilgisayarda ve Smart TV’de aynı üyelikle.</p>
 
 
 
-<h3 class="wp-block-heading">Telefon ve tablet</h3>
+<h2 class="wp-block-heading">Diğer TRT kanalları</h2>
 
 
 
-<p class="wp-block-paragraph">iOS, Android ve AppGallery’deki S Sport Plus uygulamasıyla TRT 1’i yolda, işte ya da evin başka bir odasında izleyin. Görüntü kalitesi bağlantı hızınıza göre kendiliğinden ayarlanır.</p>
+<ul class="wp-block-list stv-cipler">
+<li><a href="https://www.ssportplus.com/canli-tv/trt-2-canli-izle/">TRT 2</a></li>
 
 
-
-<h3 class="wp-block-heading">Bilgisayar</h3>
-
+<li><a href="https://www.ssportplus.com/canli-tv/trt-spor-canli-izle/">TRT Spor</a></li>
 
 
-<p class="wp-block-paragraph">Program yüklemeden, tarayıcıdan ssportplus.com’a giriş yaparak izleyin.</p>
+<li><a href="https://www.ssportplus.com/canli-tv/trt-haber-canli-izle/">TRT Haber</a></li>
 
 
-
-<h3 class="wp-block-heading">Smart TV</h3>
-
+<li><a href="https://www.ssportplus.com/canli-tv/trt-world-canli-izle/">TRT World</a></li>
 
 
-<p class="wp-block-paragraph">Apple TV, Android TV ve S Sport Plus uygulamasını destekleyen Smart TV’lerde TRT 1 dizilerini ve maçlarını büyük ekranda izleyin.</p>
+<li><a href="https://www.ssportplus.com/canli-tv/trt-belgesel-canli-izle/">TRT Belgesel</a></li>
 
 
-
-<h2 class="wp-block-heading">S Sport Plus’taki diğer TRT kanalları</h2>
-
+<li><a href="https://www.ssportplus.com/canli-tv/trt-cocuk-diyanet-canli-izle/">TRT Diyanet Çocuk</a></li>
 
 
-<p class="wp-block-paragraph">TRT 1’in yanında TRT ailesinin şu kanalları da aynı üyelikle S Sport Plus’ta:</p>
+<li><a href="https://www.ssportplus.com/canli-tv/trt-muzik-canli-izle/">TRT Müzik</a></li>
 
 
-
-<ul class="wp-block-list">
-<li><a href="https://www.ssportplus.com/canli-tv/trt-2-canli-izle/">TRT 2</a>: kültür, sanat ve sinema</li>
-
-
-<li><a href="https://www.ssportplus.com/canli-tv/trt-spor-canli-izle/">TRT Spor</a> ve TRT Spor Yıldız: maçlar ve spor programları</li>
-
-
-<li><a href="https://www.ssportplus.com/canli-tv/trt-haber-canli-izle/">TRT Haber</a>: Türkiye ve dünya gündemi</li>
-
-
-<li><a href="https://www.ssportplus.com/canli-tv/trt-world-canli-izle/">TRT World</a>: İngilizce haber</li>
-
-
-<li><a href="https://www.ssportplus.com/canli-tv/trt-belgesel-canli-izle/">TRT Belgesel</a>: doğa, tarih ve bilim</li>
-
-
-<li>TRT Çocuk ve <a href="https://www.ssportplus.com/canli-tv/trt-cocuk-diyanet-canli-izle/">TRT Diyanet Çocuk</a>: çocuklar için yayınlar</li>
-
-
-<li><a href="https://www.ssportplus.com/canli-tv/trt-muzik-canli-izle/">TRT Müzik</a>: Türk müziğinin her türü</li>
+<li><a href="https://www.ssportplus.com/canli-tv/">Tüm kanallar</a></li>
 
 </ul>
 
 
 
-<p class="wp-block-paragraph">Show TV, Kanal D, Star TV, NOW ve TV8 dahil tüm ulusal kanallar için <a href="https://www.ssportplus.com/canli-tv/">Canlı TV İzle</a> sayfasına bakın.</p>
+<h2 class="wp-block-heading">Sık sorulan sorular</h2>
 
 
 
-<h2 class="wp-block-heading">TRT 1 canlı izle hakkında sık sorulan sorular</h2>
+<div class="schema-faq wp-block-yoast-faq-block"><div class="schema-faq-section" id="faq-question-1797000000000"><strong class="schema-faq-question">TRT 1 S Sport Plus’ta var mı?</strong> <p class="schema-faq-answer">Evet. Canlı TV bölümünde, televizyonla aynı anda.</p> </div> <div class="schema-faq-section" id="faq-question-1797000001000"><strong class="schema-faq-question">TRT 1 internetten nasıl izlenir?</strong> <p class="schema-faq-answer">S Sport Plus’a giriş yapın, Canlı TV’den TRT 1’i seçin.</p> </div> <div class="schema-faq-section" id="faq-question-1797000002000"><strong class="schema-faq-question">Uydu ya da dekoder gerekir mi?</strong> <p class="schema-faq-answer">Hayır. İnternet bağlantısı yeterli.</p> </div> <div class="schema-faq-section" id="faq-question-1797000003000"><strong class="schema-faq-question">TRT 1 telefondan ve Smart TV’den izlenir mi?</strong> <p class="schema-faq-answer">Evet. iOS, Android, AppGallery, Apple TV, Android TV ve desteklenen Smart TV’lerde.</p> </div> <div class="schema-faq-section" id="faq-question-1797000004000"><strong class="schema-faq-question">TRT 1’deki maçlar izlenir mi?</strong> <p class="schema-faq-answer">Evet. TRT 1’e gelen maçlar S Sport Plus’ta TRT 1 kanalından canlı.</p> </div> <div class="schema-faq-section" id="faq-question-1797000005000"><strong class="schema-faq-question">TRT 1 için ayrı ücret var mı?</strong> <p class="schema-faq-answer">Hayır. Canlı TV kanalları S Sport Plus üyeliğine dahil.</p> </div> </div>
 
-
-
-<div class="schema-faq wp-block-yoast-faq-block"><div class="schema-faq-section" id="faq-question-1797000000000"><strong class="schema-faq-question">TRT 1 S Sport Plus’ta var mı?</strong> <p class="schema-faq-answer">Evet. TRT 1, S Sport Plus’ın Canlı TV bölümünde yer alır; yayını televizyonla aynı anda izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000001000"><strong class="schema-faq-question">TRT 1 canlı yayını internetten nasıl izlenir?</strong> <p class="schema-faq-answer">S Sport Plus hesabınızla web sitesine ya da uygulamaya giriş yapın, Canlı TV bölümünden TRT 1’i seçin.</p> </div> <div class="schema-faq-section" id="faq-question-1797000002000"><strong class="schema-faq-question">TRT 1’i izlemek için uydu ya da dekoder gerekir mi?</strong> <p class="schema-faq-answer">Hayır. İnternet bağlantısı yeterli; kurulum ve dekoder gerekmez.</p> </div> <div class="schema-faq-section" id="faq-question-1797000003000"><strong class="schema-faq-question">TRT 1 telefondan izlenir mi?</strong> <p class="schema-faq-answer">Evet. iOS, Android ve AppGallery’deki S Sport Plus uygulamasıyla telefonda ve tablette izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000004000"><strong class="schema-faq-question">TRT 1 Smart TV’de izlenir mi?</strong> <p class="schema-faq-answer">Evet. Apple TV, Android TV ve S Sport Plus uygulamasını destekleyen Smart TV’lerde büyük ekranda izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000005000"><strong class="schema-faq-question">TRT 1’deki maçlar S Sport Plus’ta izlenir mi?</strong> <p class="schema-faq-answer">Evet. TRT 1 ekranına gelen maçları S Sport Plus’ta TRT 1 kanalından canlı izleyebilirsiniz. Günün maçlarını Canlı Maç İzle sayfasında görebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000006000"><strong class="schema-faq-question">TRT 1 için ayrı ücret ödüyor muyum?</strong> <p class="schema-faq-answer">Hayır. TRT 1 dahil Canlı TV bölümündeki kanallar S Sport Plus üyeliğine dahildir.</p> </div> <div class="schema-faq-section" id="faq-question-1797000007000"><strong class="schema-faq-question">S Sport Plus’ta başka hangi TRT kanalları var?</strong> <p class="schema-faq-answer">TRT 2, TRT Spor, TRT Spor Yıldız, TRT Haber, TRT World, TRT Belgesel, TRT Çocuk, TRT Diyanet Çocuk ve TRT Müzik.</p> </div> </div>
   </div>
 </article>
 
