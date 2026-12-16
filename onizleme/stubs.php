@@ -15,7 +15,7 @@ function do_action_stub($h){ foreach($GLOBALS['__f'][$h]??[] as $cb){ $cb(); } }
 function register_activation_hook(){} function register_deactivation_hook(){} function register_rest_route(){}
 function is_page($s){ return true; } function get_permalink(){ return 'https://www.ssportplus.com/canli-mac-izle/'; }
 function get_transient($k){ return $GLOBALS['__t'][$k]??false; } function set_transient($k,$v,$t){ $GLOBALS['__t'][$k]=$v; }
-function get_option($k,$d=false){ return $GLOBALS['__o'][$k]??$d; } function update_option($k,$v){ $GLOBALS['__o'][$k]=$v; }
+function get_option($k,$d=false){ return $GLOBALS['__o'][$k]??$d; } function update_option($k,$v){ $GLOBALS['__o'][$k]=$v; } function delete_option($k){ unset($GLOBALS["__o"][$k]); return true; }
 function esc_html($s){ return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); } function esc_attr($s){ return esc_html($s); }
 function esc_url($s){ return esc_html($s); } function esc_url_raw($s){ return $s; }
 function wp_strip_all_tags($s){ return trim(strip_tags($s)); } function wp_json_encode($v,$f=0){ return json_encode($v,$f); }
@@ -32,7 +32,8 @@ function wp_schedule_single_event($t,$h,$a=[]){ $GLOBALS['__cron'][$h.json_encod
 function do_action($h){ foreach($GLOBALS['__f'][$h]??[] as $cb){ $cb(); } }
 function wp_remote_get($url,$args=[]){
   $ch=curl_init($url);
-  curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>1,CURLOPT_FOLLOWLOCATION=>1,CURLOPT_TIMEOUT=>25,CURLOPT_USERAGENT=>'Mozilla/5.0 (SSP-CanliMacIzle onizleme)']);
+  curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>1,CURLOPT_FOLLOWLOCATION=>1,CURLOPT_TIMEOUT=>25,CURLOPT_USERAGENT=>$args['user-agent']??'Mozilla/5.0 (SSP-CanliMacIzle onizleme)']);
+  $hd=[]; foreach(($args['headers']??[]) as $k=>$v){ $hd[]="$k: $v"; } if($hd) curl_setopt($ch,CURLOPT_HTTPHEADER,$hd);
   $b=curl_exec($ch); $c=curl_getinfo($ch,CURLINFO_HTTP_CODE);
   fwrite(STDERR, "fetch $url -> HTTP $c, ".strlen((string)$b)." bayt\n");
   return $b===false?null:['code'=>$c,'body'=>$b];
@@ -55,7 +56,7 @@ function get_header(){
 }
 function get_footer(){
   echo '<footer style="background:#f5f6f7;border-top:1px solid #dadddf;color:#5c6268;padding:40px 32px;font:500 13px system-ui,sans-serif">Burada sitenin kendi footer\'ı görünür</footer>'
-  .'<script>window.SSP_CMI='.json_encode(['rest'=>'bugun.json','dayUrl'=>'gun-{gun}.json','channel'=>SSP_CMI_YT_CHANNEL,'days'=>ssp_cmi_available_days(),'simUI'=>true]).'</script>'
+  .'<script>window.SSP_CMI='.json_encode(['rest'=>'bugun.json','dayUrl'=>'gun-{gun}.json','channel'=>SSP_CMI_YT_CHANNEL,'days'=>ssp_cmi_available_days(),'liveUrl'=>'canli.json','simUI'=>true]).'</script>'
   .'<script src="eklenti/assets/cmi.js"></script></body></html>';
 }
 

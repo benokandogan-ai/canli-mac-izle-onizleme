@@ -9,7 +9,6 @@
   if (!root) return;
   root.classList.add('is-js');
   var CFG = window.SSP_CMI || {};
-  var CHANNEL_ID = CFG.channel || 'UCCUP-lWggERaEFd0qFPI7JA';
   var LIMIT = 10; // akışta ilk bakışta gösterilen yayın sayısı
   var $ = function (s, c) { return (c || root).querySelector(s); };
   var $$ = function (s, c) { return [].slice.call((c || root).querySelectorAll(s)); };
@@ -132,12 +131,41 @@
     $$('#vlist a').forEach(function (a) { if (a.dataset.yt === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     $$('.src-btns .chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.src === src); });
   }
-  function playLive() { mount('https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(CHANNEL_ID) + '&autoplay=1', 'S Sport Plus YouTube canlı yayını'); mark(null, 'live'); }
-  function playVid(id, lbl, src) { mount('https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0', lbl); mark(id, src || null); }
-  var poster = $('#poster'); if (poster) poster.addEventListener('click', playLive);
+  function playVid(id, lbl, src) { if (!id) return; mount('https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0', lbl); mark(id, src || null); }
+  var poster = $('#poster');
+  function posterLabel() { return poster.querySelector('.p-title').textContent; }
+  if (poster) poster.addEventListener('click', function () { playVid(poster.dataset.yt, posterLabel(), poster.dataset.kind); });
+  var liveChip = $('.src-btns [data-src="live"]');
   $$('.src-btns .chip').forEach(function (b) {
-    b.addEventListener('click', function () { if (b.dataset.src === 'live') playLive(); else playVid(b.dataset.yt, 'Son canlı yayın', 'last'); });
+    b.addEventListener('click', function () {
+      if (b.dataset.src === 'live') playVid(b.dataset.yt, 'S Sport Plus YouTube canlı yayını', 'live');
+      else playVid(b.dataset.yt, 'Son canlı yayın: ' + (b.dataset.title || ''), 'last');
+    });
   });
+  /* Kanal şu an canlı mı? Sayfa CDN'de bayat kalsa da bu küçük istek güncel durumu getirir. */
+  function setLive(id, title) {
+    if (liveChip) { liveChip.dataset.yt = id || ''; liveChip.hidden = !id; }
+    if (!poster || player.querySelector('iframe') || poster.dataset.kind === 'fixed') return;
+    var last = $('.src-btns [data-src="last"]');
+    if (id) {
+      poster.dataset.yt = id; poster.dataset.kind = 'live';
+      poster.querySelector('.p-badge').textContent = 'Şu an canlı';
+      poster.querySelector('.p-title').textContent = 'S Sport Plus YouTube canlı yayını';
+      poster.querySelector('.p-sub').textContent = title || '';
+    } else if (poster.dataset.kind === 'live' && last) {
+      poster.dataset.yt = last.dataset.yt; poster.dataset.kind = 'last';
+      poster.querySelector('.p-badge').textContent = 'Son canlı yayın';
+      poster.querySelector('.p-title').textContent = last.dataset.title || '';
+      poster.querySelector('.p-sub').textContent = 'Kanal şu an canlı yayında değil.';
+    } else return;
+    poster.querySelector('img').src = 'https://i.ytimg.com/vi/' + encodeURIComponent(poster.dataset.yt) + '/hqdefault.jpg';
+    poster.setAttribute('aria-label', 'Videoyu oynat: ' + posterLabel());
+  }
+  if (CFG.liveUrl && !SIM && window.fetch) {
+    fetch(CFG.liveUrl, { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && typeof j.id === 'string' && /^[A-Za-z0-9_-]{0,11}$/.test(j.id)) setLive(j.id, j.title); })
+      .catch(function () {});
+  }
   function bindVideos() {
     $$('#vlist a').forEach(function (a) {
       a.addEventListener('click', function (e) {

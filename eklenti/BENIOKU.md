@@ -78,6 +78,14 @@ Kanallar için kod gerekmez. Panelde **Ayarlar → Canlı Maç İzle** ekranınd
 
 Kaydettikten sonra ziyaretçilerin görmesi için Medianova ve CloudFront'ta `/canli-mac-izle/*` önbelleğini temizleyin.
 
+## YouTube oynatıcısı (v1.5): Ayarlar → Canlı Maç İzle → YouTube oynatıcısı
+YouTube'un "kanalın canlı yayınını göster" yerleştirmesi artık kullanılmıyor, çünkü kanal yayında değilken oynatıcıda "This video is unavailable" yazıyordu. Oynatıcı her zaman belirli bir videoyu açar. Panelde üç seçenek var:
+- **Otomatik (varsayılan):** Kanal şu an canlı yayındaysa o yayın açılır ve "Canlı yayın" düğmesi görünür. Değilse son canlı yayın açılır ve "Canlı yayın" düğmesi gizlenir. Canlı durumu en fazla 3 dakikada bir kontrol edilir. Kontrolü sunucu değil ziyaretçinin tarayıcısı küçük bir istekle (`/wp-json/ssp-cmi/v1/canli`) yapar, bu yüzden sayfa CDN'de bayat kalsa da durum günceldir. Panelde "Son kontrol" satırı en son sonucu gösterir.
+- **Her zaman son canlı yayın:** Canlı kontrolü hiç yapılmaz.
+- **Belirli bir video:** Bir YouTube linki yapıştırılır (canlı yayın linki de olur). Önemli bir maç günü yayınını sabitlemek için kullanılır. İş bitince "Otomatik"e dönün.
+
+**Bilinen sınır:** Canlı durumu, YouTube'un kanal sayfası okunarak anlaşılır (API anahtarı gerekmez). YouTube bu sayfanın yapısını değiştirir ya da sunucuyu engellerse sayfa bozulmaz: oynatıcı son canlı yayını göstermeye devam eder, sadece "canlı" algılaması durur. Böyle bir durumda panelde "Belirli bir video" seçilip canlı yayın linki elle girilebilir.
+
 ## Elle değiştirmek isterseniz (nadiren gerekir)
 - **SSS soruları:** `inc/config.php` içindeki `ssp_cmi_faq()`. Buradaki değişiklik sayfadaki SSS'ye ve Google'daki FAQ şemasına aynı anda yansır.
 - **Varsayılan kanal listesi:** `ssp_cmi_default_channels()`. Panelde kayıt yapılmadıkça bu liste kullanılır.

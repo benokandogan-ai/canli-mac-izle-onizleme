@@ -2,7 +2,7 @@
 /**
  * Plugin Name: S Sport Plus – Canlı Maç İzle sayfası
  * Description: /canli-mac-izle/ sayfasını yeni tasarımla gösterir. Yayın akışını /yayin-akisi/ sayfasından, maç özetlerini YouTube kanalından otomatik çeker; elle güncelleme gerekmez.
- * Version: 1.4.0
+ * Version: 1.5.0
  * Requires at least: 5.7
  * Tested up to: 7.2
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SSP_CMI_VERSION', '1.4.0' );
+define( 'SSP_CMI_VERSION', '1.5.0' );
 define( 'SSP_CMI_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SSP_CMI_URL', plugin_dir_url( __FILE__ ) );
 
@@ -56,7 +56,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_localize_script( 'ssp-cmi', 'SSP_CMI', array(
 		'rest'    => $rest,
 		'dayUrl'  => add_query_arg( 'gun', '{gun}', $rest ),
-		'channel' => SSP_CMI_YT_CHANNEL,
+		'channel' => ssp_cmi_yt_channel(),
+		'liveUrl' => 'auto' === ssp_cmi_settings()['yt_mode'] ? esc_url_raw( rest_url( 'ssp-cmi/v1/canli' ) ) : '',
 		'days'    => ssp_cmi_available_days(),
 		// Simülasyon çubuğu yalnızca ?simule= ile açılır. Giriş durumuna bağlı HTML basılmaz,
 		// çünkü CDN (CloudFront) giriş çerezini önbellek anahtarına katmayabilir.
@@ -91,6 +92,20 @@ add_action( 'rest_api_init', function () {
 				'videos'   => ssp_cmi_render_videos( $d ),
 			) );
 			$response->header( 'Cache-Control', 'public, max-age=300' );
+			return $response;
+		},
+	) );
+	// YouTube kanalı şu an canlı mı? (tarayıcı sayfa açılınca sorar; CDN'de 2 dk saklanabilir)
+	register_rest_route( 'ssp-cmi/v1', '/canli', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true',
+		'callback'            => function () {
+			$l = 'auto' === ssp_cmi_settings()['yt_mode'] ? ssp_cmi_get_live() : array();
+			$response = new WP_REST_Response( array(
+				'id'    => isset( $l['id'] ) ? (string) $l['id'] : '',
+				'title' => isset( $l['title'] ) ? (string) $l['title'] : '',
+			) );
+			$response->header( 'Cache-Control', 'public, max-age=120' );
 			return $response;
 		},
 	) );
@@ -165,6 +180,8 @@ add_action( 'ssp_cmi_refresh_one', function ( $key ) {
 		ssp_cmi_get_schedule( true );
 	} elseif ( 'ssp_cmi_videos' === $key ) {
 		ssp_cmi_get_videos( true );
+	} elseif ( 'ssp_cmi_live' === $key ) {
+		ssp_cmi_get_live( true );
 	}
 } );
 
@@ -207,6 +224,7 @@ add_action( 'template_redirect', function () {
 	if ( isset( $_GET['ssp_cmi_refresh'] ) && current_user_can( 'edit_pages' ) && check_admin_referer( 'ssp_cmi_refresh' ) ) {
 		ssp_cmi_get_schedule( true );
 		ssp_cmi_get_videos( true );
+		ssp_cmi_get_live( true );
 		wp_safe_redirect( remove_query_arg( array( 'ssp_cmi_refresh', '_wpnonce' ) ) );
 		exit;
 	}

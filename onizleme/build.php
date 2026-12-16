@@ -19,6 +19,10 @@ function onizleme_json($d){
   ], JSON_UNESCAPED_UNICODE);
 }
 file_put_contents("$out/bugun.json", onizleme_json($d));
+// YouTube canlı durumu (sitede /wp-json/ssp-cmi/v1/canli'nin yaptığı iş; önizlemede her derlemede bir kez)
+$lv = ssp_cmi_get_live(true);
+file_put_contents("$out/canli.json", json_encode(['id'=>$lv['id']??'','title'=>$lv['title']??''], JSON_UNESCAPED_UNICODE));
+fwrite(STDERR, "  canli.json: ".(empty($lv) ? 'anlaşılamadı' : (($lv['id']??'') ? 'CANLI '.$lv['id'] : 'canlı değil'))."\n");
 foreach (ssp_cmi_available_days() as $g) {
   $gd = ssp_cmi_view_data($g);
   file_put_contents("$out/gun-$g.json", onizleme_json($gd));

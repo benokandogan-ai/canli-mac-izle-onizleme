@@ -74,6 +74,22 @@ function ssp_cmi_sanitize_settings( $in ) {
 			$out['more'][ sanitize_text_field( $p[0] ) ] = ssp_cmi_clean_url( $p[1] ?? '' );
 		}
 	}
+	$mode           = sanitize_key( $in['yt_mode'] ?? 'auto' );
+	$out['yt_mode'] = in_array( $mode, array( 'auto', 'video', 'last' ), true ) ? $mode : 'auto';
+	$video          = trim( sanitize_text_field( wp_unslash( (string) ( $in['yt_video'] ?? '' ) ) ) );
+	$out['yt_video'] = ssp_cmi_yt_id( $video ) ? $video : '';
+	if ( 'video' === $out['yt_mode'] && ! $out['yt_video'] ) {
+		$out['yt_mode'] = 'auto';
+		add_settings_error( 'ssp_cmi_ayarlar', 'yt_video', 'Sabit video için geçerli bir YouTube linki girilmedi; oynatıcı "Otomatik" moda alındı.', 'error' );
+	}
+	$ch = trim( (string) ( $in['yt_channel'] ?? '' ) );
+	if ( '' !== $ch && ! preg_match( '/^UC[A-Za-z0-9_-]{22}$/', $ch ) ) {
+		add_settings_error( 'ssp_cmi_ayarlar', 'yt_channel', 'YouTube kanal kimliği "UC" ile başlayan 24 karakterli bir kod olmalı; değişiklik kaydedilmedi.', 'error' );
+		$ch = '';
+	}
+	if ( '' !== $ch && SSP_CMI_YT_CHANNEL !== $ch ) {
+		$out['yt_channel'] = $ch;
+	}
 	if ( ! $out['channels'] ) {
 		add_settings_error( 'ssp_cmi_ayarlar', 'empty', 'Kanal listesi boş kaydedilemez; varsayılan liste kullanılıyor.', 'error' );
 		unset( $out['channels'] );
@@ -130,7 +146,7 @@ function ssp_cmi_admin_page() {
 	<div class="wrap">
 		<h1>Canlı Maç İzle</h1>
 		<p>Sayfa: <a href="<?php echo esc_url( home_url( '/' . SSP_CMI_PAGE_SLUG . '/' ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( home_url( '/' . SSP_CMI_PAGE_SLUG . '/' ) ); ?></a>
-		· Maçlar ve özetler otomatik gelir; burada yalnızca kanalları yönetirsiniz.
+		· Maçlar ve özetler otomatik gelir; burada kanalları ve YouTube oynatıcısını yönetirsiniz.
 		<?php echo $custom ? '' : ' <em>(Şu an varsayılan liste kullanılıyor.)</em>'; ?></p>
 
 		<?php if ( $unknown ) : ?>
@@ -156,6 +172,26 @@ function ssp_cmi_admin_page() {
 			<h2>Diğer spor kanalları</h2>
 			<p class="description">Kanal kartlarının altındaki link satırı. Her satıra bir kanal: <code>Ad | /link/</code></p>
 			<textarea name="ssp_cmi_ayarlar[more]" rows="6" class="large-text code"><?php echo esc_textarea( $more ); ?></textarea>
+
+			<h2>YouTube oynatıcısı</h2>
+			<table class="form-table" role="presentation">
+				<tr><th scope="row">Oynatıcıda ne gösterilsin?</th><td><fieldset>
+					<label><input type="radio" name="ssp_cmi_ayarlar[yt_mode]" value="auto" <?php checked( 'auto', $s['yt_mode'] ); ?>> <b>Otomatik</b>: kanal canlı yayındaysa canlı yayın, değilse son canlı yayın</label><br>
+					<label><input type="radio" name="ssp_cmi_ayarlar[yt_mode]" value="last" <?php checked( 'last', $s['yt_mode'] ); ?>> Her zaman son canlı yayın (canlı kontrolü yapılmaz)</label><br>
+					<label><input type="radio" name="ssp_cmi_ayarlar[yt_mode]" value="video" <?php checked( 'video', $s['yt_mode'] ); ?>> Belirli bir video:</label>
+					<input type="text" class="regular-text" name="ssp_cmi_ayarlar[yt_video]" value="<?php echo esc_attr( $s['yt_video'] ); ?>" placeholder="https://www.youtube.com/watch?v=…" aria-label="Sabit YouTube videosunun linki">
+					<p class="description">Belirli bir video: önemli bir maç günü yayını ya da tanıtım videosu sabitlemek için. Link YouTube'da "Paylaş" ile alınır; canlı yayın linkleri de olur.<?php
+					$l = get_option( 'ssp_cmi_live_last', array() );
+					if ( 'auto' === $s['yt_mode'] && isset( $l['checked'] ) ) {
+						echo '<br>Son kontrol: ' . esc_html( wp_date( 'j F H:i', (int) $l['checked'] ) ) . ' · ' . ( ! empty( $l['id'] ) ? 'kanal <b>canlı yayında</b>' : 'kanal canlı yayında değil' );
+					}
+					?></p>
+				</fieldset></td></tr>
+				<tr><th scope="row"><label for="cmi-ytch">YouTube kanal kimliği</label></th><td>
+					<input type="text" id="cmi-ytch" class="regular-text code" name="ssp_cmi_ayarlar[yt_channel]" value="<?php echo esc_attr( $s['yt_channel'] ); ?>">
+					<p class="description">Özetler ve canlı yayın bu kanaldan gelir. Normalde değiştirmeyin; "UC" ile başlayan kod YouTube Studio → Ayarlar → Kanal → Gelişmiş ayarlar'da yazar.</p>
+				</td></tr>
+			</table>
 
 			<p><label><input type="checkbox" name="ssp_cmi_ayarlar[reset]" value="1"> Varsayılan ayarlara dön (yaptığınız tüm değişiklikler silinir)</label></p>
 			<?php submit_button( 'Kaydet' ); ?>

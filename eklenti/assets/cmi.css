@@ -185,6 +185,11 @@
 .cmi .poster>*:not(img):not(.play){position:relative;z-index:1}
 .cmi .poster .p-title{font:700 clamp(1.125rem,1rem + .8vw,1.5rem)/1.15 var(--f-main);margin-top:var(--s2)}
 .cmi .poster .p-sub{font-size:var(--fs-cap);margin-top:4px;opacity:.9}
+.cmi .poster .p-sub:empty{display:none}
+.cmi .poster:not([data-kind="live"]) .p-badge{background:var(--blue)}
+.cmi .poster:not([data-kind="live"]) .p-badge::before{display:none}
+.cmi .p-none{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;margin:0;color:#fff;background:#111}
+.cmi .p-none a{color:#fff}
 .cmi .play{position:absolute;z-index:1;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform 200ms var(--ease)}
 .cmi .poster:hover .play{transform:scale(1.06)}
 .cmi .play svg{width:22px;height:22px;margin-left:3px}

@@ -11,6 +11,21 @@ if ( $live ) {
 	$p          = array_map( 'trim', explode( '|', $live['title'] ) );
 	$live_title = count( $p ) > 1 ? end( $p ) . ' · ' . $p[0] : $p[0];
 }
+/*
+ * Oynatıcı: YouTube'un "kanal canlıysa göster" yerleştirmesi kullanılmaz (kanal yayında
+ * değilken "video kullanılamıyor" gösteriyor). Her zaman belirli bir video kimliği oynatılır:
+ * canlı yayın varsa o, yoksa son canlı yayın, panelde sabit video seçildiyse o.
+ */
+$ps = ssp_cmi_player_state( $d );
+if ( $ps['fixed'] ) {
+	$p_id = $ps['fixed']; $p_kind = 'fixed'; $p_badge = 'YouTube'; $p_title = 'S Sport Plus YouTube'; $p_sub = '';
+} elseif ( $ps['live'] ) {
+	$p_id = $ps['live']; $p_kind = 'live'; $p_badge = 'Şu an canlı'; $p_title = 'S Sport Plus YouTube canlı yayını'; $p_sub = $ps['live_title'];
+} elseif ( $live ) {
+	$p_id = $live['id']; $p_kind = 'last'; $p_badge = 'Son canlı yayın'; $p_title = $live_title; $p_sub = 'Kanal şu an canlı yayında değil.';
+} else {
+	$p_id = ''; $p_kind = ''; $p_badge = ''; $p_title = ''; $p_sub = '';
+}
 $home  = home_url( '/' );
 $count = $d['n_match'] ? ssp_cmi_day_word( $d ) . ' ' . (int) $d['n_match'] . ' canlı maç' : 'TRT Spor, S Sport ve fazlası';
 ?>
@@ -91,20 +106,26 @@ $count = $d['n_match'] ? ssp_cmi_day_word( $d ) . ' ' . (int) $d['n_match'] . ' 
     <div class="izle-grid">
       <div>
         <div class="player" id="player">
-          <button class="poster" type="button" id="poster" data-mode="live" aria-label="YouTube canlı yayınını oynat">
-            <?php if ( $live ) : ?><img src="https://i.ytimg.com/vi/<?php echo esc_attr( $live['id'] ); ?>/sddefault.jpg" alt="" width="640" height="480" fetchpriority="low" decoding="async"><?php endif; ?>
+          <?php if ( $p_id ) : ?>
+          <button class="poster" type="button" id="poster" data-yt="<?php echo esc_attr( $p_id ); ?>" data-kind="<?php echo esc_attr( $p_kind ); ?>" aria-label="Videoyu oynat: <?php echo esc_attr( $p_title ); ?>">
+            <img src="https://i.ytimg.com/vi/<?php echo esc_attr( $p_id ); ?>/hqdefault.jpg" alt="" width="480" height="360" fetchpriority="low" decoding="async">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l15 8-15 8z"/></svg></span>
-            <span><span class="onair">YouTube'da canlı</span></span>
-            <span class="p-title">S Sport Plus stüdyosu</span>
-            <?php if ( $live ) : ?><span class="p-sub">Kanal şu an yayında değilse son canlı yayını seçin: <?php echo esc_html( $live_title ); ?></span><?php endif; ?>
+            <span><span class="onair p-badge"><?php echo esc_html( $p_badge ); ?></span></span>
+            <span class="p-title"><?php echo esc_html( $p_title ); ?></span>
+            <span class="p-sub"><?php echo esc_html( $p_sub ); ?></span>
           </button>
+          <?php else : ?>
+          <p class="p-none">Videolar şu an yüklenemedi. <a href="https://www.youtube.com/channel/<?php echo esc_attr( ssp_cmi_yt_channel() ); ?>">YouTube kanalımızı açın</a>.</p>
+          <?php endif; ?>
         </div>
         <div class="now-playing">
           <span id="now-playing" aria-live="polite">Kaynak: <strong>S Sport Plus YouTube kanalı</strong></span>
+          <?php if ( 'fixed' !== $p_kind ) : ?>
           <div class="src-btns" role="group" aria-label="Oynatıcı kaynağı">
-            <button type="button" class="chip" aria-pressed="true" data-src="live">Canlı yayın</button>
-            <?php if ( $live ) : ?><button type="button" class="chip" aria-pressed="false" data-src="last" data-yt="<?php echo esc_attr( $live['id'] ); ?>">Son canlı yayın</button><?php endif; ?>
+            <button type="button" class="chip" aria-pressed="false" data-src="live" data-yt="<?php echo esc_attr( $ps['live'] ); ?>"<?php echo $ps['live'] ? '' : ' hidden'; ?>>Canlı yayın</button>
+            <?php if ( $live ) : ?><button type="button" class="chip" aria-pressed="false" data-src="last" data-yt="<?php echo esc_attr( $live['id'] ); ?>" data-title="<?php echo esc_attr( $live_title ); ?>">Son canlı yayın</button><?php endif; ?>
           </div>
+          <?php endif; ?>
         </div>
       </div>
       <div class="vcol">
@@ -119,7 +140,7 @@ $count = $d['n_match'] ? ssp_cmi_day_word( $d ) . ' ' . (int) $d['n_match'] . ' 
         <div class="vscroll" tabindex="0" aria-label="Özet listesi"><ul class="vlist" id="vlist">
 <?php echo ssp_cmi_render_videos( $d ); // phpcs:ignore ?>
         </ul></div>
-        <p class="izle-foot"><a class="textlink" href="https://www.youtube.com/channel/<?php echo esc_attr( SSP_CMI_YT_CHANNEL ); ?>">YouTube kanalına git</a></p>
+        <p class="izle-foot"><a class="textlink" href="https://www.youtube.com/channel/<?php echo esc_attr( ssp_cmi_yt_channel() ); ?>">YouTube kanalına git</a></p>
       </div>
     </div>
   </div>

@@ -43,9 +43,31 @@ function ssp_cmi_settings() {
 		$s = array(
 			'channels' => ! empty( $o['channels'] ) ? $o['channels'] : ssp_cmi_default_channels(),
 			'more'     => isset( $o['more'] ) && is_array( $o['more'] ) ? $o['more'] : ssp_cmi_default_more_sport(),
+			// YouTube oynatıcısı: auto = kanal canlıysa canlı yayın, değilse son canlı yayın;
+			// video = paneldeki sabit video; last = canlı kontrolü yapma, son canlı yayını göster.
+			'yt_mode'    => isset( $o['yt_mode'] ) && in_array( $o['yt_mode'], array( 'auto', 'video', 'last' ), true ) ? $o['yt_mode'] : 'auto',
+			'yt_video'   => isset( $o['yt_video'] ) ? (string) $o['yt_video'] : '',
+			'yt_channel' => ! empty( $o['yt_channel'] ) ? (string) $o['yt_channel'] : SSP_CMI_YT_CHANNEL,
 		);
 	}
 	return $s;
+}
+
+/** YouTube kanal kimliği (UC…): panelden değiştirilebilir. */
+function ssp_cmi_yt_channel() {
+	return ssp_cmi_settings()['yt_channel'];
+}
+
+/** YouTube linkinden ya da çıplak kimlikten 11 haneli video kimliği. */
+function ssp_cmi_yt_id( $s ) {
+	$s = trim( (string) $s );
+	if ( preg_match( '#^[A-Za-z0-9_-]{11}$#', $s ) ) {
+		return $s;
+	}
+	if ( preg_match( '#(?:youtu\.be/|[?&]v=|/embed/|/live/|/shorts/)([A-Za-z0-9_-]{11})#', $s, $m ) ) {
+		return $m[1];
+	}
+	return '';
 }
 
 /** Tüm tanımlı kanallar: ad => [href, logo, card] (sıra = ekrandaki sıra). */

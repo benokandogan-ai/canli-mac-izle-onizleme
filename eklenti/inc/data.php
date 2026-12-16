@@ -219,12 +219,35 @@ function ssp_cmi_is_program( $i ) {
 /* ------------------------------------------------------------------ */
 
 /** [ ['id'=>..,'title'=>..,'published'=>ISO,'desc'=>..], ... ] en yeniden eskiye */
+/**
+ * YouTube önbelleği hangi kanala ait? Kanal panelden (ya da kodla) değişirse
+ * eski kanalın videoları ve canlı durumu atılır; ayarın nasıl değiştiği önemli değil.
+ */
+function ssp_cmi_yt_cache_check() {
+	static $done = false;
+	if ( $done ) {
+		return;
+	}
+	$done = true;
+	$ch   = ssp_cmi_yt_channel();
+	if ( get_option( 'ssp_cmi_yt_for' ) === $ch ) {
+		return;
+	}
+	foreach ( array( 'ssp_cmi_videos', 'ssp_cmi_live' ) as $k ) {
+		delete_transient( $k );
+		delete_option( $k . '_last' );
+		delete_option( $k . '_time' );
+	}
+	update_option( 'ssp_cmi_yt_for', $ch, false );
+}
+
 function ssp_cmi_get_videos( $force = false ) {
+	ssp_cmi_yt_cache_check();
 	return ssp_cmi_cached( 'ssp_cmi_videos', 'ssp_cmi_fetch_videos', SSP_CMI_VIDEOS_TTL, $force );
 }
 
 function ssp_cmi_fetch_videos() {
-	$url = 'https://www.youtube.com/feeds/videos.xml?channel_id=' . rawurlencode( SSP_CMI_YT_CHANNEL );
+	$url = 'https://www.youtube.com/feeds/videos.xml?channel_id=' . rawurlencode( ssp_cmi_yt_channel() );
 	$res = wp_remote_get( $url, array( 'timeout' => 10, 'limit_response_size' => 1024 * 1024 ) );
 	if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
 		return array();
@@ -258,6 +281,72 @@ function ssp_cmi_parse_videos( $xml ) {
 		);
 	}
 	return $out;
+}
+
+/* ------------------------------------------------------------------ */
+/* YouTube: kanal şu an canlı mı?                                      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Kanalın /live sayfasından şu anki canlı yayını bulur. Yalnızca REST (/canli)
+ * çağırır; sayfa çizimi YouTube'a hiç gitmez. 3 dakikada en fazla 1 istek.
+ * Dönüş: ['id'=>'abc..'|'', 'title'=>..]  (boş dizi = anlaşılamadı → son bilinen durum kullanılır)
+ */
+function ssp_cmi_get_live( $force = false ) {
+	ssp_cmi_yt_cache_check();
+	return ssp_cmi_cached( 'ssp_cmi_live', 'ssp_cmi_fetch_live', 3 * MINUTE_IN_SECONDS, $force );
+}
+
+function ssp_cmi_fetch_live() {
+	$res = wp_remote_get( 'https://www.youtube.com/channel/' . rawurlencode( ssp_cmi_yt_channel() ) . '/live', array(
+		'timeout'             => 8,
+		'limit_response_size' => 3 * 1024 * 1024,
+		'user-agent'          => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+		'headers'             => array( 'Accept-Language' => 'tr-TR,tr;q=0.9', 'Cookie' => 'SOCS=CAI; CONSENT=YES+' ),
+	) );
+	if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
+		return array();
+	}
+	return ssp_cmi_parse_live( wp_remote_retrieve_body( $res ) );
+}
+
+function ssp_cmi_parse_live( $html ) {
+	$html = (string) $html;
+	// Canlı yayın sayfası: oynatıcının videosu + "isLive":true (2026 Aralık itibarıyla YouTube'un yapısı).
+	if ( false !== strpos( $html, '"isLive":true' )
+		&& preg_match( '#"currentVideoEndpoint":\{.{0,600}?/watch\?v=([A-Za-z0-9_-]{11})#s', $html, $v ) ) {
+		$title = '';
+		if ( preg_match( '#"videoPrimaryInfoRenderer":\{"title":\{"runs":\[\{"text":"((?:[^"\\\\]|\\\\.)*)"#', $html, $t ) ) {
+			$title = (string) json_decode( '"' . $t[1] . '"' );
+		}
+		return array( 'id' => $v[1], 'title' => wp_strip_all_tags( $title ), 'checked' => time() );
+	}
+	// Kanal canlı değilse /live, kanalın ana sayfasını döndürür.
+	if ( preg_match( '#<link rel="canonical" href="https://www\.youtube\.com/(channel/|@)#', $html ) ) {
+		return array( 'id' => '', 'title' => '', 'checked' => time() );
+	}
+	return array(); // izin/robot sayfası ya da yapı değişti: anlaşılamadı → son bilinen durum
+}
+
+/** Oynatıcının ilk durumu (sayfa çizimi): YouTube'a gitmez, son bilinen sonucu kullanır. */
+function ssp_cmi_player_state( $d ) {
+	$s     = ssp_cmi_settings();
+	$state = array( 'mode' => $s['yt_mode'], 'live' => '', 'live_title' => '', 'fixed' => '' );
+	if ( 'video' === $s['yt_mode'] ) {
+		$state['fixed'] = ssp_cmi_yt_id( $s['yt_video'] );
+		if ( ! $state['fixed'] ) {
+			$state['mode'] = 'last';
+		}
+	} elseif ( 'auto' === $s['yt_mode'] && ! ssp_cmi_sim() ) {
+		ssp_cmi_yt_cache_check();
+		$l = get_option( 'ssp_cmi_live_last', array() );
+		// 30 dakikadan eski "canlı" bilgisine güvenme; tarayıcı zaten REST ile tazeler.
+		if ( ! empty( $l['id'] ) && time() - (int) ( $l['checked'] ?? 0 ) < 30 * MINUTE_IN_SECONDS ) {
+			$state['live']       = $l['id'];
+			$state['live_title'] = $l['title'];
+		}
+	}
+	return $state;
 }
 
 function ssp_cmi_is_highlight( $v ) {
