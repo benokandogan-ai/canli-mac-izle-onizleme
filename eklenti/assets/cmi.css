@@ -117,7 +117,6 @@
 .cmi .slot-logo img.own{padding:4px}
 .cmi .slot-logo.two img{width:26px;height:26px}
 .cmi .slot-logo.two img+img{margin-left:-6px}
-.cmi .slot-app{font-style:italic}
 .cmi .slot-state{justify-self:end}
 .cmi .slot[data-kind="program"] .slot-title{font-weight:400;color:var(--ink-2)}
 .cmi .slot.is-live time{color:var(--red)}

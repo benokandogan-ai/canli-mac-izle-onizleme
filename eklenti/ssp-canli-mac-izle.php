@@ -2,14 +2,14 @@
 /**
  * Plugin Name: S Sport Plus – Canlı Maç İzle sayfası
  * Description: /canli-mac-izle/ sayfasını yeni tasarımla gösterir. Yayın akışını /yayin-akisi/ sayfasından, maç özetlerini YouTube kanalından otomatik çeker; elle güncelleme gerekmez.
- * Version: 1.2.1
+ * Version: 1.2.2
  * Requires PHP: 7.4
  * Text Domain: ssp-cmi
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SSP_CMI_VERSION', '1.2.1' );
+define( 'SSP_CMI_VERSION', '1.2.2' );
 define( 'SSP_CMI_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SSP_CMI_URL', plugin_dir_url( __FILE__ ) );
 

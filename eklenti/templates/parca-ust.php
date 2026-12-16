@@ -49,7 +49,7 @@ $count = $d['n_match'] ? ssp_cmi_day_word( $d ) . ' ' . (int) $d['n_match'] . ' 
   <div class="wrap">
     <div class="sec-head">
       <h2 id="akis-h">Bugün hangi maç, hangi kanalda?</h2>
-      <p><span id="cmi-day-label"><?php echo esc_html( $d['day_label'] ); ?></span> yayın akışı. Kanala göre süzün. "Yalnızca uygulamada" yazanlar televizyonda yayınlanmaz.</p>
+      <p><span id="cmi-day-label"><?php echo esc_html( $d['day_label'] ); ?></span> yayın akışı. Kanala göre süzün.</p>
     </div>
     <div class="filters" role="group" aria-label="Kanala göre süz"><?php echo ssp_cmi_render_filters( $d ); // phpcs:ignore ?></div>
     <div class="akis-tools">

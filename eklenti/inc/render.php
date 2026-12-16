@@ -25,7 +25,6 @@ function ssp_cmi_slot( array $i, array $d ) {
 	$names = $i['ch'];
 	$kind  = ssp_cmi_is_program( $i ) ? 'program' : 'mac';
 	$slugs = implode( ' ', array_map( 'ssp_cmi_slug', $names ) );
-	$app   = ( array( 'S Sport Plus' ) === $names ) ? '<span class="slot-app">yalnızca uygulamada</span>' : '';
 	$dt    = $d['day_iso'] . 'T' . $i['start'] . ':00+03:00';
 	$cat   = '' !== $i['cat'] ? '<span class="slot-cat">' . esc_html( $i['cat'] ) . '</span>' : '';
 
@@ -43,7 +42,7 @@ function ssp_cmi_slot( array $i, array $d ) {
 		}
 	}
 	$ch = $plain ? '<span class="slot-ch">' . esc_html( implode( ' · ', $plain ) ) . '</span>' : '';
-	$sub = $ch . $cat . $app;
+	$sub = $ch . $cat;
 
 	return sprintf(
 		'<li class="slot" data-kind="%1$s" data-ch="%2$s" data-start="%3$s"><time datetime="%4$s">%3$s</time>'
@@ -131,7 +130,7 @@ function ssp_cmi_render_guide( array $d ) {
 			$body = '<p class="ch-empty">' . esc_html( ssp_cmi_day_word( $d, true ) ) . ' maç yayını yok; kanal 7/24 canlı.</p>';
 		}
 		if ( 'S Sport Plus' === $name ) {
-			$note = '<p class="ch-note">Televizyonda olmayan, yalnızca uygulamada yayınlanan maçlar.</p>';
+			$note = '';
 			$link = '<a class="ch-link" href="' . esc_url( $meta['href'] ) . '">Üye ol, uygulamada izle</a>';
 		} else {
 			$note = '';
