@@ -185,7 +185,7 @@
 
   /* ---------- başka günün verisini yükle (eski önbellek ya da simülasyon) ---------- */
   function countLine(nMatch, iso) {
-    if (!nMatch) return 'TRT Spor, S Sport ve fazlası';
+    if (!nMatch) return 'canlı maçlar ve spor kanalları';
     return (iso === trNow().day ? 'bugün' : label(iso)) + ' ' + nMatch + ' canlı maç';
   }
   function swap(j, iso) {

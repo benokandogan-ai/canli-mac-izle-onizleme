@@ -27,15 +27,14 @@ if ( $ps['fixed'] ) {
 	$p_id = ''; $p_kind = ''; $p_badge = ''; $p_title = ''; $p_sub = '';
 }
 $home  = home_url( '/' );
-$count = $d['n_match'] ? ssp_cmi_day_word( $d ) . ' ' . (int) $d['n_match'] . ' canlı maç' : 'TRT Spor, S Sport ve fazlası';
+$count = $d['n_match'] ? ssp_cmi_day_word( $d ) . ' ' . (int) $d['n_match'] . ' canlı maç' : 'canlı maçlar ve spor kanalları';
 ?>
 <!-- ================================================================ GİRİŞ -->
 <section class="hero" aria-labelledby="h1">
   <div class="wrap hero-grid">
     <div class="hero-main">
-      <nav class="crumbs" aria-label="Sayfa yolu"><ol><li><a href="<?php echo esc_url( $home ); ?>">Ana Sayfa</a></li><li aria-current="page">Canlı Maç İzle</li></ol></nav>
-      <h1 id="h1">Canlı Maç İzle <span class="row2" id="cmi-count-line"><?php echo esc_html( $count ); ?></span></h1>
-      <p class="lead">EuroLeague, LaLiga, Serie A, NBA ve UFC'nin yanında <strong>TRT Spor, TRT Spor Yıldız, S Sport, S Sport 2 ve Eurosport</strong> yayınları da tek üyelikte. Telefonda, bilgisayarda ve Smart TV'de.</p>
+      <h1 id="h1">Canlı Maç İzle <span class="row2"><span class="row2-pre">S&nbsp;Sport&nbsp;Plus'ta</span> <span id="cmi-count-line"><?php echo esc_html( $count ); ?></span></span></h1>
+      <p class="lead">EuroLeague, LaLiga, Serie A, NBA ve UFC'nin yanında <strong>TRT&nbsp;Spor, TRT&nbsp;Spor&nbsp;Yıldız, S&nbsp;Sport, S&nbsp;Sport&nbsp;2 ve Eurosport</strong> yayınları da tek üyelikte. Telefonda, bilgisayarda ve Smart TV'de.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="<?php echo esc_url( SSP_CMI_SIGNUP_URL ); ?>" id="hero-cta">Üye ol, hemen izle</a>
         <a class="textlink" href="#yayin-akisi">Hangi maç hangi kanalda?</a>

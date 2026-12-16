@@ -67,6 +67,11 @@
   border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow 140ms,background-color 140ms,color 140ms}
 .cmi .chip:hover{box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue)}
 .cmi .chip[aria-pressed="true"]{background:var(--blue);color:#fff;box-shadow:none}
+/* S Sport Plus filtresi her zaman lacivert; seçili filtre ayrıca halka ile belirtilir */
+.cmi .chip--ssp{background:var(--blue);color:#fff;font-weight:700;box-shadow:none}
+.cmi .chip--ssp:hover{background:var(--blue-hover);color:#fff;box-shadow:none}
+.cmi .filters .chip[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--blue)}
+.cmi .filters .chip--ssp[aria-pressed="true"]{background:var(--blue-hover)}
 
 /* canlı işareti: sayfadaki tek hareketli öğe, çünkü durum taşır */
 .cmi .onair{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font:700 var(--fs-cap)/1 var(--f-main);padding:5px 8px 4px;border-radius:2px}
@@ -85,6 +90,7 @@
 .cmi .crumbs a:hover{color:var(--blue);text-decoration:underline}
 .cmi .hero h1{font-size:var(--fs-h1);line-height:1.05;letter-spacing:-.025em;color:var(--blue)}
 .cmi .hero h1 .row2{display:block;font-size:.5em;font-weight:500;color:var(--red);letter-spacing:-.01em;margin-top:.35em}
+.cmi .hero h1 .row2-pre{color:var(--blue);font-weight:700}
 .cmi .hero .lead{margin-top:var(--s4);font-size:1.0625rem;line-height:1.5;color:var(--ink-2);max-width:46ch}
 .cmi .hero .lead strong{color:var(--ink);font-weight:500}
 .cmi .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s5)}
@@ -128,7 +134,7 @@
 .cmi .slot.is-past .slot-logo{filter:grayscale(1)}
 
 /* ---------- yayın akışı ---------- */
-.cmi .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--s3)}
+.cmi .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--s3)}
 .cmi .akis-tools{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;padding:4px 0;border-bottom:1px solid var(--line)}
 .cmi .toggle{display:inline-flex;align-items:center;gap:var(--s2);font-size:var(--fs-small);color:var(--ink-2);cursor:pointer;min-height:40px}
 .cmi .toggle input{width:18px;height:18px;accent-color:var(--blue);margin:0}
@@ -151,7 +157,7 @@
   .cmi .slot-logo{width:36px;height:36px}.cmi .slot-logo img{width:32px;height:32px}
   .cmi .slot-state{grid-column:3;justify-self:start}
   .cmi .slot-state:empty{display:none}
-  .cmi .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scrollbar-width:none}
+  .cmi .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter)*-1);padding:5px var(--gutter);scrollbar-width:none}
   .cmi .filters::-webkit-scrollbar{display:none}
   .cmi .chip{flex:none}
 }

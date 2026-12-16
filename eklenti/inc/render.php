@@ -41,7 +41,8 @@ function ssp_cmi_slot( array $i, array $d ) {
 			$plain[] = $n;
 		}
 	}
-	$ch = $plain ? '<span class="slot-ch">' . esc_html( implode( ' · ', $plain ) ) . '</span>' : '';
+	// Logo tek başına her zaman anlaşılmıyor: kanal adı da küçük harflerle yazılır.
+	$ch = '<span class="slot-ch">' . esc_html( implode( ' · ', $show ) ) . '</span>';
 	$sub = $ch . $cat;
 
 	return sprintf(
@@ -93,9 +94,15 @@ function ssp_cmi_render_filters( array $d ) {
 	}
 	$order = array_values( array_intersect( ssp_cmi_filter_order(), array_keys( $count ) ) );
 	$order = array_merge( $order, array_diff( array_keys( $count ), $order ) );
+	// S Sport Plus her zaman ilk sırada ve lacivert (panelde sırası ne olursa olsun).
+	$own = array_search( 'S Sport Plus', $order, true );
+	if ( false !== $own ) {
+		array_splice( $order, $own, 1 );
+		array_unshift( $order, 'S Sport Plus' );
+	}
 	$html  = '<button type="button" class="chip" aria-pressed="true" data-filter="all">Tüm kanallar</button>';
 	foreach ( $order as $c ) {
-		$html .= sprintf( '<button type="button" class="chip" aria-pressed="false" data-filter="%s">%s</button>', esc_attr( ssp_cmi_slug( $c ) ), esc_html( $c ) );
+		$html .= sprintf( '<button type="button" class="chip%s" aria-pressed="false" data-filter="%s">%s</button>', 'S Sport Plus' === $c ? ' chip--ssp' : '', esc_attr( ssp_cmi_slug( $c ) ), esc_html( $c ) );
 	}
 	return $html;
 }
