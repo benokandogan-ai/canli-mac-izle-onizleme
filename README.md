@@ -30,4 +30,4 @@ Sayfanın üstündeki mavi **Simülasyon** çubuğundan gün ve saat seçip **G�
 Önizlemede her gün için ayrı bir `gun-YYYYMMDD.json` dosyası üretilir. Gerçek sitede aynı iş `/wp-json/ssp-cmi/v1/bugun?gun=YYYYMMDD` adresiyle yapılır. Sitede çubuğu yalnızca editörler görür.
 
 ## Ara alan
-Kesikli çerçeveli **ARA ALAN** kutusu, eski fiyat bölümünün yeridir. Sitede buraya sizin içeriğiniz gelir. Nasıl ekleneceği `eklenti/BENIOKU.md` dosyasında anlatılıyor.
+Ligler ile rehber arasındaki mavi örnek kutu, eski fiyat bölümünün yeridir. Sitede buraya WordPress’te "Sayfayı düzenle" ile eklediğiniz bloklar gelir. Nasıl ekleneceği `eklenti/BENIOKU.md` dosyasında anlatılıyor.

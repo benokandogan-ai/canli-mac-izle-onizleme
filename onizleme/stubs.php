@@ -58,8 +58,15 @@ function get_footer(){
   .'<script src="eklenti/assets/cmi.js"></script></body></html>';
 }
 
-/* Önizlemede ara alanın yerini göster (sitede burada sizin bölümünüz olur). */
-add_action('ssp_cmi_ara_alan', function(){
-  echo '<div style="max-width:1200px;margin:32px auto;padding:0 clamp(16px,3.5vw,32px)"><div style="border:2px dashed #a3a8ac;border-radius:4px;padding:28px 24px;text-align:center;color:#5c6268;font:500 14px/1.5 system-ui,sans-serif;background:#fff">'
-  .'<b style="color:#0033a0">ARA ALAN</b> · Eski fiyat bölümünün yeri. Sitede buraya sizin içeriğiniz gelir<br>(Desenler › “canli-mac-izle-ara-alan” ya da <code>ssp_cmi_ara_alan</code> kancası).</div></div>';
-});
+/* Önizleme: sayfa blok düzenleyiciyle düzenlenmiş gibi davran (ara alanda örnek içerik). */
+class WP_Post { public $post_content=''; public $post_modified_gmt=''; public $post_name='canli-mac-izle'; }
+function add_option($k,$v){ if(!isset($GLOBALS['__o'][$k])) $GLOBALS['__o'][$k]=$v; }
+$GLOBALS['__o']['ssp_cmi_activated'] = time() - 3600;
+function get_queried_object(){
+  $p = new WP_Post; $p->post_modified_gmt = gmdate('Y-m-d H:i:s');
+  $p->post_content = '<div style="background:#eef2fa;border-left:4px solid #0033a0;border-radius:4px;padding:20px 24px;font-family:\'Cera Pro\',system-ui,sans-serif">'
+    .'<p style="margin:0 0 4px;font:700 18px/1.3 \'Cera Pro\',system-ui,sans-serif;color:#0033a0">Örnek: blok düzenleyiciden eklenen içerik</p>'
+    .'<p style="margin:0;color:#3f4449;font-size:15px;line-height:1.55">Sitede bu alana, WordPress’te <b>Sayfayı düzenle</b> ile eklediğiniz bloklar gelir (başlık, metin, görsel, düğme, kampanya kutusu…). '
+    .'Hiç blok eklemezseniz alan sayfada hiç görünmez.</p></div>';
+  return $p;
+}

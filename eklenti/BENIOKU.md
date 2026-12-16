@@ -32,16 +32,22 @@ Eklentiyi devre dışı bıraktığınızda sayfa eski hâline döner. Sayfa iç
 - Fiyat bölümü ve "Canlı TV" kanal listesi kaldırıldı.
 
 ## Ara alan: kendi bölümünüzü eklemek
-Sayfa iki dosyaya bölündü: `templates/parca-ust.php` (giriş, akış, kanallar, özetler, ligler) ve `templates/parca-alt.php` (rehber, SSS). Eski fiyat bölümünün yerinde, bu ikisinin arasında, `<div class="cmi-ara-alan" id="ara-alan">` alanı bulunur. Buraya içerik koymanın iki yolu var:
+Sayfa iki dosyaya bölündü: `templates/parca-ust.php` (giriş, akış, kanallar, özetler, ligler) ve `templates/parca-alt.php` (rehber, SSS). Eski fiyat bölümünün yerinde, bu ikisinin arasında **ara alan** bulunur.
 
-1. **Kod bilmeden (önerilen):** **Görünüm → Editör → Desenler** (ya da **Desenler**) bölümünde yeni bir **senkronize desen** oluşturun ve adını tam olarak `canli-mac-izle-ara-alan` yapın. Yayımladığınız anda içeriği sayfada görünür. Sonradan aynı desen düzenlenerek değiştirilebilir.
+**En kolay yol: blok düzenleyici.** WordPress'te Canlı Maç İzle sayfasını açın ve **Sayfayı düzenle**'ye basın. Eklediğiniz bloklar (başlık, metin, görsel, düğme, kampanya kutusu…) kaydettiğiniz anda ara alanda görünür. Sayfanın geri kalanı otomatik olarak üretilir; editörde görünmez.
+- **İlk kurulumda:** sayfadaki eski içerik (eski SSS, eski metinler) **gösterilmez**, böylece sayfada kopya içerik oluşmaz. Editörde eski metni silip kendi bloklarınızı ekleyin. Eski hâli **Revizyonlar**'da durur.
+- **Kural:** sayfa içeriği yalnızca eklenti kurulduktan **sonra** kaydedilmişse gösterilir. Editörün üstünde bu durumu anlatan bir bilgi kutusu da çıkar.
+- **SSS eklemeyin:** buraya sık sorulan sorular bloğu eklemeyin. Sayfanın SSS'si zaten var, şeması da ondan üretilir.
+
+**Diğer yollar** (istenirse aynı anda da kullanılabilir):
+1. **Senkronize desen:** **Desenler** bölümünde adı tam olarak `canli-mac-izle-ara-alan` olan bir senkronize desen oluşturursanız içeriği de bu alanda görünür.
 2. **Kodla:** temanın `functions.php` dosyasına ekleyin:
    ```php
    add_action( 'ssp_cmi_ara_alan', function () {
        echo do_shortcode( '[benim_alanim]' ); // ya da kendi HTML'iniz
    } );
    ```
-Ara alan `.cmi` sınıfının dışındadır; içine koyduğunuz içerik sitenin kendi tema stilleriyle görünür. Alan boşsa sayfada hiç yer kaplamaz.
+Ara alan `.cmi` sınıfının dışındadır; içerik sitenin kendi tema ve blok stilleriyle görünür. Hiç içerik yoksa alan sayfaya hiç basılmaz.
 
 ## Simülasyon: "yarın sayfa nasıl görünecek?"
 Sayfa adresine `?simule=` ekleyin. Sayfa o tarih ve saat gelmiş gibi gösterilir:

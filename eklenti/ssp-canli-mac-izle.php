@@ -2,14 +2,14 @@
 /**
  * Plugin Name: S Sport Plus – Canlı Maç İzle sayfası
  * Description: /canli-mac-izle/ sayfasını yeni tasarımla gösterir. Yayın akışını /yayin-akisi/ sayfasından, maç özetlerini YouTube kanalından otomatik çeker; elle güncelleme gerekmez.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires PHP: 7.4
  * Text Domain: ssp-cmi
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SSP_CMI_VERSION', '1.1.0' );
+define( 'SSP_CMI_VERSION', '1.2.0' );
 define( 'SSP_CMI_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SSP_CMI_URL', plugin_dir_url( __FILE__ ) );
 
@@ -100,19 +100,58 @@ add_action( 'template_redirect', function () {
 
 /*
  * Ara alan: eski "Paketler" bölümünün yeri. Sayfa burada ikiye bölünür
- * (templates/parca-ust.php + templates/parca-alt.php) ve araya şu basılır:
- *  1) "canli-mac-izle-ara-alan" adlı senkronize desen (Görünüm › Desenler) varsa onun içeriği,
- *  2) ssp_cmi_ara_alan kancasına eklenen her şey.
+ * (templates/parca-ust.php + templates/parca-alt.php) ve araya sırayla şunlar basılır:
+ *  1) Sayfanın kendi içeriği (WordPress'te "Sayfayı düzenle" → blok düzenleyici).
+ *     Yalnızca eklenti kurulduktan SONRA düzenlenmişse gösterilir; böylece sayfadaki
+ *     eski içerik (eski SSS vb.) kurulumda kendiliğinden ortaya çıkıp kopya oluşturmaz.
+ *  2) "canli-mac-izle-ara-alan" adlı senkronize desen varsa onun içeriği,
+ *  3) ssp_cmi_ara_alan kancasına eklenen her şey.
+ * Hiçbiri yoksa alan hiç basılmaz.
  */
+function ssp_cmi_since() {
+	$t = (int) get_option( 'ssp_cmi_activated' );
+	if ( ! $t ) { // zip ile güncellemede etkinleştirme kancası çalışmayabilir
+		$t = time();
+		add_option( 'ssp_cmi_activated', $t, '', false );
+	}
+	return $t;
+}
+
+/** Sayfa içeriği eklenti kurulduktan sonra düzenlendi mi? */
+function ssp_cmi_page_content_is_new( $post ) {
+	return $post && '' !== trim( $post->post_content )
+		&& strtotime( $post->post_modified_gmt . ' UTC' ) > ssp_cmi_since();
+}
+
 function ssp_cmi_ara_alan() {
-	echo '<div class="cmi-ara-alan" id="ara-alan">';
+	ob_start();
+	$post = get_queried_object();
+	if ( $post instanceof WP_Post && ssp_cmi_page_content_is_new( $post ) ) {
+		echo apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.Security.EscapeOutput -- editör içeriği
+	}
 	$block = get_page_by_path( SSP_CMI_ARA_ALAN_SLUG, OBJECT, 'wp_block' );
 	if ( $block && 'publish' === $block->post_status ) {
 		echo do_blocks( $block->post_content ); // phpcs:ignore WordPress.Security.EscapeOutput -- editör içeriği
 	}
 	do_action( 'ssp_cmi_ara_alan' );
-	echo '</div>';
+	$html = trim( ob_get_clean() );
+	if ( '' !== $html ) {
+		echo '<div class="cmi-ara-alan" id="ara-alan"><div class="cmi-ara-ic">' . $html . '</div></div>'; // phpcs:ignore
+	}
 }
+
+/* Blok düzenleyicide bu sayfayı açan editöre ne olacağını söyle. */
+add_action( 'admin_notices', function () {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	$post   = get_post();
+	if ( ! $screen || 'page' !== $screen->id || ! $post || SSP_CMI_PAGE_SLUG !== $post->post_name ) {
+		return;
+	}
+	$msg = ssp_cmi_page_content_is_new( $post )
+		? 'Canlı Maç İzle eklentisi etkin: buraya eklediğiniz bloklar sayfada yalnızca <b>ara alanda</b> (ligler ile izleme rehberi arasında, eski fiyat bölümünün yerinde) görünür. Sayfanın geri kalanı otomatik.'
+		: 'Canlı Maç İzle eklentisi etkin: sayfadaki <b>eski içerik şu an gösterilmiyor</b>. Buraya eklediğiniz bloklar, siz kaydettikten sonra <b>ara alanda</b> (ligler ile izleme rehberi arasında) görünür. Eski metni silip kendi bloklarınızı ekleyin; eski hâli Revizyonlar\'da durur.';
+	echo '<div class="notice notice-info"><p>' . wp_kses_post( $msg ) . '</p></div>';
+} );
 
 /* Arka plan yenilemesi (ssp_cmi_cached tetikler). */
 add_action( 'ssp_cmi_refresh_one', function ( $key ) {
@@ -129,6 +168,7 @@ add_action( 'ssp_cmi_warm', function () {
 	ssp_cmi_get_videos( true );
 } );
 register_activation_hook( __FILE__, function () {
+	add_option( 'ssp_cmi_activated', time(), '', false );
 	if ( ! wp_next_scheduled( 'ssp_cmi_warm' ) ) {
 		wp_schedule_event( time() + 60, 'hourly', 'ssp_cmi_warm' );
 	}

@@ -246,7 +246,9 @@
 @media (max-width:860px){.cmi .faq{grid-template-columns:1fr}}
 
 /* ---------- ara alan (sizin bölümünüz; temanın stilleri geçerli) ---------- */
-.cmi-ara-alan:empty{display:none}
+.cmi-ara-alan{background:#fff;border-top:1px solid #DADDDF;padding:40px 0}
+.cmi-ara-ic{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,3.5vw,32px)}
+.cmi-ara-ic>*:first-child{margin-top:0}.cmi-ara-ic>*:last-child{margin-bottom:0}
 
 /* ---------- simülasyon çubuğu (yalnızca editör / ?simule=) ---------- */
 .cmi .sim{background:var(--blue-50);border-bottom:1px solid var(--blue-100);font-size:var(--fs-small);color:var(--ink)}
