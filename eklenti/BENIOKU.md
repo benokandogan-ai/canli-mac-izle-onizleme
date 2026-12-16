@@ -71,4 +71,6 @@ Tüm bu değişiklikler `inc/config.php` dosyasında yapılır:
 - Gerekirse şu sabitler `wp-config.php` içinde değiştirilebilir: `SSP_CMI_PAGE_SLUG`, `SSP_CMI_SCHEDULE_URL`, `SSP_CMI_SCHEDULE_TTL`, `SSP_CMI_VIDEOS_TTL`, `SSP_CMI_SIMULATION`, `SSP_CMI_ARA_ALAN_SLUG`.
 - REST: `/wp-json/ssp-cmi/v1/bugun?gun=YYYYMMDD` istenen günün bölümlerini döndürür (simülasyon ve önbellek tazeleme bunu kullanır).
 - Yoast varsa şema onun grafiğine eklenir; sayfa içeriğindeki eski FAQ bloğundan gelen soru şeması kaldırılır, böylece şema çift oluşmaz. Yoast yoksa eklenti kendi JSON-LD'sini basar.
-- Gereken sürümler: PHP 7.4+ ve `dom` + `simplexml` uzantıları (standart WordPress sunucularında yüklü gelir).
+- Gereken sürümler: **WordPress 5.7+**, **PHP 7.4+**, `dom` + `simplexml` uzantıları (standart WordPress sunucularında yüklü gelir). Bu uzantılar yoksa sayfa çökmez; yalnızca yayın akışı boş görünür.
+- Test edilenler: WordPress **6.7** ve **7.2** (PHP 8.3), etkinleştirme, devre dışı bırakma, REST, simülasyon ve ara alan senaryoları. PHP 7.2–8.x için statik uyumluluk taraması (PHPCompatibility) temiz.
+- Klasik (PHP şablonlu) temalar içindir. Tam site düzenleme kullanan blok temalarda temanın header ve footer'ı bu sayfada görünmez.
