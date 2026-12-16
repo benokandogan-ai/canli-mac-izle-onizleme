@@ -3,7 +3,7 @@
  * Önizleme ortamı: WordPress'in eklentinin kullandığı fonksiyonlarını taklit eder.
  * Eklentinin kodu (../eklenti) hiç değiştirilmeden çalıştırılır; veri canlı kaynaklardan çekilir.
  */
-define('ABSPATH', __DIR__.'/'); define('MINUTE_IN_SECONDS', 60);
+define('ABSPATH', __DIR__.'/'); define('MINUTE_IN_SECONDS', 60); define('OBJECT','OBJECT');
 $GLOBALS['__t'] = []; $GLOBALS['__o'] = []; $GLOBALS['__f'] = [];
 function plugin_dir_path($f){ return dirname($f).'/'; }
 function plugin_dir_url($f){ return 'eklenti/'; }
@@ -21,6 +21,11 @@ function esc_url($s){ return esc_html($s); } function esc_url_raw($s){ return $s
 function wp_strip_all_tags($s){ return trim(strip_tags($s)); } function wp_json_encode($v,$f=0){ return json_encode($v,$f); }
 function sanitize_title($s){ $s=mb_strtolower($s); $s=strtr($s,['ı'=>'i','ğ'=>'g','ü'=>'u','ş'=>'s','ö'=>'o','ç'=>'c','i̇'=>'i']); return trim(preg_replace('/[^a-z0-9]+/','-',$s),'-'); }
 function is_wp_error($r){ return $r===null; }
+function sanitize_text_field($s){ return trim(strip_tags((string)$s)); } function wp_unslash($s){ return $s; }
+function current_user_can($c){ return false; } function get_page_by_path($p,$o=null,$t=null){ return null; }
+function do_blocks($c){ return $c; } function wp_kses_post($s){ return $s; } function nocache_headers(){}
+function add_query_arg($k,$v,$u){ return $u.(strpos($u,'?')===false?'?':'&').$k.'='.$v; }
+function do_action($h){ foreach($GLOBALS['__f'][$h]??[] as $cb){ $cb(); } }
 function wp_remote_get($url,$args=[]){
   $ch=curl_init($url);
   curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>1,CURLOPT_FOLLOWLOCATION=>1,CURLOPT_TIMEOUT=>25,CURLOPT_USERAGENT=>'Mozilla/5.0 (SSP-CanliMacIzle onizleme)']);
@@ -37,15 +42,21 @@ function get_header(){
   .'<meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://www.ssportplus.com/canli-mac-izle/">'
   .'<title>Önizleme – Canlı Maç İzle</title>'
   .'<link rel="stylesheet" href="https://www.ssportplus.com/wp-content/themes/ssportplus/assets/css/app.css">'
-  .'<link rel="stylesheet" href="https://use.typekit.net/vzq1kds.css"><link rel="stylesheet" href="eklenti/assets/cmi.css">';
+  .'<link rel="preload" href="eklenti/assets/fonts/cera-500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="eklenti/assets/cmi.css">';
   foreach($GLOBALS['__f']['wp_head']??[] as $cb){ $cb(); }
   echo '</head><body style="margin:0">'
-  .'<div style="background:#ffd34d;color:#11143a;font:600 14px/1.4 system-ui,sans-serif;padding:10px 20px;text-align:center">'
+  .'<div style="background:#ffd34d;color:#16181b;font:600 13px/1.4 system-ui,sans-serif;padding:8px 20px;text-align:center">'
   .'ÖNİZLEME (ssportplus.com değildir) · Veri en son <b>'.$now.' TSİ</b> tarihinde sitenin yayın akışından ve YouTube\'dan otomatik çekildi · 30 dakikada bir yenilenir</div>'
-  .'<header style="height:80px;background:#181c43;color:#8a8fb5;display:flex;align-items:center;padding:0 40px;font:600 13px system-ui,sans-serif">Burada sitenin kendi header\'ı (menü, üye girişi) görünür</header>';
+  .'<header style="height:72px;background:#fff;border-bottom:1px solid #dadddf;color:#5c6268;display:flex;align-items:center;padding:0 32px;font:500 13px system-ui,sans-serif">Burada sitenin kendi header\'ı (menü, üye girişi) görünür</header>';
 }
 function get_footer(){
-  echo '<footer style="background:#181c43;color:#8a8fb5;padding:48px 40px;font:600 13px system-ui,sans-serif">Burada sitenin kendi footer\'ı görünür</footer>'
-  .'<script>window.SSP_CMI='.json_encode(['rest'=>'bugun.json','channel'=>SSP_CMI_YT_CHANNEL]).'</script>'
+  echo '<footer style="background:#f5f6f7;border-top:1px solid #dadddf;color:#5c6268;padding:40px 32px;font:500 13px system-ui,sans-serif">Burada sitenin kendi footer\'ı görünür</footer>'
+  .'<script>window.SSP_CMI='.json_encode(['rest'=>'bugun.json','dayUrl'=>'gun-{gun}.json','channel'=>SSP_CMI_YT_CHANNEL,'days'=>ssp_cmi_available_days(),'simUI'=>true]).'</script>'
   .'<script src="eklenti/assets/cmi.js"></script></body></html>';
 }
+
+/* Önizlemede ara alanın yerini göster (sitede burada sizin bölümünüz olur). */
+add_action('ssp_cmi_ara_alan', function(){
+  echo '<div style="max-width:1200px;margin:32px auto;padding:0 clamp(16px,3.5vw,32px)"><div style="border:2px dashed #a3a8ac;border-radius:4px;padding:28px 24px;text-align:center;color:#5c6268;font:500 14px/1.5 system-ui,sans-serif;background:#fff">'
+  .'<b style="color:#0033a0">ARA ALAN</b> · Eski fiyat bölümünün yeri. Sitede buraya sizin içeriğiniz gelir<br>(Desenler › “canli-mac-izle-ara-alan” ya da <code>ssp_cmi_ara_alan</code> kancası).</div></div>';
+});

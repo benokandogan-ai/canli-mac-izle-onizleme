@@ -2,14 +2,14 @@
 /**
  * Plugin Name: S Sport Plus – Canlı Maç İzle sayfası
  * Description: /canli-mac-izle/ sayfasını yeni tasarımla gösterir. Yayın akışını /yayin-akisi/ sayfasından, maç özetlerini YouTube kanalından otomatik çeker; elle güncelleme gerekmez.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires PHP: 7.4
  * Text Domain: ssp-cmi
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SSP_CMI_VERSION', '1.0.0' );
+define( 'SSP_CMI_VERSION', '1.1.0' );
 define( 'SSP_CMI_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SSP_CMI_URL', plugin_dir_url( __FILE__ ) );
 
@@ -20,6 +20,8 @@ defined( 'SSP_CMI_YT_CHANNEL' )     || define( 'SSP_CMI_YT_CHANNEL', 'UCCUP-lWgg
 defined( 'SSP_CMI_SCHEDULE_TTL' )   || define( 'SSP_CMI_SCHEDULE_TTL', 15 * MINUTE_IN_SECONDS );
 defined( 'SSP_CMI_VIDEOS_TTL' )     || define( 'SSP_CMI_VIDEOS_TTL', 30 * MINUTE_IN_SECONDS );
 defined( 'SSP_CMI_SIGNUP_URL' )     || define( 'SSP_CMI_SIGNUP_URL', 'https://app.ssportplus.com/account/signup' );
+defined( 'SSP_CMI_SIMULATION' )     || define( 'SSP_CMI_SIMULATION', true );   // ?simule=2026-12-17T20:00
+defined( 'SSP_CMI_ARA_ALAN_SLUG' )  || define( 'SSP_CMI_ARA_ALAN_SLUG', 'canli-mac-izle-ara-alan' );
 
 require_once SSP_CMI_DIR . 'inc/config.php';
 require_once SSP_CMI_DIR . 'inc/data.php';
@@ -45,9 +47,14 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	wp_enqueue_style( 'ssp-cmi', SSP_CMI_URL . 'assets/cmi.css', array(), SSP_CMI_VERSION );
 	wp_enqueue_script( 'ssp-cmi', SSP_CMI_URL . 'assets/cmi.js', array(), SSP_CMI_VERSION, true );
+	$rest = esc_url_raw( rest_url( 'ssp-cmi/v1/bugun' ) );
 	wp_localize_script( 'ssp-cmi', 'SSP_CMI', array(
-		'rest'    => esc_url_raw( rest_url( 'ssp-cmi/v1/bugun' ) ),
+		'rest'    => $rest,
+		'dayUrl'  => add_query_arg( 'gun', '{gun}', $rest ),
 		'channel' => SSP_CMI_YT_CHANNEL,
+		'days'    => ssp_cmi_available_days(),
+		// Simülasyon çubuğu: editörler her zaman görür; diğerleri yalnızca ?simule= ile gelirse.
+		'simUI'   => SSP_CMI_SIMULATION && current_user_can( 'edit_pages' ),
 	) );
 }, 20 );
 
@@ -59,10 +66,17 @@ add_action( 'rest_api_init', function () {
 	register_rest_route( 'ssp-cmi/v1', '/bugun', array(
 		'methods'             => 'GET',
 		'permission_callback' => '__return_true',
-		'callback'            => function () {
-			$d        = ssp_cmi_view_data();
+		'args'                => array(
+			'gun' => array( 'validate_callback' => function ( $v ) {
+				return '' === $v || preg_match( '/^\d{8}$/', $v );
+			} ),
+		),
+		'callback'            => function ( $req ) {
+			$d        = ssp_cmi_view_data( $req->get_param( 'gun' ) );
 			$response = new WP_REST_Response( array(
 				'day'      => $d['day'],
+				'day_label'=> $d['day_label'],
+				'days'     => ssp_cmi_available_days(),
 				'n_match'  => $d['n_match'],
 				'next'     => ssp_cmi_render_next( $d ),
 				'filters'  => ssp_cmi_render_filters( $d ),
@@ -75,6 +89,30 @@ add_action( 'rest_api_init', function () {
 		},
 	) );
 } );
+
+/* Simülasyonlu görünüm arama motorlarına kapalı, önbelleğe alınmaz. */
+add_action( 'template_redirect', function () {
+	if ( ssp_cmi_is_page() && ssp_cmi_sim() ) {
+		nocache_headers();
+		add_filter( 'wp_robots', 'wp_robots_no_robots' );
+	}
+}, 1 );
+
+/*
+ * Ara alan: eski "Paketler" bölümünün yeri. Sayfa burada ikiye bölünür
+ * (templates/parca-ust.php + templates/parca-alt.php) ve araya şu basılır:
+ *  1) "canli-mac-izle-ara-alan" adlı senkronize desen (Görünüm › Desenler) varsa onun içeriği,
+ *  2) ssp_cmi_ara_alan kancasına eklenen her şey.
+ */
+function ssp_cmi_ara_alan() {
+	echo '<div class="cmi-ara-alan" id="ara-alan">';
+	$block = get_page_by_path( SSP_CMI_ARA_ALAN_SLUG, OBJECT, 'wp_block' );
+	if ( $block && 'publish' === $block->post_status ) {
+		echo do_blocks( $block->post_content ); // phpcs:ignore WordPress.Security.EscapeOutput -- editör içeriği
+	}
+	do_action( 'ssp_cmi_ara_alan' );
+	echo '</div>';
+}
 
 /* Önbelleği saat başı arka planda tazele; ziyaretçi hiçbir zaman soğuk istek beklemez. */
 add_action( 'ssp_cmi_warm', function () {

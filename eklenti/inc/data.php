@@ -13,8 +13,51 @@ function ssp_cmi_tz() {
 	return new DateTimeZone( 'Europe/Istanbul' );
 }
 
+/**
+ * Simülasyon: ?simule=2026-12-17T20:00 ile sayfa o an gelmiş gibi gösterilir
+ * (yalnızca görünüm; önbellek ve veri değişmez). Geçersiz değer yok sayılır.
+ * Kapatmak için wp-config.php: define( 'SSP_CMI_SIMULATION', false );
+ */
+function ssp_cmi_sim() {
+	static $sim = false;
+	if ( false !== $sim ) {
+		return $sim;
+	}
+	$sim = null;
+	if ( ! SSP_CMI_SIMULATION || empty( $_GET['simule'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return $sim;
+	}
+	$raw = sanitize_text_field( wp_unslash( $_GET['simule'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+	if ( preg_match( '/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/', $raw, $m ) && checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ) {
+		$h   = isset( $m[4] ) ? min( 23, (int) $m[4] ) : 12;
+		$mi  = isset( $m[5] ) ? min( 59, (int) $m[5] ) : 0;
+		$sim = new DateTimeImmutable( sprintf( '%s-%s-%s %02d:%02d:00', $m[1], $m[2], $m[3], $h, $mi ), ssp_cmi_tz() );
+	}
+	return $sim;
+}
+
+/** Şu an (simülasyon varsa simüle edilen an), Türkiye saatiyle. */
+function ssp_cmi_now() {
+	$sim = ssp_cmi_sim();
+	return $sim ? $sim : new DateTimeImmutable( 'now', ssp_cmi_tz() );
+}
+
 function ssp_cmi_today() {
-	return ( new DateTimeImmutable( 'now', ssp_cmi_tz() ) )->format( 'Ymd' );
+	return ssp_cmi_now()->format( 'Ymd' );
+}
+
+/** Akışta verisi bulunan, bugünden sonraki günler (simülasyon seçicisi için). */
+function ssp_cmi_available_days() {
+	$real = ( new DateTimeImmutable( 'now', ssp_cmi_tz() ) )->format( 'Ymd' );
+	$days = array();
+	foreach ( ssp_cmi_get_schedule() as $i ) {
+		if ( $i['date'] >= $real ) {
+			$days[ $i['date'] ] = true;
+		}
+	}
+	$days = array_map( 'strval', array_keys( $days ) ); // PHP sayısal anahtarları int'e çevirir
+	sort( $days );
+	return $days;
 }
 
 /* ------------------------------------------------------------------ */
@@ -205,13 +248,16 @@ function ssp_cmi_is_live_show( $v ) {
 /* Görünüm verisi                                                      */
 /* ------------------------------------------------------------------ */
 
-/** Şablonun ve REST yanıtının ortak kullandığı, bugüne süzülmüş veri. */
-function ssp_cmi_view_data() {
-	static $cache = null;
-	if ( null !== $cache ) {
-		return $cache;
+/**
+ * Şablonun ve REST yanıtının ortak kullandığı, tek güne süzülmüş veri.
+ * $day verilmezse bugün (ya da simüle edilen gün).
+ */
+function ssp_cmi_view_data( $day = null ) {
+	static $cache = array();
+	$day = ( $day && preg_match( '/^\d{8}$/', (string) $day ) ) ? (string) $day : ssp_cmi_today();
+	if ( isset( $cache[ $day ] ) ) {
+		return $cache[ $day ];
 	}
-	$day   = ssp_cmi_today();
 	$all   = ssp_cmi_get_schedule();
 	$today = array_values( array_filter( $all, function ( $i ) use ( $day ) {
 		return $i['date'] === $day;
@@ -233,8 +279,12 @@ function ssp_cmi_view_data() {
 		$live_last = $videos[0];
 	}
 
-	$dt = DateTimeImmutable::createFromFormat( 'Ymd', $day, ssp_cmi_tz() );
-	$cache = array(
+	$dt  = DateTimeImmutable::createFromFormat( 'Ymd', $day, ssp_cmi_tz() );
+	$now = ssp_cmi_now();
+	$cmp = strcmp( $day, $now->format( 'Ymd' ) );
+	// Günün kaçıncı dakikasındayız: gelecek gün -1 (hiçbiri başlamadı), geçmiş gün 1440 (hepsi bitti).
+	$now_min = 0 === $cmp ? (int) $now->format( 'G' ) * 60 + (int) $now->format( 'i' ) : ( $cmp > 0 ? -1 : 1440 );
+	$cache[ $day ] = array(
 		'day'        => $day,
 		'day_iso'    => $dt->format( 'Y-m-d' ),
 		'day_label'  => ssp_cmi_day_label( $dt ),
@@ -243,8 +293,10 @@ function ssp_cmi_view_data() {
 		'n_match'    => count( $matches ),
 		'highlights' => $highlights,
 		'live_last'  => $live_last,
+		'now_min'    => $now_min,
+		'is_today'   => 0 === $cmp,
 	);
-	return $cache;
+	return $cache[ $day ];
 }
 
 function ssp_cmi_day_label( DateTimeImmutable $d ) {

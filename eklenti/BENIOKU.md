@@ -14,26 +14,55 @@ Eklentiyi devre dışı bıraktığınızda sayfa eski hâline döner. Sayfa iç
 ## Neler otomatik güncellenir?
 | Bölüm | Kaynak | Yenilenme |
 |---|---|---|
-| Bugünün maçları, kanal filtresi, "Sıradaki maçlar", kanal rehberi, "bugün N canlı maç" | Sitenin kendi `/yayin-akisi/` sayfası | 15 dakikada bir |
+| Bugünün maçları, kanal filtresi, "Sıradaki maçlar", kanal rehberindeki her kanalın o günkü maçları, "bugün N canlı maç" | Sitenin kendi `/yayin-akisi/` sayfası | 15 dakikada bir |
 | Maç özetleri ve son canlı yayın | S Sport Plus YouTube kanalı (RSS) | 30 dakikada bir |
 | "Yayında" ve "Bitti" etiketleri | Ziyaretçinin tarayıcısı, Türkiye saatine göre | Her dakika |
 
 - Yayın akışı sayfası güncellendiğinde bu sayfa da kendiliğinden güncellenir.
 - Gün değiştiğinde yeni günün maçları kendiliğinden görünür.
 - **Önbellek eklentisi veya Cloudflare** sayfayı günlerce saklasa bile sorun olmaz. Ziyaretçinin tarayıcısı sayfanın eski güne ait olduğunu fark eder ve güncel listeyi `/wp-json/ssp-cmi/v1/bugun` adresinden çeker.
-- **Kaynak geçici olarak çökerse** sayfa boş kalmaz, son başarılı veri gösterilir. Hiç veri yoksa "Yayın akışı şu an yüklenemedi" mesajıyla yayın akışı sayfasına link verilir.
+- **Kaynak geçici olarak çökerse** sayfa boş kalmaz, son başarılı veri gösterilir. Hiç veri yoksa "Bu gün için yayın akışı henüz yok" mesajıyla yayın akışı sayfasına link verilir.
 - **Hemen yenilemek isterseniz:** Yönetici olarak sayfayı açın ve üst çubuktaki **"Akışı ve özetleri yenile"** butonuna basın.
+
+## Tasarım (v1.1)
+- Açık tema; renkler yalnızca kurumsal kimlik dokümanındaki üç renk: kırmızı `#CF0A2C`, mavi `#0033A0`, gri `#A3A8AC`.
+- Yazı tipleri: **Cera Pro** (ana) ve **DIN Pro** (saatler). Dosyalar `assets/fonts/` içinde, yalnızca Türkçe/Latin karakterleri içeren WOFF2 olarak.
+  **Lisans:** Dosyalar şirketin MyFonts siparişinden (M8527432) üretildi. Masaüstü lisansı web'de kullanımı her zaman kapsamaz; yayına almadan önce web font lisansınızı kontrol edin. Lisans yoksa `assets/fonts/` klasörünü silmeniz yeterli, sayfa sistem yazı tipine geçer.
+- Kurumsal desen (45° S ikonu, çok düşük opaklık) ve sol kenardaki kırmızı-mavi çubuk yalnızca giriş bölümünde kullanılır.
+- Fiyat bölümü ve "Canlı TV" kanal listesi kaldırıldı.
+
+## Ara alan: kendi bölümünüzü eklemek
+Sayfa iki dosyaya bölündü: `templates/parca-ust.php` (giriş, akış, kanallar, özetler, ligler) ve `templates/parca-alt.php` (rehber, SSS). Eski fiyat bölümünün yerinde, bu ikisinin arasında, `<div class="cmi-ara-alan" id="ara-alan">` alanı bulunur. Buraya içerik koymanın iki yolu var:
+
+1. **Kod bilmeden (önerilen):** **Görünüm → Editör → Desenler** (ya da **Desenler**) bölümünde yeni bir **senkronize desen** oluşturun ve adını tam olarak `canli-mac-izle-ara-alan` yapın. Yayımladığınız anda içeriği sayfada görünür. Sonradan aynı desen düzenlenerek değiştirilebilir.
+2. **Kodla:** temanın `functions.php` dosyasına ekleyin:
+   ```php
+   add_action( 'ssp_cmi_ara_alan', function () {
+       echo do_shortcode( '[benim_alanim]' ); // ya da kendi HTML'iniz
+   } );
+   ```
+Ara alan `.cmi` sınıfının dışındadır; içine koyduğunuz içerik sitenin kendi tema stilleriyle görünür. Alan boşsa sayfada hiç yer kaplamaz.
+
+## Simülasyon: "yarın sayfa nasıl görünecek?"
+Sayfa adresine `?simule=` ekleyin. Sayfa o tarih ve saat gelmiş gibi gösterilir:
+- `https://www.ssportplus.com/canli-mac-izle/?simule=2026-12-17T20:00` (yarın 20:00)
+- `?simule=2026-12-19` (saat verilmezse 12:00)
+
+Editör olarak giriş yaptığınızda sayfanın üstünde bir **Simülasyon çubuğu** görünür. Gün ve saati seçip **Göster**'e basmanız yeterli. **Yarın 20:00** kısayolu ve **Gerçek zamana dön** bağlantısı da bu çubuktadır. Ziyaretçiler bu çubuğu görmez.
+- Yalnızca görünüm değişir; veri ve önbellek etkilenmez. Simülasyonlu adres `noindex` döner ve önbelleğe alınmaz.
+- Seçilebilecek günler, yayın akışında verisi olan günlerdir (genelde bugün ve sonraki 6 gün). Geçmiş günlerin verisi kaynakta olmadığı için gösterilemez.
+- Kapatmak için `wp-config.php`: `define( 'SSP_CMI_SIMULATION', false );`
 
 ## Elle değiştirmek isterseniz (nadiren gerekir)
 Tüm bu değişiklikler `inc/config.php` dosyasında yapılır:
 - **SSS soruları:** `ssp_cmi_faq()`. Burada yapılan değişiklik sayfadaki SSS'ye ve Google'daki FAQ şemasına aynı anda yansır.
 - **Kanal rehberindeki spor kanalları:** `ssp_cmi_sport_channels()`. TRT Spor Yıldız için ayrı bir canlı izle sayfası açılırsa, buradaki `/canli-tv/` linkini o sayfanın adresiyle değiştirin.
-- **"Canlı TV" bölümündeki kanal listesi:** `ssp_cmi_tv_groups()`
 
 ## Geliştirici notları
 - Eklenti, yayın akışını `/yayin-akisi/` HTML'inden okur. Temanın bu veriyi doğrudan veren bir fonksiyonu varsa, `ssp_cmi_schedule_items` filtresiyle o fonksiyona bağlanabilir. Bu daha hızlı ve sağlamdır. Dönmesi gereken biçim:
   `[['date'=>'20261216','start'=>'20:00','name'=>'Beşiktaş Fuzul – Olimpia Milano','cat'=>'EuroLeague','ch'=>['S Sport']], ...]`
 - WAF veya Cloudflare, sunucunun kendi sitesine yaptığı istekleri engellerse aynı filtre kullanılabilir.
-- Gerekirse şu sabitler `wp-config.php` içinde değiştirilebilir: `SSP_CMI_PAGE_SLUG`, `SSP_CMI_SCHEDULE_URL`, `SSP_CMI_SCHEDULE_TTL`, `SSP_CMI_VIDEOS_TTL`.
+- Gerekirse şu sabitler `wp-config.php` içinde değiştirilebilir: `SSP_CMI_PAGE_SLUG`, `SSP_CMI_SCHEDULE_URL`, `SSP_CMI_SCHEDULE_TTL`, `SSP_CMI_VIDEOS_TTL`, `SSP_CMI_SIMULATION`, `SSP_CMI_ARA_ALAN_SLUG`.
+- REST: `/wp-json/ssp-cmi/v1/bugun?gun=YYYYMMDD` istenen günün bölümlerini döndürür (simülasyon ve önbellek tazeleme bunu kullanır).
 - Yoast varsa şema onun grafiğine eklenir; sayfa içeriğindeki eski FAQ bloğundan gelen soru şeması kaldırılır, böylece şema çift oluşmaz. Yoast yoksa eklenti kendi JSON-LD'sini basar.
 - Gereken sürümler: PHP 7.4+ ve `dom` + `simplexml` uzantıları (standart WordPress sunucularında yüklü gelir).

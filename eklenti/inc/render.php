@@ -28,9 +28,17 @@ function ssp_cmi_slot( array $i, array $d ) {
 	);
 }
 
-/** Hero paneli için sunucu tarafı tahmin: şu andan sonra başlayan / son 2 saatte başlamış ilk 4 maç. JS saate göre yeniden seçer. */
+/** "bugün" ya da "17 Aralık'ta" gibi gün ifadesi (simülasyon ve REST ile başka gün gösterilirken). */
+function ssp_cmi_day_word( array $d, $cap = false ) {
+	if ( ! empty( $d['is_today'] ) ) {
+		return $cap ? 'Bugün' : 'bugün';
+	}
+	return $d['day_label'];
+}
+
+/** Sıradaki maçlar paneli için sunucu tarafı seçim: henüz bitmemiş ilk 4 maç. JS saate göre yeniden seçer. */
 function ssp_cmi_render_next( array $d ) {
-	$now  = (int) ( new DateTimeImmutable( 'now', ssp_cmi_tz() ) )->format( 'G' ) * 60 + (int) ( new DateTimeImmutable( 'now', ssp_cmi_tz() ) )->format( 'i' );
+	$now  = (int) $d['now_min'];
 	$pick = array();
 	foreach ( $d['matches'] as $m ) {
 		list( $h, $mi ) = array_map( 'intval', explode( ':', $m['start'] ) );
@@ -42,7 +50,8 @@ function ssp_cmi_render_next( array $d ) {
 		}
 	}
 	if ( ! $pick ) {
-		return '<li class="slot slot-none"><div class="slot-what"><span class="slot-title">Bugünün maçları sona erdi.</span><span class="slot-sub">Yarının programı için <a class="textlink" href="' . esc_url( SSP_CMI_SCHEDULE_URL ) . '">yayın akışına</a> bakın.</span></div></li>';
+		$msg = $d['matches'] ? ssp_cmi_day_word( $d, true ) . ' oynanan maçlar sona erdi.' : ssp_cmi_day_word( $d, true ) . ' maç yayını yok.';
+		return '<li class="slot slot-none"><div class="slot-what"><span class="slot-title">' . esc_html( $msg ) . '</span><span class="slot-sub">Sonraki günler için <a class="textlink" href="' . esc_url( SSP_CMI_SCHEDULE_URL ) . '">yayın akışına</a> bakın.</span></div></li>';
 	}
 	return implode( "\n", array_map( function ( $m ) use ( $d ) {
 		return ssp_cmi_slot( $m, $d );
@@ -80,9 +89,8 @@ function ssp_cmi_render_guide( array $d ) {
 		$games = array_values( array_filter( $d['matches'], function ( $i ) use ( $name ) {
 			return in_array( $name, $i['ch'], true );
 		} ) );
-		$plate = $meta['logo']
-			? sprintf( '<img src="%s" alt="%s logosu" width="281" height="281" loading="lazy" decoding="async">', esc_url( $meta['logo'] ), esc_attr( $name ) )
-			: '<span class="plate-word">S Sport<b>+</b></span>';
+		$logo  = $meta['logo'] ? $meta['logo'] : SSP_CMI_URL . 'assets/img/ssportplus-logo.webp';
+		$plate = sprintf( '<img src="%s" alt="%s logosu" width="281" height="281" loading="lazy" decoding="async"%s>', esc_url( $logo ), esc_attr( $name ), $meta['logo'] ? '' : ' class="own"' );
 		if ( $games ) {
 			$li = '';
 			foreach ( array_slice( $games, 0, 3 ) as $g ) {
@@ -93,7 +101,7 @@ function ssp_cmi_render_guide( array $d ) {
 				$body .= '<p class="ch-more">+' . ( count( $games ) - 3 ) . ' maç daha</p>';
 			}
 		} else {
-			$body = '<p class="ch-empty">Bugün maç yayını yok; kanal 7/24 canlı.</p>';
+			$body = '<p class="ch-empty">' . esc_html( ssp_cmi_day_word( $d, true ) ) . ' maç yayını yok; kanal 7/24 canlı.</p>';
 		}
 		if ( 'S Sport Plus' === $name ) {
 			$note = '<p class="ch-note">Televizyonda olmayan, yalnızca uygulamada yayınlanan maçlar.</p>';
@@ -127,19 +135,4 @@ function ssp_cmi_render_videos( array $d ) {
 		);
 	}
 	return $html;
-}
-
-function ssp_cmi_render_tv() {
-	$out   = '';
-	$total = 0;
-	foreach ( ssp_cmi_tv_groups() as $group => $list ) {
-		$li = '';
-		foreach ( $list as $c ) {
-			$total++;
-			$inner = sprintf( '<span class="tile-plate"><img src="%s" alt="" width="281" height="281" loading="lazy" decoding="async"></span><span class="tile-name">%s</span>', esc_url( $c['logo'] ), esc_html( $c['name'] ) );
-			$li   .= $c['href'] ? sprintf( '<li><a href="%s" class="tile">%s</a></li>', esc_url( $c['href'] ), $inner ) : '<li><span class="tile">' . $inner . '</span></li>';
-		}
-		$out .= sprintf( '<div class="tv-group"><h3>%s</h3><ul class="tiles">%s</ul></div>', esc_html( $group ), $li );
-	}
-	return array( $out, $total );
 }

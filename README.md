@@ -21,3 +21,13 @@ Sayfanın üstündeki sarı bant, verinin en son ne zaman çekildiğini gösteri
 - **Ertesi gün:** liste, kanal rehberi ve "bugün N canlı maç" kendiliğinden yeni güne geçer.
 - **YouTube'a yeni özet yüklenince:** 30 dakika içinde özet listesine düşer.
 - **Elle deneme:** önceki günün kaydedilmiş sayfasını açarsanız, tarayıcı `bugun.json` dosyasını çekip listeyi günceller. Gerçek sitede bu iş REST adresiyle yapılır.
+
+## Simülasyon: "yarın ne olacak?"
+Sayfanın üstündeki mavi **Simülasyon** çubuğundan gün ve saat seçip **Göster**'e basın. Adres örnekleri:
+- `.../?simule=2026-12-17T20:00`: yarın akşam 20:00, "Yayında" ve "Bitti" etiketleri o saate göre
+- `.../?simule=2026-12-19T15:00`
+
+Önizlemede her gün için ayrı bir `gun-YYYYMMDD.json` dosyası üretilir. Gerçek sitede aynı iş `/wp-json/ssp-cmi/v1/bugun?gun=YYYYMMDD` adresiyle yapılır. Sitede çubuğu yalnızca editörler görür.
+
+## Ara alan
+Kesikli çerçeveli **ARA ALAN** kutusu, eski fiyat bölümünün yeridir. Sitede buraya sizin içeriğiniz gelir. Nasıl ekleneceği `eklenti/BENIOKU.md` dosyasında anlatılıyor.
