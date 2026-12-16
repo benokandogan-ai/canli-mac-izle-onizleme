@@ -40,6 +40,7 @@
   function liveMarker() { var s = document.createElement('span'); s.className = 'onair'; s.textContent = 'Yayında'; s.setAttribute('aria-label', 'Şu an yayında'); return s; }
 
   var list, slots, current = 'all', pastOpen = false, showAll = false;
+  var viewDay = root.dataset.day; // yayın akışında gösterilen gün (gün sekmeleri); "Sıradaki maçlar" hep bugün
   var progBox = $('#show-programs'), countEl = $('#akis-count'), emptyEl = $('#akis-empty'), pastBtn = $('#past-btn'), moreBtn = $('#more-btn');
 
   function collect() {
@@ -51,6 +52,8 @@
   function tick() {
     var n = trNow();
     if (n.day !== root.dataset.day) return;
+    $('#next-clock').textContent = (SIM ? label(n.day) + ', ' : 'Saat ') + n.hm + ' TSİ';
+    if (viewDay !== n.day) { listUI(); return; } // başka gün açıkken bugünün paneline dokunma
     var live = 0;
     slots.forEach(function (s) {
       var st = toMin(s.dataset.start), win = s.dataset.kind === 'mac' ? 120 : 30;
@@ -108,6 +111,74 @@
         current = b.dataset.filter; apply();
       });
     });
+  }
+
+  /* ---------- gün sekmeleri: bugün + önümüzdeki 5 gün ---------- */
+  var SHORT = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  var dayCache = {}, dayReq = 0;
+  function isoOf(ymd) { return ymd.slice(0, 4) + '-' + ymd.slice(4, 6) + '-' + ymd.slice(6, 8); }
+  function addDays(iso, k) { var d = new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) + k * 864e5); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+  function dayWord(iso) {
+    var today = root.dataset.day;
+    if (iso === today) return 'Bugün';
+    if (iso === addDays(today, 1)) return 'Yarın';
+    return weekday(iso);
+  }
+  function heading(iso) {
+    var w = dayWord(iso);
+    return (w === 'Bugün' || w === 'Yarın' ? w : label(iso) + ' ' + w) + ' hangi maç, hangi kanalda?';
+  }
+  function dayTabs(days) {
+    var box = $('#akis-days'); if (!box || !CFG.dayUrl || !window.fetch) return;
+    var today = root.dataset.day;
+    var list = (days || CFG.days || []).map(isoOf).filter(function (d) { return d >= today; });
+    if (list.indexOf(today) < 0) list.unshift(today);
+    list.sort(); list = list.slice(0, 6);
+    if (list.length < 2) { box.hidden = true; return; }
+    box.innerHTML = list.map(function (d) {
+      return '<button type="button" class="day" data-day="' + d + '" aria-pressed="' + (d === viewDay) + '"><b>' + dayWord(d) + '</b><small>' + (+d.slice(8, 10)) + ' ' + SHORT[+d.slice(5, 7) - 1] + '</small></button>';
+    }).join('');
+    box.hidden = false;
+    $$('.day', box).forEach(function (b) { b.addEventListener('click', function () { showDay(b.dataset.day); }); });
+  }
+  function renderDay(iso, j) {
+    viewDay = iso;
+    $$('#akis-days .day').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.day === iso); });
+    var h = $('#akis-h'); if (h) h.textContent = heading(iso);
+    var dl = $('#cmi-day-label'); if (dl) dl.textContent = label(iso);
+    $('#akis-list').innerHTML = j.schedule || '';
+    $('.filters').innerHTML = j.filters || '';
+    var ne = $('#akis-nodata');
+    if (!j.schedule && !ne) { ne = document.createElement('p'); ne.id = 'akis-nodata'; ne.className = 'empty show'; emptyEl.parentNode.insertBefore(ne, emptyEl); }
+    if (ne) { if (j.schedule) ne.parentNode.removeChild(ne); else ne.textContent = label(iso) + ' için yayın akışı henüz yayımlanmadı.'; }
+    // seçili kanal o günde de varsa koru
+    var keep = $('.filters .chip[data-filter="' + current + '"]');
+    if (!keep) current = 'all';
+    $$('.filters .chip').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.filter === current); });
+    pastOpen = false; showAll = false;
+    collect(); bindFilters();
+    if (iso !== trNow().day) slots.forEach(function (s) { s.classList.remove('is-live', 'is-past'); s.querySelector('.slot-state').textContent = ''; });
+    apply(); tick();
+    $('#akis-list').removeAttribute('aria-busy');
+  }
+  function showDay(iso) {
+    if (iso === viewDay) return;
+    if (dayCache[iso]) { renderDay(iso, dayCache[iso]); return; }
+    var req = ++dayReq, l = $('#akis-list');
+    l.setAttribute('aria-busy', 'true');
+    fetch(CFG.dayUrl.replace('{gun}', iso.replace(/-/g, '')), { credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (req !== dayReq) return; // kullanıcı bu arada başka güne bastı
+        j = j && j.day && isoOf(j.day) === iso ? j : { schedule: '', filters: '' };
+        dayCache[iso] = { schedule: j.schedule || '', filters: j.filters || '' };
+        renderDay(iso, dayCache[iso]);
+      })
+      .catch(function () { if (req === dayReq) l.removeAttribute('aria-busy'); });
+  }
+  function rememberToday() {
+    dayCache = {};
+    dayCache[root.dataset.day] = { schedule: $('#akis-list').innerHTML, filters: $('.filters').innerHTML };
   }
 
   progBox.addEventListener('change', apply);
@@ -201,7 +272,10 @@
     var ne = $('#akis-nodata');
     if (!j.schedule && !ne) { ne = document.createElement('p'); ne.id = 'akis-nodata'; ne.className = 'empty show'; ne.textContent = label(iso) + ' için yayın akışı henüz yayımlanmadı.'; emptyEl.parentNode.insertBefore(ne, emptyEl); }
     if (j.schedule && ne) ne.parentNode.removeChild(ne);
-    current = 'all'; collect(); bindFilters(); apply(); tick();
+    current = 'all'; viewDay = iso;
+    var h = $('#akis-h'); if (h) h.textContent = heading(iso);
+    collect(); bindFilters(); apply(); tick();
+    rememberToday(); dayTabs(j.days);
   }
   function loadDay(iso, strict) {
     var ymd = iso.replace(/-/g, '');
@@ -260,6 +334,6 @@
   }
 
   simBar();
-  collect(); bindFilters(); bindVideos(); apply(); tick(); refreshIfStale();
+  collect(); bindFilters(); bindVideos(); apply(); tick(); rememberToday(); dayTabs(); refreshIfStale();
   setInterval(function () { tick(); if (!SIM) refreshIfStale(); }, 60000);
 })();

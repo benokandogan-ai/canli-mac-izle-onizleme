@@ -135,6 +135,17 @@
 
 /* ---------- yayın akışı ---------- */
 .cmi .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--s3)}
+/* gün sekmeleri (kanal çiplerinden ayrışsın diye alt çizgili sekme) */
+.cmi .days{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:var(--s4)}
+.cmi .days[hidden]{display:none}
+.cmi .day{appearance:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 16px 9px;font:inherit;color:var(--ink-2);text-align:left;transition:color 140ms,border-color 140ms}
+.cmi .day b{font:700 var(--fs-small)/1.2 var(--f-main)}
+.cmi .day small{font-size:var(--fs-cap);line-height:1.2;color:var(--muted)}
+.cmi .day:hover{color:var(--blue);border-bottom-color:var(--blue-100)}
+.cmi .day[aria-pressed="true"]{color:var(--blue);border-bottom-color:var(--red)}
+.cmi .day:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.cmi .akis-list[aria-busy="true"]{opacity:.45;transition:opacity 120ms}
 .cmi .akis-tools{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;padding:4px 0;border-bottom:1px solid var(--line)}
 .cmi .toggle{display:inline-flex;align-items:center;gap:var(--s2);font-size:var(--fs-small);color:var(--ink-2);cursor:pointer;min-height:40px}
 .cmi .toggle input{width:18px;height:18px;accent-color:var(--blue);margin:0}
@@ -159,6 +170,9 @@
   .cmi .slot-state:empty{display:none}
   .cmi .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter)*-1);padding:5px var(--gutter);scrollbar-width:none}
   .cmi .filters::-webkit-scrollbar{display:none}
+  .cmi .days{overflow-x:auto;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scrollbar-width:none}
+  .cmi .days::-webkit-scrollbar{display:none}
+  .cmi .day{flex:none;padding:8px 12px 9px}
   .cmi .chip{flex:none}
 }
 @media (max-width:360px){.cmi .slot .onair{font-size:0;gap:0;padding:6px}}

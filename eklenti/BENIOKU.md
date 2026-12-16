@@ -78,6 +78,9 @@ Kanallar için kod gerekmez. Panelde **Ayarlar → Canlı Maç İzle** ekranınd
 
 Kaydettikten sonra ziyaretçilerin görmesi için Medianova ve CloudFront'ta `/canli-mac-izle/*` önbelleğini temizleyin.
 
+## Gün sekmeleri (v1.6)
+Yayın akışının üstünde **Bugün · Yarın · Cuma 18 · …** sekmeleri var (bugün + önümüzdeki 5 gün; günler /yayin-akisi/'nda yayımlanmış günlerden otomatik çıkar). Sekmeye basınca yalnızca yayın akışı ve kanal filtreleri o güne geçer; "Sıradaki maçlar" kutusu ve "Yayında" durumları hep bugündedir. Her gün ilk açılışta `/wp-json/ssp-cmi/v1/bugun?gun=YYYYMMDD` adresinden bir kez yüklenir, sonra tarayıcıda saklanır. Başka günlerin maçları sayfanın HTML'inde yer almaz; arama motorları bugünü görür.
+
 ## YouTube oynatıcısı (v1.5): Ayarlar → Canlı Maç İzle → YouTube oynatıcısı
 YouTube'un "kanalın canlı yayınını göster" yerleştirmesi artık kullanılmıyor, çünkü kanal yayında değilken oynatıcıda "This video is unavailable" yazıyordu. Oynatıcı her zaman belirli bir videoyu açar. Panelde üç seçenek var:
 - **Otomatik (varsayılan):** Kanal şu an canlı yayındaysa o yayın açılır ve "Canlı yayın" düğmesi görünür. Değilse son canlı yayın açılır ve "Canlı yayın" düğmesi gizlenir. Canlı durumu en fazla 3 dakikada bir kontrol edilir. Kontrolü sunucu değil ziyaretçinin tarayıcısı küçük bir istekle (`/wp-json/ssp-cmi/v1/canli`) yapar, bu yüzden sayfa CDN'de bayat kalsa da durum günceldir. Panelde "Son kontrol" satırı en son sonucu gösterir.
