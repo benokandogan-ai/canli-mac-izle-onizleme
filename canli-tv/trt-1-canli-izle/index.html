@@ -158,6 +158,41 @@
 .stv-makale ul.stv-cipler a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #DADDDF;border-radius:999px;color:#1e2246;font-weight:500;font-size:.9375rem;text-decoration:none}
 .stv-makale ul.stv-cipler a:hover{border-color:#e30613;color:#e30613}
 @media (max-width:600px){.stv-makale .stv-kart{padding:14px 16px}.stv-makale ol.stv-adimlar li{padding:14px 16px}}
+/* Kanal makalesi v1.1: lacivert vurgu kutusu, 3'lü kartlar, düz çipler */
+.stv-makale .stv-yazi>.stv-vurgu{max-width:none}
+.stv-makale .stv-vurgu{margin:8px 0 8px;padding:clamp(24px,4vw,44px);border-radius:28px;background:#1e2246;color:#fff;position:relative;overflow:hidden}
+.stv-makale .stv-vurgu::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:#e30613}
+.stv-makale .stv-vurgu>.wp-block-group__inner-container>*,.stv-makale .stv-vurgu>*{max-width:none}
+.stv-makale .stv-vurgu h2{margin-top:0;color:#fff}
+.stv-makale .stv-vurgu p{color:rgba(255,255,255,.82)}
+.stv-makale .stv-vurgu a:not(.wp-block-button__link){color:#fff}
+.stv-makale .stv-vurgu .stv-kart{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+.stv-makale .stv-vurgu .stv-kart h3{color:#fff}
+.stv-makale .stv-vurgu .stv-kart p{color:rgba(255,255,255,.75)}
+.stv-makale .stv-vurgu .is-style-outline .wp-block-button__link{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;box-shadow:none}
+.stv-makale .stv-vurgu .is-style-outline .wp-block-button__link:hover{border-color:#fff;background:transparent}
+.stv-makale .stv-vurgu .wp-block-buttons{margin-bottom:0}
+.stv-makale .stv-kartlar--3{grid-template-columns:repeat(auto-fit,minmax(min(300px,40%),1fr))}
+.stv-makale .stv-kart h3::before{content:"";display:block;width:24px;height:3px;margin-bottom:12px;border-radius:2px;background:#e30613}
+.stv-makale ul.stv-cipler--duz li{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-weight:500;font-size:.9375rem}
+.stv-makale:not(.stv-seo-alan) .stv-yazi>p:first-child{font-size:1.125rem;color:#1e2246}
+/* SSS akordeonu (ctv.js) */
+.stv-makale .schema-faq.stv-acc{align-items:start}
+.stv-makale .stv-acc .schema-faq-section{padding:0}
+.stv-makale .stv-acc .schema-faq-question{margin:0}
+.stv-makale .stv-acc .schema-faq-question button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:56px;padding:14px 0;border:0;background:none;color:#1e2246;font:700 1rem/1.4 "Cera Pro",system-ui,sans-serif;text-align:left;cursor:pointer}
+.stv-makale .stv-acc .schema-faq-question button::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#F4F5F6;color:#e30613;font-size:18px;font-weight:700;line-height:1}
+.stv-makale .stv-acc .acik .schema-faq-question button::after{content:"−"}
+.stv-makale .stv-acc .schema-faq-question button:focus-visible,.stv-makale .stv-devam:focus-visible{outline:2px solid #e30613;outline-offset:2px}
+.stv-makale .stv-acc .schema-faq-answer{display:none;padding:0 0 16px}
+.stv-makale .stv-acc .acik .schema-faq-answer{display:block}
+/* En alttaki SEO metni: Devamını oku */
+.stv-seo-alan{border-top:0}
+.stv-makale .stv-seo-kutu{position:relative}
+.stv-makale .stv-seo-kutu.kapali{max-height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.stv-makale .stv-devam{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;padding:0 22px;border:1px solid #DADDDF;border-radius:999px;background:#fff;color:#1e2246;font:700 14px/1 "Cera Pro",system-ui,sans-serif;cursor:pointer}
+.stv-makale .stv-devam:hover{border-color:#e30613;color:#e30613}
+.stv-makale .stv-devam[hidden]{display:none}
 </style></head><body class="page ssp-ctv"><div class="onz">ÖNİZLEME (ssportplus.com değildir) · Üst menü ve alt bilgi sitenin temasından gelir</div><div class="hdr">Sitenin üst menüsü</div><main id="icerik" class="stv-sayfa stv-kanal">
 <div class="stv" id="stv">
 <section class="hero" aria-labelledby="stv-h1">
@@ -165,7 +200,7 @@
     <div>
       <p class="eyebrow">Ulusal kanalı</p>
       <h1 id="stv-h1">S&nbsp;Sport&nbsp;Plus&rsquo;la <br><span>TRT 1 Canlı İzle</span></h1>
-      <p class="lead">TRT 1’in dizilerini, yarışmalarını, haber bültenlerini ve ekrana gelen maçları televizyonla aynı anda izleyin. Anten ya da uydu gerekmez; telefonda, bilgisayarda ve Smart TV’de tek üyelikle.</p>
+      <p class="lead">Temsilcilerimizin Avrupa maçlarından Türkiye’nin en sevilen dizilerine, yarışmalardan eğlence programlarına TRT 1’in zengin yayın dünyası artık S Sport Plus’ta!</p>
       <div class="hero-actions">
         <a class="pbtn pbtn-red" href="https://app.ssportplus.com/account/signup">Üye ol, hemen izle</a>
         <a class="pbtn pbtn-ghost" href="../">Tüm kanallar</a>
@@ -194,37 +229,22 @@
 <article class="stv-makale" id="hakkinda">
   <div class="stv-yazi">
 
-<h2 class="wp-block-heading">TRT 1 canlı yayını S Sport Plus’ta</h2>
+<div class="wp-block-group stv-vurgu"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h2 class="wp-block-heading">Temsilcilerimizin Avrupa maçları TRT 1 ile S Sport Plus’ta!</h2>
 
 
 
-<p class="wp-block-paragraph">TRT 1, 1968’den beri yayında olan TRT’nin ana kanalı. <strong>S Sport Plus’ta televizyonla aynı anda, anten ve dekoder olmadan canlı izlersiniz.</strong></p>
-
-
-
-<h2 class="wp-block-heading">TRT 1’de neler izlenir?</h2>
+<p class="wp-block-paragraph">Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor ve Avrupa kupalarında mücadele eden tüm temsilcilerimizin TRT 1 ekranlarına gelen maçlarını canlı izleyin.</p>
 
 
 
 <div class="wp-block-group stv-kartlar"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
 <div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
-<h3 class="wp-block-heading">Diziler</h3>
+<h3 class="wp-block-heading">UEFA Şampiyonlar Ligi</h3>
 
 
 
-<p class="wp-block-paragraph">Akşam kuşağının yeni bölümleri, yayınlandığı anda.</p>
-
-
-</div></div>
-
-
-
-<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
-<h3 class="wp-block-heading">Maçlar</h3>
-
-
-
-<p class="wp-block-paragraph">TRT 1 ekranına gelen futbol maçları.</p>
+<p class="wp-block-paragraph">Avrupa’nın devlerine karşı temsilcilerimizin mücadelesi.</p>
 
 
 </div></div>
@@ -232,23 +252,11 @@
 
 
 <div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
-<h3 class="wp-block-heading">Yarışmalar</h3>
+<h3 class="wp-block-heading">UEFA Avrupa Ligi</h3>
 
 
 
-<p class="wp-block-paragraph">Bilgi yarışmaları ve eğlence programları.</p>
-
-
-</div></div>
-
-
-
-<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
-<h3 class="wp-block-heading">Haberler</h3>
-
-
-
-<p class="wp-block-paragraph">Ana haber bülteni ve haber kuşakları.</p>
+<p class="wp-block-paragraph">Lig aşamasından eleme turlarına kupa yolculuğu.</p>
 
 
 </div></div>
@@ -256,25 +264,29 @@
 
 
 <div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
-<h3 class="wp-block-heading">Filmler</h3>
+<h3 class="wp-block-heading">UEFA Konferans Ligi</h3>
 
 
 
-<p class="wp-block-paragraph">Yerli ve yabancı sinema filmleri.</p>
-
-
-</div></div>
+<p class="wp-block-paragraph">Ülkemizi temsil eden takımların Avrupa sahnesi.</p>
 
 
 </div></div>
 
 
 
-<h2 class="wp-block-heading">TRT 1’de yayınlanan maçlar</h2>
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Yarı final ve final</h3>
 
 
 
-<p class="wp-block-paragraph">UEFA kupalarında temsilcilerimizin TRT 1’e gelen maçlarını S Sport Plus’ta canlı izleyin. Günün maçları <a href="https://www.ssportplus.com/canli-mac-izle/">Canlı Maç İzle</a> sayfasında.</p>
+<p class="wp-block-paragraph">Sezonun en kritik Avrupa geceleri.</p>
+
+
+</div></div>
+
+
+</div></div>
 
 
 
@@ -289,32 +301,175 @@
 </div>
 
 
+</div></div>
+
+
+
+<h2 class="wp-block-heading">TRT 1’in sevilen dizileri ve programları</h2>
+
+
+
+<p class="wp-block-paragraph">Sadece maçlar değil: TRT 1’in milyonlarca izleyicinin takip ettiği yapımları da S Sport Plus’ta canlı.</p>
+
+
+
+<div class="wp-block-group stv-kartlar"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Diziler</h3>
+
+
+
+<p class="wp-block-paragraph">Tarihî yapımlardan aile dizilerine, yeni bölümler yayın anında.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Yarışmalar</h3>
+
+
+
+<p class="wp-block-paragraph">Merakla beklenen bilgi yarışmaları ve eğlence programları.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Kültür ve sanat</h3>
+
+
+
+<p class="wp-block-paragraph">Gündüz kuşağı programları ve TRT 1’in özel yayınları.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Sinema filmleri</h3>
+
+
+
+<p class="wp-block-paragraph">Yerli ve yabancı filmler, özel film kuşakları.</p>
+
+
+</div></div>
+
+
+</div></div>
+
+
+
+<h2 class="wp-block-heading">S Sport Plus ile TRT 1 izlemenin avantajları</h2>
+
+
+
+<div class="wp-block-group stv-kartlar stv-kartlar--3"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Canlı yayın</h3>
+
+
+
+<p class="wp-block-paragraph">Diziler, programlar ve maçlar televizyonla aynı anda.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Avrupa maçları</h3>
+
+
+
+<p class="wp-block-paragraph">Temsilcilerimizin TRT 1’deki Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi maçları.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Her ekranda</h3>
+
+
+
+<p class="wp-block-paragraph">Telefon, tablet, bilgisayar ve Smart TV’de aynı üyelikle.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Anten, uydu yok</h3>
+
+
+
+<p class="wp-block-paragraph">İnternet bağlantısı yeterli; kurulum ve dekoder gerekmez.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Zengin spor içeriği</h3>
+
+
+
+<p class="wp-block-paragraph">LaLiga, Serie A, Bundesliga, EuroLeague, NBA, MotoGP, UFC ve çok daha fazlası.</p>
+
+
+</div></div>
+
+
+
+<div class="wp-block-group stv-kart"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading">Popüler kanallar</h3>
+
+
+
+<p class="wp-block-paragraph">Spor, haber, eğlence, belgesel ve çocuk kanalları tek platformda.</p>
+
+
+</div></div>
+
+
+</div></div>
+
+
 
 <h2 class="wp-block-heading">TRT 1 canlı nasıl izlenir?</h2>
 
 
 
 <ol class="wp-block-list stv-adimlar">
-<li>S Sport Plus’a üye olun.</li>
+<li>S Sport Plus hesabınızla giriş yapın.</li>
 
 
-<li>Uygulamayı indirin ya da <a href="https://www.ssportplus.com/">ssportplus.com</a>’a girin.</li>
+<li>Canlı TV bölümüne gidin.</li>
 
 
-<li>Canlı TV’yi açın.</li>
+<li>Kanallar arasından TRT 1’i seçin.</li>
 
 
-<li>TRT 1’i seçin.</li>
+<li>Canlı yayını izlemeye başlayın.</li>
 
 </ol>
 
 
 
-<p class="wp-block-paragraph">Telefonda, tablette, bilgisayarda ve Smart TV’de aynı üyelikle.</p>
+<p class="wp-block-paragraph">Henüz üye değil misiniz? <a href="https://app.ssportplus.com/account/signup">Paketleri inceleyin</a>, size uygun olanı seçin.</p>
 
 
 
-<h2 class="wp-block-heading">Diğer TRT kanalları</h2>
+<h2 class="wp-block-heading">TRT kanalları S Sport Plus’ta</h2>
 
 
 
@@ -323,6 +478,9 @@
 
 
 <li><a href="https://www.ssportplus.com/canli-tv/trt-spor-canli-izle/">TRT Spor</a></li>
+
+
+<li><a href="https://www.ssportplus.com/canli-tv/trt-spor-yildiz-canli-izle/">TRT Spor Yıldız</a></li>
 
 
 <li><a href="https://www.ssportplus.com/canli-tv/trt-haber-canli-izle/">TRT Haber</a></li>
@@ -334,7 +492,7 @@
 <li><a href="https://www.ssportplus.com/canli-tv/trt-belgesel-canli-izle/">TRT Belgesel</a></li>
 
 
-<li><a href="https://www.ssportplus.com/canli-tv/trt-cocuk-diyanet-canli-izle/">TRT Diyanet Çocuk</a></li>
+<li><a href="https://www.ssportplus.com/canli-tv/trt-cocuk-canli-izle/">TRT Çocuk</a></li>
 
 
 <li><a href="https://www.ssportplus.com/canli-tv/trt-muzik-canli-izle/">TRT Müzik</a></li>
@@ -346,11 +504,13 @@
 
 
 
-<h2 class="wp-block-heading">Sık sorulan sorular</h2>
+<h2 class="wp-block-heading">TRT 1 canlı izle hakkında sıkça sorulan sorular</h2>
 
 
 
-<div class="schema-faq wp-block-yoast-faq-block"><div class="schema-faq-section" id="faq-question-1797000000000"><strong class="schema-faq-question">TRT 1 S Sport Plus’ta var mı?</strong> <p class="schema-faq-answer">Evet. Canlı TV bölümünde, televizyonla aynı anda.</p> </div> <div class="schema-faq-section" id="faq-question-1797000001000"><strong class="schema-faq-question">TRT 1 internetten nasıl izlenir?</strong> <p class="schema-faq-answer">S Sport Plus’a giriş yapın, Canlı TV’den TRT 1’i seçin.</p> </div> <div class="schema-faq-section" id="faq-question-1797000002000"><strong class="schema-faq-question">Uydu ya da dekoder gerekir mi?</strong> <p class="schema-faq-answer">Hayır. İnternet bağlantısı yeterli.</p> </div> <div class="schema-faq-section" id="faq-question-1797000003000"><strong class="schema-faq-question">TRT 1 telefondan ve Smart TV’den izlenir mi?</strong> <p class="schema-faq-answer">Evet. iOS, Android, AppGallery, Apple TV, Android TV ve desteklenen Smart TV’lerde.</p> </div> <div class="schema-faq-section" id="faq-question-1797000004000"><strong class="schema-faq-question">TRT 1’deki maçlar izlenir mi?</strong> <p class="schema-faq-answer">Evet. TRT 1’e gelen maçlar S Sport Plus’ta TRT 1 kanalından canlı.</p> </div> <div class="schema-faq-section" id="faq-question-1797000005000"><strong class="schema-faq-question">TRT 1 için ayrı ücret var mı?</strong> <p class="schema-faq-answer">Hayır. Canlı TV kanalları S Sport Plus üyeliğine dahil.</p> </div> </div>
+<div class="schema-faq wp-block-yoast-faq-block"><div class="schema-faq-section" id="faq-question-1797000000000"><strong class="schema-faq-question">TRT 1 S Sport Plus’ta var mı?</strong> <p class="schema-faq-answer">Evet. TRT 1’in maçlarını, dizilerini, yarışmalarını ve programlarını S Sport Plus’ın Canlı TV bölümünde canlı izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000001000"><strong class="schema-faq-question">TRT 1 canlı yayını nereden izlenir?</strong> <p class="schema-faq-answer">S Sport Plus web sitesi ve uygulamasından. Hesabınıza giriş yapıp Canlı TV bölümünden TRT 1’i seçmeniz yeterli.</p> </div> <div class="schema-faq-section" id="faq-question-1797000002000"><strong class="schema-faq-question">Temsilcilerimizin Avrupa maçları nereden izlenir?</strong> <p class="schema-faq-answer">Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor ve diğer temsilcilerimizin TRT 1’e gelen UEFA maçlarını S Sport Plus’ta canlı izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000003000"><strong class="schema-faq-question">Türk takımlarının Şampiyonlar Ligi maçları S Sport Plus’ta var mı?</strong> <p class="schema-faq-answer">Evet. TRT 1 ekranlarına gelen UEFA Şampiyonlar Ligi maçlarını Canlı TV bölümünden takip edebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000004000"><strong class="schema-faq-question">Temsilcilerimizin Avrupa Ligi maçları S Sport Plus’tan izlenir mi?</strong> <p class="schema-faq-answer">Evet. TRT 1’de yayınlanan UEFA Avrupa Ligi maçlarını S Sport Plus’ta canlı izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000005000"><strong class="schema-faq-question">Temsilcilerimizin Konferans Ligi maçları nereden izlenir?</strong> <p class="schema-faq-answer">TRT 1 ekranlarına gelen UEFA Konferans Ligi maçlarını S Sport Plus’ta izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000006000"><strong class="schema-faq-question">Galatasaray’ın Avrupa maçları S Sport Plus’tan izlenir mi?</strong> <p class="schema-faq-answer">Evet. Galatasaray’ın TRT 1’de yayınlanan Avrupa maçlarını S Sport Plus’ta canlı izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000007000"><strong class="schema-faq-question">Fenerbahçe’nin Avrupa maçları S Sport Plus’tan izlenir mi?</strong> <p class="schema-faq-answer">Evet. Fenerbahçe’nin TRT 1’e gelen Avrupa maçlarını S Sport Plus’ın Canlı TV bölümünden izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000008000"><strong class="schema-faq-question">Beşiktaş’ın Avrupa maçları S Sport Plus’tan izlenir mi?</strong> <p class="schema-faq-answer">Evet. Beşiktaş’ın TRT 1’de yayınlanan Avrupa maçlarını S Sport Plus’ta canlı izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000009000"><strong class="schema-faq-question">Trabzonspor’un Avrupa maçları S Sport Plus’tan izlenir mi?</strong> <p class="schema-faq-answer">Evet. Bordo-mavililerin TRT 1’e gelen Avrupa maçlarını telefonda, bilgisayarda ya da Smart TV’de canlı izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000010000"><strong class="schema-faq-question">TRT 1 telefondan nasıl izlenir?</strong> <p class="schema-faq-answer">iOS veya Android cihazınıza S Sport Plus uygulamasını indirin, giriş yapın ve Canlı TV’den TRT 1’i seçin.</p> </div> <div class="schema-faq-section" id="faq-question-1797000011000"><strong class="schema-faq-question">TRT 1 Smart TV’den izlenebilir mi?</strong> <p class="schema-faq-answer">Evet. S Sport Plus uygulamasını destekleyen Smart TV’lerde TRT 1’i büyük ekranda izleyebilirsiniz.</p> </div> <div class="schema-faq-section" id="faq-question-1797000012000"><strong class="schema-faq-question">TRT 1 dışında hangi TRT kanalları S Sport Plus’ta var?</strong> <p class="schema-faq-answer">TRT 2, TRT Spor, TRT Spor Yıldız, TRT Haber, TRT World, TRT Belgesel, TRT Çocuk ve TRT Müzik.</p> </div> </div>
+
+
 
   </div>
 </article>
@@ -366,4 +526,128 @@
     <ul class="tiles"><li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-1440.0px -112.0px" aria-hidden="true"></span><span class="nm">Show TV</span></div></li><li><a class="tile" href="https://www.ssportplus.com/canli-tv/kanal-d-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-1203.0px -112.0px" aria-hidden="true"></span><span class="nm">Kanal D</span></a></li><li><a class="tile" href="https://www.ssportplus.com/canli-tv/star-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-1321.0px -112.0px" aria-hidden="true"></span><span class="nm">Star TV</span></a></li><li><a class="tile" href="https://www.ssportplus.com/canli-tv/now-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-1085.0px -112.0px" aria-hidden="true"></span><span class="nm">NOW</span></a></li><li><a class="tile" href="https://www.ssportplus.com/canli-tv/tv-8-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-849.0px -112.0px" aria-hidden="true"></span><span class="nm">TV8</span></a></li><li><a class="tile" href="https://www.ssportplus.com/canli-tv/kanal-7-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-495.0px -199.0px" aria-hidden="true"></span><span class="nm">Kanal 7</span></a></li><li><a class="tile" href="https://www.ssportplus.com/canli-tv/beyaz-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-259.0px -199.0px" aria-hidden="true"></span><span class="nm">Beyaz TV</span></a></li><li><a class="tile" href="https://www.ssportplus.com/canli-tv/teve2-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-731.0px -199.0px" aria-hidden="true"></span><span class="nm">teve2</span></a></li><li><a class="tile" href="https://www.ssportplus.com/canli-tv/kanal-360-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-377.0px -199.0px" aria-hidden="true"></span><span class="nm">360</span></a></li><li><a class="tile" href="https://www.ssportplus.com/canli-tv/tv4-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-613.0px -199.0px" aria-hidden="true"></span><span class="nm">TV4</span></a></li><li><a class="tile" href="https://www.ssportplus.com/canli-tv/tv-8-5-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-967.0px -112.0px" aria-hidden="true"></span><span class="nm">TV8,5</span></a></li><li><a class="tile" href="https://www.ssportplus.com/canli-tv/kibris-genc-tv-canli-izle/"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-1203.0px -287.0px" aria-hidden="true"></span><span class="nm">Kıbrıs Genç TV</span></a></li><li><div class="tile"><span class="stv-lg" style="width:100px;height:66px;background-image:url(https://static.ssportplus.com/wp-content/uploads/2026/11/kanallar_anasayfa.png);background-size:1920.0px auto;background-position:-141.0px -287.0px" aria-hidden="true"></span><span class="nm">Koza TV</span></div></li></ul>  </div>
 </section>
 </div>
-</main><div class="foot">Sitenin alt bilgisi</div></body></html>
+
+<section class="stv-makale stv-seo-alan" id="detay" aria-label="TRT 1 hakkında">
+  <div class="stv-yazi">
+    <div class="stv-seo-kutu" id="stv-seo-kutu">
+
+<div class="wp-block-group stv-seo"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h2 class="wp-block-heading">TRT 1 canlı izle: TRT 1’in zengin yayın dünyası S Sport Plus’ta</h2>
+
+
+
+<p class="wp-block-paragraph">Temsilcilerimizin Avrupa kupalarındaki mücadelelerinden Türkiye’nin en sevilen dizilerine, heyecan dolu spor karşılaşmalarından yarışma ve eğlence programlarına kadar TRT 1’in zengin yayın dünyası artık S Sport Plus’ta. Dünyanın önde gelen spor organizasyonlarını ve Türkiye’nin popüler televizyon kanallarını aynı platformda buluşturan S Sport Plus ile TRT 1 canlı yayınlarını bilgisayarınızdan, telefonunuzdan, tabletinizden veya Smart TV’nizden takip edebilirsiniz.</p>
+
+
+
+<h3 class="wp-block-heading">Temsilcilerimizin Avrupa maçları TRT 1 ile S Sport Plus’ta</h3>
+
+
+
+<p class="wp-block-paragraph">Avrupa futbolunun en prestijli organizasyonları olan UEFA Şampiyonlar Ligi, UEFA Avrupa Ligi ve UEFA Konferans Ligi’nde ülkemizi temsil eden takımlarımızın kupa mücadelesine S Sport Plus ile ortak olun. Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor ve diğer temsilcilerimizin TRT 1 ekranlarına gelen karşılaşmalarını canlı izleyin; kritik deplasman maçlarından unutulmaz Avrupa gecelerine kadar Türk futbolunun Avrupa sahnesindeki heyecanını yaşayın.</p>
+
+
+
+<h3 class="wp-block-heading">Temsilcilerimizin UEFA Şampiyonlar Ligi maçları</h3>
+
+
+
+<p class="wp-block-paragraph">Avrupa futbolunun en büyük organizasyonu UEFA Şampiyonlar Ligi’nde, Avrupa’nın güçlü takımlarına karşı mücadele eden Türk kulüplerinin TRT 1’de yayınlanan maçlarını dilediğiniz ekrandan canlı izleyebilirsiniz.</p>
+
+
+
+<h3 class="wp-block-heading">Temsilcilerimizin UEFA Avrupa Ligi maçları</h3>
+
+
+
+<p class="wp-block-paragraph">Lig aşamasından eleme turlarına kadar temsilcilerimizin TRT 1 ekranlarına gelen Avrupa Ligi maçlarını S Sport Plus üzerinden takip edebilir, takımınızın kupa yolculuğuna ortak olabilirsiniz.</p>
+
+
+
+<h3 class="wp-block-heading">Temsilcilerimizin UEFA Konferans Ligi maçları</h3>
+
+
+
+<p class="wp-block-paragraph">UEFA Konferans Ligi’nde ülkemizi temsil eden takımlarımızın TRT 1’de yayınlanan karşılaşmalarını S Sport Plus üzerinden canlı izleyebilirsiniz.</p>
+
+
+
+<h3 class="wp-block-heading">Avrupa kupalarında yarı final ve final heyecanı</h3>
+
+
+
+<p class="wp-block-paragraph">UEFA Şampiyonlar Ligi, UEFA Avrupa Ligi ve UEFA Konferans Ligi’nde TRT 1 ekranlarına gelen yarı final ve final karşılaşmalarıyla sezonun en kritik mücadelelerine S Sport Plus’ta tanıklık edin.</p>
+
+
+
+<h3 class="wp-block-heading">TRT 1’in sevilen dizileri ve programları</h3>
+
+
+
+<p class="wp-block-paragraph">S Sport Plus ile yalnızca spor karşılaşmalarını değil, TRT 1’in milyonlarca izleyici tarafından takip edilen dizilerini, yarışmalarını ve televizyon programlarını da izleyebilirsiniz. Tarihî dizilerden aile dizilerine, bilgi yarışmalarından kültür ve sanat programlarına, sinema filmlerinden gündüz kuşağına kadar TRT 1’in tüm yayınları S Sport Plus’ta canlı.</p>
+
+
+
+<h3 class="wp-block-heading">Telefonda, bilgisayarda ve Smart TV’de TRT 1 canlı izle</h3>
+
+
+
+<p class="wp-block-paragraph">TRT 1 izlemek için televizyon karşısında olmanıza gerek yok. iOS ve Android telefon ve tabletlerinizde S Sport Plus uygulamasını kullanabilir, bilgisayarınızdan web sitesi üzerinden TRT 1 canlı yayınlarına ulaşabilirsiniz. Temsilcilerimizin Avrupa maçlarını ve sevdiğiniz dizileri, S Sport Plus uygulamasını destekleyen Smart TV’nizde büyük ekranda da izleyebilirsiniz.</p>
+
+
+
+<h3 class="wp-block-heading">TRT kanallarıyla televizyon keyfi S Sport Plus’ta</h3>
+
+
+
+<p class="wp-block-paragraph">S Sport Plus’ta TRT 1’in yanı sıra <a href="https://www.ssportplus.com/canli-tv/trt-2-canli-izle/">TRT 2</a>, <a href="https://www.ssportplus.com/canli-tv/trt-spor-canli-izle/">TRT Spor</a>, <a href="https://www.ssportplus.com/canli-tv/trt-spor-yildiz-canli-izle/">TRT Spor Yıldız</a>, <a href="https://www.ssportplus.com/canli-tv/trt-haber-canli-izle/">TRT Haber</a>, <a href="https://www.ssportplus.com/canli-tv/trt-world-canli-izle/">TRT World</a>, <a href="https://www.ssportplus.com/canli-tv/trt-belgesel-canli-izle/">TRT Belgesel</a>, <a href="https://www.ssportplus.com/canli-tv/trt-cocuk-canli-izle/">TRT Çocuk</a> ve <a href="https://www.ssportplus.com/canli-tv/trt-muzik-canli-izle/">TRT Müzik</a> kanallarını da izleyebilirsiniz. Avrupa futbolunun heyecanından sevilen dizilere, belgesellerden çocuk içeriklerine kadar birbirinden farklı yayınları aynı platformda keşfedin.</p>
+
+
+</div></div>
+    </div>
+    <button type="button" class="stv-devam" aria-controls="stv-seo-kutu" aria-expanded="true" hidden>Devamını oku</button>
+  </div>
+</section>
+</main><div class="foot">Sitenin alt bilgisi</div><script>/* S Sport Plus – Canlı TV: kanal sayfası. "Devamını oku" ve SSS akordeonu. JS yoksa her şey açık görünür. */
+(function () {
+	'use strict';
+	var kutu = document.getElementById('stv-seo-kutu');
+	var btn = document.querySelector('.stv-devam');
+	if (kutu && btn && kutu.scrollHeight > 420) {
+		var ac = function (acik) {
+			kutu.classList.toggle('kapali', !acik);
+			btn.setAttribute('aria-expanded', acik ? 'true' : 'false');
+			btn.textContent = acik ? 'Daha az göster' : 'Devamını oku';
+		};
+		btn.hidden = false;
+		ac(false);
+		btn.addEventListener('click', function () {
+			var acik = btn.getAttribute('aria-expanded') !== 'true';
+			ac(acik);
+			if (!acik) { kutu.scrollIntoView({ block: 'start' }); }
+		});
+	}
+	var n = 0;
+	document.querySelectorAll('.stv-makale .schema-faq').forEach(function (faq) {
+		faq.classList.add('stv-acc');
+		faq.querySelectorAll('.schema-faq-section').forEach(function (sec) {
+			var q = sec.querySelector('.schema-faq-question');
+			var a = sec.querySelector('.schema-faq-answer');
+			if (!q || !a) { return; }
+			var id = 'stv-faq-a' + (++n);
+			a.id = a.id || id;
+			var b = document.createElement('button');
+			b.type = 'button';
+			b.setAttribute('aria-expanded', 'false');
+			b.setAttribute('aria-controls', a.id);
+			while (q.firstChild) { b.appendChild(q.firstChild); }
+			q.appendChild(b);
+			b.addEventListener('click', function () {
+				var acik = b.getAttribute('aria-expanded') !== 'true';
+				b.setAttribute('aria-expanded', acik ? 'true' : 'false');
+				sec.classList.toggle('acik', acik);
+			});
+		});
+	});
+})();
+</script></body></html>
