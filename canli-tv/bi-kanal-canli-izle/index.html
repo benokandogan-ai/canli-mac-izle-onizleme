@@ -194,14 +194,19 @@
 .stv-makale .stv-devam:hover{border-color:#e30613;color:#e30613}
 .stv-makale .stv-devam[hidden]{display:none}
 /* Uzun kanal adlarında H1 ikinci satırı tek satıra sığsın diye küçülür (--u = karakter sayısı) */
-.stv-kanal .stv .hero h1 span{font-size:max(30px,min(1em,calc(1em * 16.5 / var(--u,16))))}
+.stv-kanal .stv .hero h1{letter-spacing:-.03em;line-height:1.1}
+.stv-kanal .stv .hero h1>span{font-size:max(28px,min(1em,calc(1em * 13 / var(--u,16))))}
+.stv-kanal .stv .hero h1.stv-fit>span,.stv-kanal .stv .hero h1.stv-fit>span>span{display:inline-block;white-space:nowrap}
+.stv-kanal .stv .hero h1.stv-iki>span{display:inline;white-space:normal}
+.stv-kanal .stv .hero h1.stv-iki>span>span{display:block}
+.stv-kanal .stv .hero-grid>*{min-width:0}
 </style></head><body class="page ssp-ctv"><div class="onz">ÖNİZLEME (ssportplus.com değildir) · Üst menü ve alt bilgi sitenin temasından gelir · <a href="../">Tüm kanallar</a></div><div class="hdr">Sitenin üst menüsü</div><main id="icerik" class="stv-sayfa stv-kanal">
 <div class="stv" id="stv">
 <section class="hero" aria-labelledby="stv-h1">
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Bİ KANAL İZLE</p>
-      <h1 id="stv-h1">S&nbsp;Sport&nbsp;Plus&rsquo;la <br><span style="--u:19">Bi Kanal Canlı İzle</span></h1>
+      <h1 id="stv-h1">S&nbsp;Sport&nbsp;Plus&rsquo;la <br><span style="--u:19"><span class="stv-ad">Bi Kanal</span> <span class="stv-fiil">Canlı İzle</span></span></h1>
       <p class="lead">Diziler, filmler ve eğlence Bi Kanal ile S Sport Plus’ta canlı!</p>
       <div class="hero-actions">
         <a class="pbtn pbtn-red" href="https://app.ssportplus.com/account/signup">Üye ol, hemen izle</a>
@@ -471,6 +476,63 @@
 </main><div class="foot">Sitenin alt bilgisi</div><script>/* S Sport Plus – Canlı TV: kanal sayfası. "Devamını oku" ve SSS akordeonu. JS yoksa her şey açık görünür. */
 (function () {
 	'use strict';
+	/*
+	 * Başlıktaki "{Kanal} Canlı İzle" ortadan kırılmasın:
+	 * 1) Tek satıra yakın boyutta sığıyorsa tek satır.
+	 * 2) Sığmıyorsa iki temiz satır: kanal adı / "Canlı İzle" (ikisi de büyük).
+	 * 3) O da sığmıyorsa (çok dar ekran) normal satır kırma. JS yoksa CSS boyutu geçerli.
+	 */
+	var h1 = document.querySelector('.stv-kanal .hero h1');
+	var sp = h1 && h1.querySelector('span');
+	if (sp) {
+		var parca = sp.querySelectorAll('.stv-ad, .stv-fiil');
+		var sigdir = function () {
+			h1.classList.remove('stv-fit', 'stv-iki');
+			sp.style.fontSize = '';
+			h1.style.fontSize = '';
+			var ust = h1.parentElement, cs = getComputedStyle(ust);
+			var alan = Math.min(ust.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), parseFloat(getComputedStyle(h1).maxWidth) || 1e4);
+			var tam = parseFloat(getComputedStyle(h1).fontSize);
+			if (!alan || !tam) { return; }
+			/* İlk satır ("S Sport Plus’la") da taşmasın. */
+			if (h1.firstChild && h1.firstChild.nodeType === 3 && document.createRange) {
+				var r = document.createRange();
+				r.selectNodeContents(h1.firstChild);
+				var ilk = r.getBoundingClientRect().width;
+				if (ilk > alan) {
+					tam = Math.max(24, Math.floor(tam * alan / ilk * 0.98));
+					h1.style.fontSize = tam + 'px';
+				}
+			}
+			h1.classList.add('stv-fit');
+			sp.style.fontSize = '1em';
+			var gen = sp.getBoundingClientRect().width;
+			var px = Math.min(tam, Math.floor(tam * alan / gen * 0.98));
+			if (px >= Math.max(24, tam * 0.65)) {
+				sp.style.fontSize = px + 'px';
+				return;
+			}
+			if (parca.length === 2) {
+				var enGenis = Math.max(parca[0].getBoundingClientRect().width, parca[1].getBoundingClientRect().width);
+				var px2 = Math.min(tam, Math.floor(tam * alan / enGenis * 0.98));
+				if (px2 >= 24) {
+					h1.classList.add('stv-iki');
+					sp.style.fontSize = px2 + 'px';
+					return;
+				}
+			}
+			if (px >= 24) {
+				sp.style.fontSize = px + 'px';
+				return;
+			}
+			h1.classList.remove('stv-fit');
+			sp.style.fontSize = '';
+		};
+		sigdir();
+		if (document.fonts && document.fonts.ready) { document.fonts.ready.then(sigdir); }
+		var t;
+		window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(sigdir, 100); });
+	}
 	var kutu = document.getElementById('stv-seo-kutu');
 	var btn = document.querySelector('.stv-devam');
 	if (kutu && btn && kutu.scrollHeight > 420) {
