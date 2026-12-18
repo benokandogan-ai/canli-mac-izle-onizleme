@@ -31,3 +31,11 @@ Sayfanın üstündeki mavi **Simülasyon** çubuğundan gün ve saat seçip **G�
 
 ## Ara alan
 Ligler ile rehber arasındaki mavi örnek kutu, eski fiyat bölümünün yeridir. Sitede buraya WordPress’te "Sayfayı düzenle" ile eklediğiniz bloklar gelir. Nasıl ekleneceği `eklenti/BENIOKU.md` dosyasında anlatılıyor.
+
+## Lig yayın kutuları (v1.8): `/lig/`
+`.../lig/` adresinde EuroLeague, Bundesliga, LaLiga, Serie A, MotoGP, NBA ve NFL sayfaları var. Her sayfa için şu adımlar izlenir:
+1. Sitedeki gerçek lig sayfası her derlemede yeniden çekilir.
+2. Editörde yapılacak işin aynısı yapılır: hero'daki 3 kutu `[ssp_lig_kart]` ile sarılır, `#paketler`'in önüne `[ssp_lig_akis]` eklenir.
+3. Kısa kodların çıktısı eklentinin PHP kodundan gelir; kod değiştirilmez (`onizleme/lig.php`).
+
+Önizlemede sitenin reklam ve izleme betikleri çalışmaz, bu yüzden bazı görseller ve menü davranışları sitedekinden farklı görünebilir. Başka bir saati denemek için sayfanın üstündeki **Simülasyon** alanını kullanın (ör. `?simule=2026-12-19T17:40`).

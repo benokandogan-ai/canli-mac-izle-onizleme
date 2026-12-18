@@ -31,10 +31,13 @@ foreach (ssp_cmi_available_days() as $g) {
   file_put_contents("$out/gun-$g.json", onizleme_json($gd));
   fwrite(STDERR, "  gun-$g.json: maç=".$gd['n_match']."\n");
 }
-foreach (['', '/fonts', '/img'] as $sub) {
+foreach (['', '/fonts', '/img', '/img/lig'] as $sub) {
   @mkdir("$out/eklenti/assets$sub", 0777, true);
   foreach (glob(__DIR__."/../eklenti/assets$sub/*.*") as $f) copy($f, "$out/eklenti/assets$sub/".basename($f));
 }
 @mkdir(dirname($veri), 0777, true);
+// v1.8: lig sayfaları (sitedeki gerçek sayfa + eklentinin kısa kodları)
+require __DIR__.'/lig.php';
+onizleme_ligler($out, dirname($veri));
 file_put_contents($veri, json_encode(get_option('ssp_cmi_schedule_last', []), JSON_UNESCAPED_UNICODE));
 fwrite(STDERR, "  .veri/son.json kaydedildi\n");

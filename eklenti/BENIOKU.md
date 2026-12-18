@@ -94,6 +94,36 @@ YouTube'un "kanalın canlı yayınını göster" yerleştirmesi artık kullanıl
 
 **Bilinen sınır:** Canlı durumu, YouTube'un kanal sayfası okunarak anlaşılır (API anahtarı gerekmez). YouTube bu sayfanın yapısını değiştirir ya da sunucuyu engellerse sayfa bozulmaz: oynatıcı son canlı yayını göstermeye devam eder, sadece "canlı" algılaması durur. Böyle bir durumda panelde "Belirli bir video" seçilip canlı yayın linki elle girilebilir.
 
+## Lig sayfalarına yayın kutuları (v1.8): Ayarlar → Lig yayın kutuları
+
+EuroLeague, Bundesliga, LaLiga, Serie A, MotoGP, NBA ve NFL sayfalarına yayın akışından gelen iki parça eklenir. UFC bilerek dışarıda bırakıldı.
+
+1. **Hero kartı:** Hero'daki 3 küçük kutunun yerine geçer. Maç yayındaysa kırmızı CANLI rozeti, değilse sıradaki maç ve kalan süre görünür. **Bu hafta yayın yoksa orijinal 3 kutu aynen görünür**, yani hero hiçbir zaman boş kalmaz.
+2. **"X'da sıradaki maçlar" bölümü:** Hero ile #paketler arasına girer. Bu hafta yayın yoksa bölüm hiç görünmez.
+
+### Sayfaya ekleme (her lig sayfasında bir kez)
+
+1. Hero'nun Özel HTML bloğunda `<div class="ssp-bl-hero-meta"> … </div>` bloğunu (3 kutuyu) bulun. Bloğu silmeden kısa kodla sarın:
+   `[ssp_lig_kart lig="bundesliga"]<div class="ssp-bl-hero-meta">…</div>[/ssp_lig_kart]`
+2. #paketler bloğundan hemen önce bir **Kısa kod** bloğu ekleyin: `[ssp_lig_akis lig="bundesliga"]`
+3. Kaydedin, ardından CDN önbelleğini temizleyin.
+
+`lig` değerleri: `euroleague`, `bundesliga`, `la-liga`, `serie-a`, `motogp`, `nba`, `nfl`. Değer boş bırakılırsa sayfanın kısa adı kullanılır. Ayarlar sayfasında her lig için iki kısa kod hazır yazılıdır, kopyalayıp yapıştırmanız yeterli.
+
+### Davranış
+
+- Takım adları **asla kısaltılmaz ve "…" ile kesilmez**. Uzun adlar alt satıra geçer, kutu da ona göre büyür.
+- Sayfa yalnızca sunucuda değil tarayıcıda da güncellenir. Sayfa 30 saniyede bir yeniden çizilir: maç başlayınca CANLI'ya geçer, bitince sıradakine geçer. Önbellekteki sayfa 15 dakikadan eskiyse veri `/wp-json/ssp-cmi/v1/lig?l=…` adresinden (5 dk önbellekli) yenilenir.
+- Maç süresi lig başına ayarlanır (futbol ve EuroLeague 120 dk, NBA 150 dk, NFL 210 dk, MotoGP 75 dk). Yayın akışında bitiş saati olmadığı için canlı sayılma süresi bu değere göre belirlenir.
+- Arka plandaki soluk lig logosu ve S Sport Plus logosu, üzerine gelinince belirginleşir. Lig logosunu ayarlardan değiştirebilirsiniz; tek renkli, saydam bir PNG ya da SVG olması gerekir.
+
+### Ayarlar → Lig yayın kutuları
+
+- **Yayın akışı kategorisi** yayın akışındaki lig adıyla birebir aynı olmalıdır (ör. "Almanya Bundesliga"; "Almanya Bundesliga 2" ayrı bir kategoridir). Birden fazla kategori virgülle yazılabilir. Satırda "Şu an N yayın eşleşiyor" yazısı görünüyorsa eşleşme doğrudur. Sayfanın altında bu haftaki tüm kategori adları listelenir.
+- **MotoGP:** Bu hafta akışta MotoGP yayını olmadığı için kategori adı tahmini olarak "MotoGP" yazıldı. Yarış haftasında "eşleşiyor" yazısını kontrol edin; gerekirse listedeki adla düzeltin.
+- Başlık, açıklama, logo ve "İzle" bağlantısı lig başına değiştirilebilir. "+ Lig ekle" düğmesiyle yeni lig sayfaları da eklenebilir.
+- Önizleme için şu adresi kullanabilirsiniz: `/bundesliga/?simule=2026-12-18T22:50` (simülasyon; yukarıdaki "Simülasyon" bölümüne bakın).
+
 ## Elle değiştirmek isterseniz (nadiren gerekir)
 - **SSS soruları:** `inc/config.php` içindeki `ssp_cmi_faq()`. Buradaki değişiklik sayfadaki SSS'ye ve Google'daki FAQ şemasına aynı anda yansır.
 - **Varsayılan kanal listesi:** `ssp_cmi_default_channels()`. Panelde kayıt yapılmadıkça bu liste kullanılır.

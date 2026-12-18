@@ -3,7 +3,7 @@
  * Önizleme ortamı: WordPress'in eklentinin kullandığı fonksiyonlarını taklit eder.
  * Eklentinin kodu (../eklenti) hiç değiştirilmeden çalıştırılır; veri canlı kaynaklardan çekilir.
  */
-define('ABSPATH', __DIR__.'/'); define('MINUTE_IN_SECONDS', 60); define('OBJECT','OBJECT');
+define('ABSPATH', __DIR__.'/'); define('MINUTE_IN_SECONDS', 60); define('HOUR_IN_SECONDS', 3600); define('DAY_IN_SECONDS', 86400); define('OBJECT','OBJECT');
 $GLOBALS['__t'] = []; $GLOBALS['__o'] = []; $GLOBALS['__f'] = [];
 function plugin_dir_path($f){ return dirname($f).'/'; }
 function plugin_dir_url($f){ return 'eklenti/'; }
@@ -30,6 +30,14 @@ function delete_transient($k){ unset($GLOBALS['__t'][$k]); }
 function wp_next_scheduled($h,$a=[]){ return $GLOBALS['__cron'][$h.json_encode($a)]??false; }
 function wp_schedule_single_event($t,$h,$a=[]){ $GLOBALS['__cron'][$h.json_encode($a)]=$t; fwrite(STDERR,"cron planlandı: $h ".json_encode($a)."\n"); }
 function do_action($h){ foreach($GLOBALS['__f'][$h]??[] as $cb){ $cb(); } }
+/* v1.8 lig kutuları: kısa kod API'si ve varlık kuyruğu (önizlemede sayfaya elle eklenir) */
+$GLOBALS['__sc'] = [];
+function add_shortcode($t,$cb){ $GLOBALS['__sc'][$t]=$cb; }
+function shortcode_atts($d,$a,$t=''){ $a=(array)$a; $o=[]; foreach($d as $k=>$v){ $o[$k]=array_key_exists($k,$a)?$a[$k]:$v; } return $o; }
+function sanitize_key($k){ return preg_replace('/[^a-z0-9_\-]/','',strtolower((string)$k)); }
+function has_shortcode($c,$t){ return false; } function is_singular(){ return false; } function did_action($h){ return 0; }
+function wp_enqueue_style(){} function wp_enqueue_script(){} function wp_localize_script(){}
+function wp_style_is($h){ return true; } function wp_script_is($h){ return true; }
 function wp_remote_get($url,$args=[]){
   $ch=curl_init($url);
   curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>1,CURLOPT_FOLLOWLOCATION=>1,CURLOPT_TIMEOUT=>25,CURLOPT_USERAGENT=>$args['user-agent']??'Mozilla/5.0 (SSP-CanliMacIzle onizleme)']);
